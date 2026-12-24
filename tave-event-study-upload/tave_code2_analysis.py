@@ -542,9 +542,32 @@ def bmp_test(scar_values):
     return t, p, N
 
 
+def month_cluster_test(values, dates):
+    """
+    Mean of the event returns with standard errors clustered by calendar month.
+    The BMP test treats all events as independent. Announcements of similar firms that
+    fall close together share the same market days, so their returns are correlated and
+    the BMP p-value is too small. Clustering by month allows for that.
+    Returns: t, p, number of months.
+    """
+    v = pd.Series(np.asarray(values, dtype=float))
+    m = pd.Series(pd.to_datetime(np.asarray(dates))).dt.to_period("M")
+    ok = v.notna() & m.notna()
+    v, m = v[ok], m[ok]
+    k = m.nunique()
+    if len(v) < 3 or k < 3:
+        return np.nan, np.nan, k
+    sums = (v - v.mean()).groupby(m).sum()
+    se = np.sqrt((sums ** 2).sum() * k / (k - 1)) / len(v)
+    t = v.mean() / se
+    return t, 2 * stats.t.sf(abs(t), df=k - 1), k
+
+
 def corrado_rank_test(car_values):
     """
-    Corrado (1989) non-parametric rank test (simplified cross-sectional form).
+    Rank-based non-parametric test. NOTE: this is the Wilcoxon signed-rank test on the
+    event CARs, not Corrado's (1989) test on ranked daily returns; the name is kept so
+    that earlier result files stay comparable.
     Tests whether event-window CARs rank significantly above their distribution.
     Uses a sign+rank approach robust to non-normality.
     """
@@ -609,6 +632,7 @@ def run_all_tests(car_df):
         t_c, p_c, _ = corrado_rank_test(sub["CAR"].values)
         t_t, p_t, _ = t_test_car(sub["CAR"].values)
         z_s, p_s, _ = sign_test(sub["CAR"].values)
+        t_m, p_m, k_m = month_cluster_test(sub["SCAR"].values, sub["event_date"].values)
 
         pct_positive = (sub["CAR"] > 0).mean() * 100
 
@@ -622,6 +646,7 @@ def run_all_tests(car_df):
             "t_test_stat": t_t, "t_test_p": p_t,
             "Patell_Z": t_p, "Patell_p": p_p,
             "BMP_t": t_b, "BMP_p": p_b,           # PRIMARY
+            "Month_t": t_m, "Month_p": p_m, "months": k_m,  # events of one month may move together
             "Corrado_stat": t_c, "Corrado_p": p_c,
             "Sign_z": z_s, "Sign_p": p_s,          # non-parametric robustness
             "sig_BMP": "***" if p_b < 0.01 else "**" if p_b < 0.05 else "*" if p_b < 0.10 else "",
@@ -816,7 +841,7 @@ def wild_cluster_bootstrap_p(reg_df, test_var, n_boot=999, seed=42):
     """
     Wild cluster bootstrap p-value (Cameron-Gelbach-Miller, Rademacher weights,
     null imposed) for a single coefficient. The standard remedy when the number
-    of clusters is small (here: 11 firms), where analytic cluster-robust SEs are
+    of clusters is small (here: 17 firms), where analytic cluster-robust SEs are
     anti-conservative and can overstate significance.
 
     reg_df: the exact estimation sample returned by cross_sectional_regression
@@ -1515,6 +1540,7 @@ def liquidity_channel_analysis(car_df, volume_data, events_df, pre_days=60, post
 
         rows.append({
             "event_id": eid, "firm_name": ev.get("firm_name"), "exchange": ev.get("exchange"),
+            "yf_ticker": yft, "event_date": edate,
             "asset_class": ev.get("asset_class"),
             "amihud_pre": amihud_pre, "amihud_post": amihud_post,
             "amihud_pct_change": own_amihud_pct,
@@ -1561,6 +1587,119 @@ def liquidity_channel_analysis(car_df, volume_data, events_df, pre_days=60, post
          "t_stat": e_t, "p_value": e_p},
     ])
     return summary, per_event
+
+
+def _liquidity_headline(did_row, rand):
+    """The DiD row with the effect and p-value from the randomization test, if available."""
+    a = did_row.copy()
+    if rand is not None and not rand.empty:
+        r = rand.iloc[-1]   # log changes
+        a["mean_pct_change"], a["p_value"] = r["difference_pct"], r["p_randomization"]
+    return a
+
+
+def liquidity_randomization_test(per_event, volume_data, events_df, pre_days=60, post_days=60,
+                                 gap=5, control_gap_days=30, draws=999, seed=42):
+    """
+    Is the liquidity effect larger than what the same calculation finds on random dates?
+
+    The t-test on the DiD treats every event as independent, but the 60-day windows of one
+    firm's events overlap and many events share the same comparison firms. It also averages
+    percentage changes, which come out higher for firms with noisier trading; if the
+    comparison firms are noisier than the announcing ones, the DiD is negative without any
+    effect. Both problems are in the random draws too, so comparing against them removes both.
+
+    Each draw gives every firm as many events as it really has, on random days of the study
+    period, and repeats the calculation. Reported for percentage changes (as in the paper)
+    and for log changes (free of the noise bias).
+    Returns a DataFrame: estimate, mean on random dates, difference, p-value.
+    """
+    if per_event is None or per_event.empty or not volume_data or "event_date" not in per_event:
+        return pd.DataFrame()
+
+    def _naive_days(x):
+        d = pd.DatetimeIndex(pd.to_datetime(np.asarray(x)))
+        return (d.tz_localize(None) if d.tz is not None else d).values.astype("datetime64[D]")
+
+    # Pre→post ratio of mean daily Amihud for EVERY firm and calendar day
+    series = {}
+    for tk, frame in volume_data.items():
+        try:
+            f = frame.copy()
+            f.index = pd.DatetimeIndex(_naive_days(f.index))
+            f = f.sort_index()
+            f = f[~f.index.duplicated()]
+            r = np.log(f["close"] / f["close"].shift(1)).abs() / (f["close"] * f["volume"]).replace(0, np.nan)
+            series[tk] = r.replace([np.inf, -np.inf], np.nan)
+        except Exception:
+            continue
+    tickers = list(series)
+    row = {tk: i for i, tk in enumerate(tickers)}
+    cal = np.unique(np.concatenate([x.index.values.astype("datetime64[D]") for x in series.values()]))
+    ratio = np.full((len(tickers), len(cal)), np.nan)
+    for tk, x in series.items():
+        v, n = x.to_numpy(), len(x)
+        tot = np.concatenate([[0.0], np.cumsum(np.nan_to_num(v))])
+        cnt = np.concatenate([[0], np.cumsum(np.isfinite(v))])
+        pos = np.searchsorted(x.index.values.astype("datetime64[D]"), cal)
+        a0, a1 = np.clip(pos - pre_days - gap, 0, n), np.clip(pos - gap, 0, n)
+        b0, b1 = np.clip(pos + gap, 0, n), np.clip(pos + gap + post_days, 0, n)
+        ok = (pos < n) & (cnt[a1] - cnt[a0] >= 20) & (cnt[b1] - cnt[b0] >= 20)
+        pre = (tot[a1] - tot[a0]) / np.maximum(cnt[a1] - cnt[a0], 1)
+        post = (tot[b1] - tot[b0]) / np.maximum(cnt[b1] - cnt[b0], 1)
+        ok &= pre > 0
+        ratio[row[tk], ok] = post[ok] / pre[ok]
+    changes = {"percentage changes (as in the paper)": 100 * (ratio - 1), "log changes": 100 * np.log(ratio)}
+
+    used = per_event[per_event["yf_ticker"].isin(row)]
+    f_used = used["yf_ticker"].map(row).to_numpy()
+    d_used = _naive_days(used["event_date"])
+    every = events_df[events_df["yf_ticker"].isin(row)]
+    f_all = every["yf_ticker"].map(row).to_numpy()
+    d_all = _naive_days(pd.to_datetime(every["event_date"], errors="coerce"))
+    n_used, n_all = (np.bincount(f, minlength=len(tickers)) for f in (f_used, f_all))
+    n_all = np.maximum(n_all, n_used)
+    day = np.timedelta64(1, "D")
+    cal_i = ((cal - cal[0]) / day).astype(int)
+
+    def _did(f, t, f_near, t_near):
+        """Mean own change minus mean change of firms without an event within the gap."""
+        far = np.ones((len(tickers), len(t)), dtype=bool)
+        for i in np.unique(f_near):
+            e = np.sort(cal_i[t_near[f_near == i]])
+            j = np.searchsorted(e, cal_i[t])
+            left = np.abs(cal_i[t] - e[np.clip(j - 1, 0, len(e) - 1)])
+            right = np.abs(e[np.clip(j, 0, len(e) - 1)] - cal_i[t])
+            far[i] = np.minimum(left, right) > control_gap_days
+        far[f, np.arange(len(t))] = False
+        out = []
+        for m in changes.values():
+            c = m[:, t]
+            w = far & np.isfinite(c)
+            k = w.sum(0)
+            y = m[f, t] - np.where(k > 0, np.where(w, c, 0).sum(0) / np.maximum(k, 1), np.nan)
+            out.append(np.nanmean(y))
+        return out
+
+    at = lambda d: np.clip(np.searchsorted(cal, d), 0, len(cal) - 1)
+    real = _did(f_used, at(d_used), f_all, at(d_all))
+    first, last = at(d_used.min()), at(d_used.max())
+    pool = {i: first + np.flatnonzero(np.isfinite(ratio[i, first:last + 1])) for i in range(len(tickers)) if n_all[i]}
+    pool = {i: p for i, p in pool.items() if len(p)}
+    rng = np.random.default_rng(seed)
+    null = np.empty((draws, 2))
+    for k in range(draws):
+        days = {i: rng.choice(p, n_all[i], replace=len(p) < n_all[i]) for i, p in pool.items()}
+        fu = np.concatenate([np.full(n_used[i], i) for i in days])
+        tu = np.concatenate([x[:n_used[i]] for i, x in days.items()])
+        null[k] = _did(fu, tu, np.concatenate([np.full(len(x), i) for i, x in days.items()]), np.concatenate(list(days.values())))
+    rows = []
+    for j, name in enumerate(changes):
+        base = null[:, j].mean()
+        hits = int((np.abs(null[:, j] - base) >= abs(real[j] - base)).sum())
+        rows.append({"measure": name, "N": len(used), "DiD_pct": real[j], "on_random_dates_pct": base,
+                     "difference_pct": real[j] - base, "p_randomization": (1 + hits) / (draws + 1), "draws": draws})
+    return pd.DataFrame(rows)
 
 
 def placebo_test(events_df, price_data, n_placebo=10, seed=42):
@@ -1659,7 +1798,8 @@ def run_analysis(filter_confounds=True, events_in=None, fundamentals_in=None):
     # 5. Significance tests
     print("\n── Significance tests ──")
     test_results = run_all_tests(car_df)
-    print(test_results[["window","N","CAAR_pct","BMP_t","BMP_p","sig_BMP"]].to_string(index=False))
+    print(test_results[["window","N","CAAR_pct","BMP_t","BMP_p","sig_BMP","Month_t","Month_p","months"]].to_string(index=False))
+    print("  Month_p allows for events of the same month moving together; BMP_p treats all events as independent.")
 
     # 6. Cross-sectional regression — TWO models:
     #    Primary  = full verified sample (selection independent of outcome)
@@ -1746,7 +1886,7 @@ def run_analysis(filter_confounds=True, events_in=None, fundamentals_in=None):
                   f" → {'survives materiality-mix control' if ja['p_value']<0.05 else 'absorbed by announcement composition'}")
 
     # DECISIVE ROBUSTNESS 3 — wild cluster bootstrap (few-cluster inference).
-    # With only ~11 firm clusters, analytic clustered SEs are anti-conservative;
+    # With only 17 firm clusters, analytic clustered SEs are anti-conservative;
     # the WCB p-value is the credible one. Run on primary AND ex-Sea samples.
     print("\n── Wild cluster bootstrap — JurisdictionScore (999 reps, Rademacher, null-imposed) ──")
     if reg and "reg_df" in reg and "JurisdictionScore" in reg["variables"]:
@@ -1820,17 +1960,23 @@ def run_analysis(filter_confounds=True, events_in=None, fundamentals_in=None):
     # WACC CHANNEL 1 — LIQUIDITY (Amihud illiquidity + turnover, pre vs post event)
     print("\n  Liquidity channel (WACC ch.1): Amihud illiquidity + turnover, pre vs post event:")
     liq_summary, liq_per_event = liquidity_channel_analysis(car_df, volume_data, events)
+    liq_rand = liquidity_randomization_test(liq_per_event, volume_data, events)
     if not liq_summary.empty:
         print(liq_summary.round(3).to_string(index=False))
+        if not liq_rand.empty:
+            print("\n  Same calculation on random dates (the p-value to report; the t-tests above treat")
+            print("  overlapping events as independent):")
+            print(liq_rand.round(3).to_string(index=False))
+            print()
         amr = liq_summary[liq_summary["metric"].str.contains("DiD", na=False) &
                           liq_summary["metric"].str.startswith("Amihud")]
         raw = liq_summary[liq_summary["metric"].str.contains("raw", na=False) &
                           liq_summary["metric"].str.startswith("Amihud")]
         if not amr.empty and pd.notna(amr.iloc[0]["p_value"]):
-            a = amr.iloc[0]
+            a = _liquidity_headline(amr.iloc[0], liq_rand)
             raw_note = ""
             if not raw.empty and pd.notna(raw.iloc[0]["p_value"]) and raw.iloc[0]["p_value"] < 0.10:
-                raw_note = " (raw pre→post change was significant; the DiD is the credible test)"
+                raw_note = " (raw pre→post change was significant; the DiD against random dates is the credible test)"
             if a["p_value"] < 0.10 and a["mean_pct_change"] < 0:
                 print("  → DiD: illiquidity fell vs matched controls — empirical support for the")
                 print("    liquidity-premium channel SURVIVES the control adjustment" + raw_note + ".")
@@ -1924,6 +2070,8 @@ def run_analysis(filter_confounds=True, events_in=None, fundamentals_in=None):
             sea_robust.to_excel(w, "SGX_Sea_Robustness", index=False)
         if 'liq_summary' in dir() and liq_summary is not None and not liq_summary.empty:
             liq_summary.to_excel(w, "Liquidity_Channel", index=False)
+            if not liq_rand.empty:
+                liq_rand.to_excel(w, "Liquidity_Randomization", index=False)
         if 'liq_per_event' in dir() and liq_per_event is not None and not liq_per_event.empty:
             liq_per_event.to_excel(w, "Liquidity_PerEvent", index=False)
 
@@ -1934,7 +2082,7 @@ def run_analysis(filter_confounds=True, events_in=None, fundamentals_in=None):
     problems = print_analysis_diagnostics(events, car_df, index_health, skip, test_results, reg)
 
     # 11. COPY-PASTE FINDINGS SUMMARY
-    findings_text = print_findings_summary(car_df, test_results, reg, asset_sub, region_sub, wins, skip, reg_hi, outlier_summary, placebo, liq_summary)
+    findings_text = print_findings_summary(car_df, test_results, reg, asset_sub, region_sub, wins, skip, reg_hi, outlier_summary, placebo, liq_summary, liq_rand)
 
     # 12. Export findings to PDF on Drive (mobile-Colab safety net)
     if findings_text:
@@ -2040,7 +2188,7 @@ def run_pipeline(markets=("US", "SGX", "SIX", "XETRA", "LSE"),
                         events_in=events_df, fundamentals_in=fundamentals_df)
 
 
-def print_findings_summary(car_df, test_results, reg, asset_sub, region_sub, wins, skip, reg_hi=None, outlier_summary=None, placebo=None, liq_summary=None):
+def print_findings_summary(car_df, test_results, reg, asset_sub, region_sub, wins, skip, reg_hi=None, outlier_summary=None, placebo=None, liq_summary=None, liq_rand=None):
     """
     Plain-language findings block for direct copy-paste into chat for interpretation.
     States the headline result, the channel evidence (H2), robustness, and what it
@@ -2104,7 +2252,7 @@ def print_findings_summary(car_df, test_results, reg, asset_sub, region_sub, win
     if test_results is not None and not test_results.empty:
         for _, r in test_results.iterrows():
             S.append(f"  {r['window']:<8} N={int(r['N']):<3} CAAR={r['CAAR_pct']:+.3f}%  "
-                     f"BMP p={r['BMP_p']:.4f} {r['sig_BMP']}")
+                     f"BMP p={r['BMP_p']:.4f} {r['sig_BMP']}  clustered by month p={r['Month_p']:.4f}")
 
     # H2 — the key channel test
     S.append(f"\nKEY CHANNEL TEST — H2 (does the illiquidity channel dominate?)")
@@ -2242,8 +2390,12 @@ def print_findings_summary(car_df, test_results, reg, asset_sub, region_sub, win
                           liq_summary["metric"].str.startswith("Amihud")]
         if amr.empty:
             amr = liq_summary[liq_summary["metric"].str.startswith("Amihud")]
+        if liq_rand is not None and not liq_rand.empty:
+            for _, r in liq_rand.iterrows():
+                S.append(f"  Against random dates, {r['measure']}: DiD={r['DiD_pct']:+.2f}%  random dates={r['on_random_dates_pct']:+.2f}%  "
+                         f"difference={r['difference_pct']:+.2f}%  p={r['p_randomization']:.3f}  (report this p)")
         if not amr.empty:
-            a = amr.iloc[0]
+            a = _liquidity_headline(amr.iloc[0], liq_rand)
             is_did = "DiD" in str(a["metric"])
             tag = "vs matched controls (DiD)" if is_did else "(raw pre→post — no controls)"
             if pd.notna(a["p_value"]) and a["p_value"] < 0.10 and a["mean_pct_change"] < 0:
@@ -2357,6 +2509,7 @@ def self_test():
         "cross_sectional_regression", "_coef_frame", "placebo_test",
         "robustness_winsorized", "subsample_by_region", "subsample_by_assetclass",
         "provenance_contrast", "pct_tokenized_signal", "wild_cluster_bootstrap_p",
+        "month_cluster_test", "liquidity_randomization_test",
         "market_outlier_diagnostic", "firm_exclusion_robustness", "liquidity_channel_analysis",
         "plot_ar_timeline", "plot_coefficient_estimates", "plot_assetclass_caar",
         "export_findings_pdf", "print_analysis_diagnostics", "print_findings_summary",

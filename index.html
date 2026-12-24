@@ -9,7 +9,7 @@
   any later version. Distributed WITHOUT ANY WARRANTY; without even the implied
   warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
   See <https://www.gnu.org/licenses/agpl-3.0.html>. Commercial licensing:
-  see COMMERCIAL.md in the repository.
+  open an issue in the repository.
 
   RESEARCH TOOL — NOT FINANCIAL ADVICE. Channel calibrations derive from a
   single academic event study (1,169 firm-events, 2021-2025, five markets) and
@@ -226,13 +226,13 @@
       including for the purposes of MiFID II (EU), the U.S. Investment Advisers Act of 1940, and the
       Singapore Financial Advisers Act 2001. The author is not a licensed financial adviser.</li>
       <li><b>Research estimates, not market parameters.</b> Empirically-badged values derive from a single
-      academic event study (1,169 firm-events, 2021–2025, five markets, 17 firm clusters) and carry that
+      academic event study (1,169 events of 35 firms, 2021–2025, five markets) and carry that
       study's documented limitations. Literature-badged values are published academic ranges applied as
       assumptions. Several channels are explicitly untested or returned null results.</li>
       <li><b>No warranty; no liability.</b> Provided "as is" under AGPL-3.0, without warranty of any kind.
       The author accepts no liability for decisions made or losses incurred in reliance on this tool.</li>
       <li><b>Cite the research.</b> Academic or commercial use should cite the accompanying SSRN working
-      paper (see footer). Commercial licensing of the framework is available separately (COMMERCIAL.md).</li>
+      paper (see footer). Commercial licensing of the software is available on request.</li>
     </ul>
     <button class="ack" onclick="document.getElementById('disclaimer').style.display='none'">I understand — continue to the research tool</button>
   </div>
@@ -277,7 +277,7 @@
     <div class="block">
       <div class="b-tag">Illiquidity channel</div>
       <div class="b-val"><span class="mono">−2.7%</span> price impact (DiD)</div>
-      <div class="b-sub">mechanism p &lt; 0.001 · pricing null (p = 0.63)</div>
+      <div class="b-sub">significance under review · pricing null (p = 0.63)</div>
     </div>
     <div class="link" aria-hidden="true"></div>
     <div class="block">
@@ -344,8 +344,8 @@
       <text x="639" y="327" text-anchor="middle" font-size="11.5" fill="#5c5344">+ Reg_spread</text>
     </g>
     <g font-size="11" font-weight="700">
-      <text x="790" y="61" fill="#2F6B4F">Mechanism confirmed</text>
-      <text x="790" y="76" fill="#2F6B4F" font-weight="400">DiD &minus;2.70%, p &lt; 0.001</text>
+      <text x="790" y="61" fill="#2F6B4F">Under review</text>
+      <text x="790" y="76" fill="#2F6B4F" font-weight="400">DiD &minus;2.70%</text>
       <text x="790" y="123" fill="#6B6255">Literature-anchored</text>
       <text x="790" y="138" fill="#6B6255" font-weight="400">Easley&ndash;O'Hara</text>
       <text x="790" y="185" fill="#6B6255">Literature-anchored</text>
@@ -514,9 +514,8 @@
           <div class="wf-val" id="wf-total" style="color:var(--gold-deep)">7.9%</div>
         </div>
         <div style="font-size:9.5px;color:var(--muted);margin-top:12px;line-height:1.6">
-          The jurisdiction effect is empirically significant in the study (p&lt;0.001). The haircut shown follows
-          the theoretical clarity→lower-uncertainty mapping; the announcement-window sign is sample-specific
-          (the highest-clarity cohort is outlier-influenced) and is not a market parameter.
+          The study found no robust jurisdiction effect (wild cluster bootstrap p = 0.31). The haircut shown follows
+          the theoretical clarity→lower-uncertainty mapping and is an assumption, not a measured value.
         </div>
       </div>
 
@@ -524,8 +523,8 @@
         <div class="section-title">Valuation Effects <span class="section-tag">First-order impacts</span></div>
         <div class="effect-row">
           <div>
-            <div class="effect-name">Liquidity Discount Reversal <span class="badge emp-sup">Empirical · DiD-Supported</span></div>
-            <div class="effect-desc">Amihud–Mendelson channel, now empirically anchored: a matched-control difference-in-differences test shows price impact falling 2.70% vs non-announcing peers (p &lt; 0.001, N = 1,167). Cross-sectional pricing remains null (p = 0.63) — the mechanism operates before the market prices it; repricing is the long-horizon expectation.</div>
+            <div class="effect-name">Liquidity Discount Reversal <span class="badge emp-sup">Empirical · Under Review</span></div>
+            <div class="effect-desc">Amihud–Mendelson channel. In the study, price impact fell 2.70% against non-announcing peers (N = 1,167). The reported p &lt; 0.001 treats overlapping events as independent and is under review. Cross-sectional pricing is null (p = 0.63). The magnitude used here comes from the literature.</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--pos)" id="eff-liq">+$0M</div>
@@ -609,13 +608,13 @@
 
 <footer>
   <b>TAVE — Tokenized Asset Valuation Engine · Research edition.</b> © 2026 Felix Diego Langer · AGPL-3.0
-  (commercial licensing available separately — COMMERCIAL.md). This tool implements the five-channel framework of the
-  accompanying SSRN working paper ("From Illiquidity to On-Chain", 2026); please cite the paper in academic or
+  (commercial licensing available on request). This tool implements the five-channel framework of the
+  accompanying <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7463278" target="_blank" rel="noopener" style="color:inherit">SSRN working paper</a> ("Tokenization and the Cost of Capital", 2026); please cite the paper in academic or
   commercial use.<br><br>
   <b>Disclaimer.</b> Research instrument only — not investment, legal, tax, or accounting advice; no
   recommendation, solicitation, or offer in any jurisdiction (incl. MiFID II, U.S. Investment Advisers Act 1940,
   Singapore Financial Advisers Act 2001). Empirical values derive from one academic event study (1,169 firm-events,
-  2021–2025, 17 firm clusters) with documented limitations; the illiquidity channel tested null at announcement;
+  35 firms, 2021–2025) with documented limitations; the significance of the liquidity result is under review;
   information-asymmetry and collateral channels are literature-assumed; smart-contract risk is directional. Outputs
   are illustrative research estimates, not valuations. Provided "as is", without warranty; no liability accepted for
   reliance on this tool.

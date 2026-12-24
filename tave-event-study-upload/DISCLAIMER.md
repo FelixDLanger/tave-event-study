@@ -38,7 +38,10 @@ A calibrated assumption must never be read as an estimated effect.
   wild cluster bootstrap is the governing inference, not analytic
   standard errors.
 - The liquidity result is control-adjusted but not randomized: firms
-  self-select into tokenization.
+  self-select into tokenization. Its reported significance treats
+  overlapping events as independent and is under review (see README).
+- The significance of the announcement return is overstated for the same
+  reason, to a smaller degree.
 - The framework operates on the discount rate; cash-flow effects of
   tokenization are outside its scope.
 - The practitioner-perception layer (N = 12) is interpreted qualitatively
