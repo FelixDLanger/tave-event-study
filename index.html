@@ -11,9 +11,9 @@
   See <https://www.gnu.org/licenses/agpl-3.0.html>. Commercial licensing:
   open an issue in the repository.
 
-  RESEARCH TOOL — NOT FINANCIAL ADVICE. Channel calibrations derive from a
-  single academic event study (1,169 firm-events, 2021-2025, five markets) and
-  from published literature ranges. Outputs are illustrative research
+  RESEARCH TOOL — NOT FINANCIAL ADVICE. Channel values come from published
+  literature ranges or are assumptions. The event study of the paper is under
+  review (December 2026) and is not used here. Outputs are illustrative research
   estimates, not market parameters, valuations, or investment recommendations.
 -->
 <html lang="en">
@@ -131,8 +131,7 @@
   .badge.dir{color:var(--bronze);border-color:var(--bronze)}
   .badge.lit{color:var(--muted);border-color:var(--earth)}
 
-  .results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
-  @media(max-width:1180px){.results-grid{grid-template-columns:repeat(2,1fr)}}
+  .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
   @media(max-width:600px){.results-grid{grid-template-columns:1fr}}
   .metric-card{
     background:var(--cream);border:1px solid var(--line);padding:16px 18px;
@@ -205,6 +204,8 @@
   .modal .ack:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+.review-text{font-size:13px;line-height:1.65;color:var(--ink-soft);max-width:112ch;margin:8px 0 14px}
+.review-text a{color:var(--gold-deep)}
 .fw-wrap{max-width:1180px;margin:0 auto 18px;padding:16px 20px 10px;background:#FBF8F1;border:1px solid #EAE3D3;border-radius:10px}
 .fw-svg{width:100%;height:auto;display:block;margin-top:6px;font-family:inherit}
 @media(max-width:760px){.fw-wrap{padding:10px 8px}}
@@ -225,10 +226,9 @@
       solicitation, or offer to buy or sell any security, token, or instrument, in any jurisdiction —
       including for the purposes of MiFID II (EU), the U.S. Investment Advisers Act of 1940, and the
       Singapore Financial Advisers Act 2001. The author is not a licensed financial adviser.</li>
-      <li><b>Research estimates, not market parameters.</b> Empirically-badged values derive from a single
-      academic event study (1,169 events of 35 firms, 2021–2025, five markets) and carry that
-      study's documented limitations. Literature-badged values are published academic ranges applied as
-      assumptions. Several channels are explicitly untested or returned null results.</li>
+      <li><b>Research estimates, not market parameters.</b> Literature-badged values are published academic
+      ranges applied as assumptions. The two risk channels are assumptions with a sign from theory. No channel
+      value has been measured: the event study of the paper is under review and is not used here.</li>
       <li><b>No warranty; no liability.</b> Provided "as is" under AGPL-3.0, without warranty of any kind.
       The author accepts no liability for decisions made or losses incurred in reliance on this tool.</li>
       <li><b>Cite the research.</b> Academic or commercial use should cite the accompanying SSRN working
@@ -247,45 +247,18 @@
     </div>
   </div>
   <div class="header-right">
-    Calibrated to the 2026 event study<br>
-    <span class="mono">N = 1,169 · 5 markets · 2021–2025</span>
+    Channel values from the literature<br>
+    <span class="mono">Event study under review</span>
   </div>
 </header>
 
-<!-- ============ EVIDENCE CHAIN (paper anchors) ============ -->
-<div class="chain-wrap">
-  <div class="chain-label">Evidence chain — empirical anchors from the underlying study</div>
-  <div class="chain">
-    <div class="block">
-      <div class="b-tag">Sample</div>
-      <div class="b-val"><span class="mono">1,169</span> firm-events</div>
-      <div class="b-sub">35 firms · US · SG · CH · DE · UK</div>
-    </div>
-    <div class="link" aria-hidden="true"></div>
-    <div class="block">
-      <div class="b-tag">Announcement reaction</div>
-      <div class="b-val"><span class="mono">−0.260%</span> CAAR</div>
-      <div class="b-sub">(−1,+1) window · BMP p = 0.002 — risk-pricing</div>
-    </div>
-    <div class="link" aria-hidden="true"></div>
-    <div class="block">
-      <div class="b-tag">Jurisdiction effect</div>
-      <div class="b-val"><span class="mono">not robust</span></div>
-      <div class="b-sub">analytic p &lt; 0.001 is a few-cluster artifact · WCB p = 0.31</div>
-    </div>
-    <div class="link" aria-hidden="true"></div>
-    <div class="block">
-      <div class="b-tag">Illiquidity channel</div>
-      <div class="b-val"><span class="mono">−2.7%</span> price impact (DiD)</div>
-      <div class="b-sub">significance under review · pricing null (p = 0.63)</div>
-    </div>
-    <div class="link" aria-hidden="true"></div>
-    <div class="block">
-      <div class="b-tag">Audit disclosure</div>
-      <div class="b-val"><span class="mono">0 / 1,169</span></div>
-      <div class="b-sub">no issuer disclosed a smart-contract audit</div>
-    </div>
-  </div>
+<!-- ============ NOTICE (event study under review) ============ -->
+<div class="chain-wrap" id="review-note">
+  <div class="chain-label">Event study under review — December 2026</div>
+  <p class="review-text">A check of the event sample showed that the SEC search had attached filings to companies
+  that did not make them. The sample has to be rebuilt, so the figures of the event study have been taken out of
+  this tool. The calculation is not affected: its channel values come from the literature or are assumptions.
+  <a href="https://github.com/FelixDLanger/tave-event-study#event-study-under-review-december-2026" target="_blank" rel="noopener">Details in the repository</a></p>
 </div>
 
 
@@ -344,16 +317,16 @@
       <text x="639" y="327" text-anchor="middle" font-size="11.5" fill="#5c5344">+ Reg_spread</text>
     </g>
     <g font-size="11" font-weight="700">
-      <text x="790" y="61" fill="#2F6B4F">Under review</text>
-      <text x="790" y="76" fill="#2F6B4F" font-weight="400">DiD &minus;2.70%</text>
+      <text x="790" y="61" fill="#6B6255">Literature-anchored</text>
+      <text x="790" y="76" fill="#6B6255" font-weight="400">Amihud&ndash;Mendelson</text>
       <text x="790" y="123" fill="#6B6255">Literature-anchored</text>
       <text x="790" y="138" fill="#6B6255" font-weight="400">Easley&ndash;O'Hara</text>
       <text x="790" y="185" fill="#6B6255">Literature-anchored</text>
       <text x="790" y="200" fill="#6B6255" font-weight="400">Bernanke&ndash;Gertler</text>
       <text x="790" y="247" fill="#8C3A2E">Directional</text>
-      <text x="790" y="262" fill="#8C3A2E" font-weight="400">0 / 1,169 audits disclosed</text>
-      <text x="790" y="309" fill="#8C3A2E">Not robust</text>
-      <text x="790" y="324" fill="#8C3A2E" font-weight="400">WCB p = 0.31</text>
+      <text x="790" y="262" fill="#8C3A2E" font-weight="400">sign from theory</text>
+      <text x="790" y="309" fill="#8C3A2E">Theoretical mapping</text>
+      <text x="790" y="324" fill="#8C3A2E" font-weight="400">not measured</text>
     </g>
     <rect x="14" y="358" width="972" height="34" rx="6" fill="#F5F1E8" stroke="#A8842C"/>
     <text x="500" y="380" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3A2F23">
@@ -427,8 +400,7 @@
       <div class="input-label">Smart-Contract Audit Disclosed <span class="input-value" id="val-audit">Yes</span></div>
       <input type="range" min="0" max="1" value="1" step="1" oninput="updateAudit(this.value)" aria-label="Smart contract audit disclosed">
       <div style="font-size:9.5px;color:var(--muted);margin-top:5px;line-height:1.5">
-        In the study sample, <span class="mono">0/1,169</span> events disclosed an audit — the mitigation
-        applied here is literature-assumed, not empirically estimated.
+        The mitigation applied here is literature-assumed, not empirically estimated.
       </div>
     </div>
   </aside>
@@ -438,11 +410,9 @@
     <div class="page-title">Tokenization <em>Impact</em> on Enterprise Equity Valuation</div>
     <div class="page-subtitle">
       Adjust parameters to see effects cascade through the five-channel WACC framework. Every channel carries
-      its evidence status from the underlying study:
-      <span class="badge emp-sup">Empirical · Supported</span>
-      <span class="badge emp-null">Empirical · Null</span>
+      its evidence status:
+      <span class="badge lit">Literature</span>
       <span class="badge dir">Directional</span>
-      <span class="badge lit">Literature + Proxy</span>
     </div>
 
     <!-- KPI CARDS -->
@@ -460,12 +430,7 @@
       <div class="metric-card">
         <div class="metric-name">Liquidity Premium Δ (theoretical)</div>
         <div class="metric-value" id="kpi-liq">0 bps</div>
-        <div class="metric-delta">Announcement test: null — literature potential only</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-name">Empirical Announcement Read</div>
-        <div class="metric-value" id="kpi-caar">−0.27%</div>
-        <div class="metric-delta" id="kpi-caar-note">Study CAAR for this asset class</div>
+        <div class="metric-delta">Literature potential only</div>
       </div>
     </div>
 
@@ -484,7 +449,7 @@
           <div class="wf-val" id="wf-erp">3.4%</div>
         </div>
         <div class="waterfall-row">
-          <div class="wf-label">Illiquidity Premium <span class="badge emp-sup">DiD</span></div>
+          <div class="wf-label">Illiquidity Premium <span class="badge lit">Lit.</span></div>
           <div class="wf-bar-wrap"><div class="wf-bar" id="bar-iliq" style="width:10%;background:var(--gold)"></div></div>
           <div class="wf-val" id="wf-iliq">0.9%</div>
         </div>
@@ -514,8 +479,8 @@
           <div class="wf-val" id="wf-total" style="color:var(--gold-deep)">7.9%</div>
         </div>
         <div style="font-size:9.5px;color:var(--muted);margin-top:12px;line-height:1.6">
-          The study found no robust jurisdiction effect (wild cluster bootstrap p = 0.31). The haircut shown follows
-          the theoretical clarity→lower-uncertainty mapping and is an assumption, not a measured value.
+          The regulatory haircut follows the theoretical clarity→lower-uncertainty mapping. It is an assumption,
+          not a measured value.
         </div>
       </div>
 
@@ -523,18 +488,18 @@
         <div class="section-title">Valuation Effects <span class="section-tag">First-order impacts</span></div>
         <div class="effect-row">
           <div>
-            <div class="effect-name">Liquidity Discount Reversal <span class="badge emp-sup">Empirical · Under Review</span></div>
-            <div class="effect-desc">Amihud–Mendelson channel. In the study, price impact fell 2.70% against non-announcing peers (N = 1,167). The reported p &lt; 0.001 treats overlapping events as independent and is under review. Cross-sectional pricing is null (p = 0.63). The magnitude used here comes from the literature.</div>
+            <div class="effect-name">Liquidity Discount Reversal <span class="badge lit">Literature</span></div>
+            <div class="effect-desc">Amihud–Mendelson channel; literature range by asset class, scaled by token liquidity and the share tokenized. The estimate of the event study is under review.</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--pos)" id="eff-liq">+$0M</div>
-            <div class="effect-direction" style="color:var(--muted)">not priced at announcement</div>
+            <div class="effect-direction" style="color:var(--muted)">literature-assumed</div>
           </div>
         </div>
         <div class="effect-row">
           <div>
-            <div class="effect-name">Collateral Quality Uplift <span class="badge lit">Literature + Proxy</span></div>
-            <div class="effect-desc">Bernanke–Gertler channel; 20–60 bps Δ-Kd literature range (mid 40 bps on the debt weight). Provenance proxy in the study: directionally consistent, not significant (Welch p = 0.22).</div>
+            <div class="effect-name">Collateral Quality Uplift <span class="badge lit">Literature</span></div>
+            <div class="effect-desc">Bernanke–Gertler channel; 20–60 bps Δ-Kd literature range (mid 40 bps on the debt weight). Not yet measured.</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--pos)" id="eff-col">+$0M</div>
@@ -543,8 +508,8 @@
         </div>
         <div class="effect-row">
           <div>
-            <div class="effect-name">Information Efficiency Gain <span class="badge lit">Literature + Proxy</span></div>
-            <div class="effect-desc">Easley–O'Hara channel; 0–150 bps literature range (mid 75 bps scaled). Untested directly — requires microstructure data; structural proxy non-significant.</div>
+            <div class="effect-name">Information Efficiency Gain <span class="badge lit">Literature</span></div>
+            <div class="effect-desc">Easley–O'Hara channel; 0–150 bps literature range (mid 75 bps scaled). Untested directly — requires microstructure data.</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--pos)" id="eff-info">+$0M</div>
@@ -554,21 +519,21 @@
         <div class="effect-row">
           <div>
             <div class="effect-name">Smart-Contract Execution Risk <span class="badge dir">Directional</span></div>
-            <div class="effect-desc">Direction inferred from the study's significant negative announcement reaction (−0.260%, p = 0.002). Audit mitigation literature-assumed — 0/1,169 sample events disclosed an audit.</div>
+            <div class="effect-desc">Sign from theory: code risk raises the required return. The size is an assumption, and so is the mitigation through an audit.</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--neg)" id="eff-sc">−$0M</div>
-            <div class="effect-direction" style="color:var(--neg)">risk-priced</div>
+            <div class="effect-direction" style="color:var(--muted)">assumed</div>
           </div>
         </div>
         <div class="effect-row">
           <div>
-            <div class="effect-name">Regulatory Uncertainty Haircut <span class="badge dir">Directional · Not Robust</span></div>
-            <div class="effect-desc">An apparent jurisdiction gradient (analytic p &lt; 0.001) collapses under the robustness battery: wild-cluster bootstrap p = 0.31; p = 0.85 excluding one misbenchmarked firm; absorbed by announcement-composition controls. Treated as a theoretical clarity mapping, not an empirical estimate.</div>
+            <div class="effect-name">Regulatory Uncertainty Haircut <span class="badge dir">Directional</span></div>
+            <div class="effect-desc">Theoretical mapping: the clearer the rules, the lower the uncertainty. Not an empirical estimate.</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--neg)" id="eff-reg">−$0M</div>
-            <div class="effect-direction" style="color:var(--neg)">jurisdiction-priced</div>
+            <div class="effect-direction" style="color:var(--muted)">assumed</div>
           </div>
         </div>
         <div class="effect-row">
@@ -599,8 +564,8 @@
       <div id="heatmap-container"></div>
       <div style="font-size:10px;color:var(--muted);margin-top:12px;line-height:1.6">
         Rows = % of asset tokenized. Columns = Token Liquidity Score (1–10). Values = modelled net WACC-channel
-        effect in basis points for the selected asset class and jurisdiction. Theoretical model output — the
-        empirical announcement-window reaction in the study was negative on average.
+        effect in basis points for the selected asset class and jurisdiction. Theoretical model output,
+        not a measured effect.
       </div>
     </div>
   </main>
@@ -613,29 +578,27 @@
   commercial use.<br><br>
   <b>Disclaimer.</b> Research instrument only — not investment, legal, tax, or accounting advice; no
   recommendation, solicitation, or offer in any jurisdiction (incl. MiFID II, U.S. Investment Advisers Act 1940,
-  Singapore Financial Advisers Act 2001). Empirical values derive from one academic event study (1,169 firm-events,
-  35 firms, 2021–2025) with documented limitations; the significance of the liquidity result is under review;
-  information-asymmetry and collateral channels are literature-assumed; smart-contract risk is directional. Outputs
-  are illustrative research estimates, not valuations. Provided "as is", without warranty; no liability accepted for
+  Singapore Financial Advisers Act 2001). The liquidity, information-asymmetry and collateral
+  channels are literature-assumed; smart-contract and regulatory risk are assumptions with a sign from theory. The
+  event study of the paper is under review and is not used here. Outputs are illustrative research estimates, not
+  valuations. Provided "as is", without warranty; no liability accepted for
   reliance on this tool.
 </footer>
 
 <script>
-  /* ====== PAPER-CALIBRATED DATA ====== */
+  /* ====== LITERATURE VALUES AND ASSUMPTIONS ====== */
   // ILP_max: literature illiquidity premium (% p.a.) — Amihud–Mendelson family.
-  // caar/p/n: the study's announcement-window CAAR per asset class (-1,+1).
   const ASSETS = {
-    'Supply Chain':   { ilp: 1.80, caar: -0.00, p: null,  n: 1   },
-    'Receivables':    { ilp: 1.60, caar: -0.90, p: 0.54,  n: 2   },
-    'Real Estate':    { ilp: 1.20, caar: -0.14, p: 0.63,  n: 104 },
-    'Fund':           { ilp: 0.80, caar: -0.58, p: 0.016, n: 112 },
-    'Bond':           { ilp: 0.60, caar: -0.34, p: 0.048, n: 226 },
-    'Gold/Commodity': { ilp: 0.40, caar: 0.44,  p: 0.13,  n: 22  },
-    'Equity':         { ilp: 0.20, caar: -0.27, p: 0.36,  n: 82  },
-    'Deposit':        { ilp: 0.10, caar: -0.21, p: 0.20,  n: 231 }
+    'Supply Chain':   { ilp: 1.80 },
+    'Receivables':    { ilp: 1.60 },
+    'Real Estate':    { ilp: 1.20 },
+    'Fund':           { ilp: 0.80 },
+    'Bond':           { ilp: 0.60 },
+    'Gold/Commodity': { ilp: 0.40 },
+    'Equity':         { ilp: 0.20 },
+    'Deposit':        { ilp: 0.10 }
   };
-  // Regulatory haircut (% on WACC at full tokenization) — theoretical clarity mapping,
-  // span anchored to the study's significant five-jurisdiction gradient.
+  // Regulatory haircut (% on WACC at full tokenization) — theoretical clarity mapping; the span is an assumption.
   function regSpreadFor(score, tf) {
     const base = 0.20, perPoint = 0.117;   // SG/CH 0.20% ... US 0.55% at tf = 1
     return (base + (5 - score) * perPoint) * tf;
@@ -680,12 +643,12 @@
   /* ====== MODEL ====== */
   function channels(tf, liqN, score, audit, asset, de) {
     const a = ASSETS[asset];
-    const dLP  = tf * liqN * a.ilp;                                   // ch.1 — literature potential (announcement test: null)
+    const dLP  = tf * liqN * a.ilp;                                   // ch.1 — literature potential
     const dIAP = tf * liqN * LIT.iapMid;                              // ch.2 — literature 0–1.5%, mid
     const wd   = de / (1 + de);
     const dKd  = tf * LIT.dKdMid * wd;                                // ch.3 — literature 20–60bps on debt weight
     const sc   = LIT.scBase * (1 - audit * LIT.auditMitigation) * tf; // ch.4a — directional
-    const reg  = regSpreadFor(score, tf);                             // ch.4b — jurisdiction (theoretical mapping; not robust empirically, WCB p = 0.31)
+    const reg  = regSpreadFor(score, tf);                             // ch.4b — jurisdiction (theoretical mapping, assumption)
     return { dLP: dLP, dIAP: dIAP, dKd: dKd, sc: sc, reg: reg };
   }
 
@@ -721,10 +684,6 @@
     document.getElementById('kpi-liq').textContent = '−' + Math.round(ch.dLP * 100) + ' bps';
 
     const a = ASSETS[asset];
-    document.getElementById('kpi-caar').textContent = (a.caar >= 0 ? '+' : '') + fmt(a.caar, 2) + '%';
-    document.getElementById('kpi-caar-note').textContent =
-      a.p === null ? 'Study CAAR · N=' + a.n + ' (too small to test)'
-      : 'Study CAAR · N=' + a.n + ' · p=' + a.p + (a.p < 0.05 ? ' — significant' : ' — n.s.');
 
     const iliqRes = Math.max(0.05, a.ilp - ch.dLP);
     const infoRes = Math.max(0.05, LIT.iapMid - ch.dIAP);
@@ -750,10 +709,7 @@
     document.getElementById('eff-net').textContent  = fmtM(netEff);
 
     document.getElementById('asset-meta').innerHTML =
-      '<b>' + asset + '</b> — ILP<sub>max</sub> <span class="mono">' + a.ilp.toFixed(2) + '%</span> (literature) · ' +
-      'study CAAR <span class="mono">' + (a.caar >= 0 ? '+' : '') + a.caar.toFixed(2) + '%</span>' +
-      (a.p === null ? ' (N=' + a.n + ', untestable)'
-        : ' (N=' + a.n + ', p=' + a.p + (a.p < 0.05 ? ' — significant' : ' — n.s.') + ')');
+      '<b>' + asset + '</b> — ILP<sub>max</sub> <span class="mono">' + a.ilp.toFixed(2) + '%</span> (literature)';
 
     renderScenarios(tf, liqN, score, de, wacc);
     renderHeatmap(score, de);

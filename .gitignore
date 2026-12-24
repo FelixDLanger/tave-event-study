@@ -24,6 +24,7 @@ tave_results*
 # ---- Outputs ----
 *.png
 !TAVE_Framework_Figure1.png
+!TAVE_Framework.png
 *.pdf
 !docs/*.pdf
 

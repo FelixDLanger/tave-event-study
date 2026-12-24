@@ -14,9 +14,9 @@ Replication code and open-source valuation tool for the paper:
 Enterprise asset tokenization is moving from pilot to production, but valuation
 practice has no line item for the economic changes it produces. **TAVE** maps
 tokenization onto the weighted average cost of capital through five named
-channels, each anchored in established asset-pricing theory, and tests the
-framework on the largest verified sample of enterprise tokenization events
-assembled to date.
+channels, each anchored in established asset-pricing theory. The paper adds a
+practitioner survey and an event study of tokenization announcements; the event
+study is under review.
 
 ```
 WACC_TAVE = WACC_base
@@ -24,44 +24,31 @@ WACC_TAVE = WACC_base
             + SC_spread + Reg_spread             ← risk channels
 ```
 
-![TAVE framework](tave-event-study-upload/TAVE_Framework_Figure1.png)
+![TAVE framework](tave-event-study-upload/TAVE_Framework.png)
 
-## Headline results
+## Event study under review (December 2026)
 
-| Finding | Evidence |
-|---|---|
-| Markets price tokenization announcements **negatively** | CAAR −0.260%, BMP *p* = 0.002, N = 1,169; significant at 1% in all five windows (these *p*-values treat all events as independent, see below) |
-| **No** cross-sectional covariate robustly differentiates the reaction | Jurisdiction effect collapses: wild cluster bootstrap *p* = 0.31; *p* = 0.85 ex-one-firm; absorbed by announcement-type controls |
-| **Liquidity:** price impact lower after announcements, **result under review** | Amihud price impact −2.70% vs matched non-announcing peers (reported *p* < 0.001, not reliable, see below); baseline illiquidity not priced cross-sectionally (*p* = 0.63) |
-| Complete **audit-disclosure null** | 0 of 1,169 events disclosed an independent smart-contract audit |
+**Please do not use the event-study results of the paper for now.** A check of the
+sample showed that the SEC search had attached filings to companies that did not make
+them. The sample has to be rebuilt before these results can be judged:
 
-A methodological note worth flagging: an apparently decisive jurisdiction
-result (analytic *p* < 0.001, *t* = −9.0) proved to be a **few-cluster
-artifact**, detected by this repository's own robustness battery. The code that
-falsifies the finding ships alongside the code that produced it.
+- the average announcement return (−0.260%)
+- the change in price impact, the liquidity result (−2.70%)
+- the tests by jurisdiction, asset class and provenance
+- the audit count (0 of 1,169 events)
 
-## Open point: significance of the two headline tests (December 2026)
+**Not affected:** the five channels and their theory, the literature ranges, the
+practitioner survey (N = 12) and the calculation in the valuation tool, which uses
+literature values and assumptions only.
 
-The tests behind the first and third row treat about 1,170 events of 35 firms as
-independent observations. They are not. Similar firms announce on the same market
-days, the 60-day liquidity windows of one firm overlap, and many events share the
-same comparison firms. In addition, average *percentage* changes come out higher
-for firms with noisier trading. If the comparison firms trade less evenly than the
-announcing firms, the difference is negative without any effect.
+Corrected in the code:
 
-In simulations shaped like this sample, with no effect at all
-([`inference_simulation.py`](tave-event-study-upload/inference_simulation.py)):
-
-- **Announcement return:** the test reports *p* < 0.05 in 9 to 12% of samples
-  instead of 5%. The negative reaction probably holds, at a weaker significance.
-- **Liquidity:** the test reports *p* < 0.05 in 19 to 48% of samples and shows an
-  average change of up to −1.7%. The reported −2.70% may partly or wholly be an
-  artifact.
-
-The analysis module now reports both results in a form that allows for this: event
-returns clustered by calendar month, and the liquidity change compared with the same
-calculation on random dates. The figures above are those of the paper; they will be
-updated after the next run on the original data.
+- The SEC search is limited to the company's own filings, and each result is checked again.
+- A news item counts only if its headline names the company.
+- A sample collected before the correction is recognized and collected again.
+- The tests allow for events that share market days, overlapping windows and comparison
+  firms. Treating all events as independent makes *p*-values too small; how much is shown
+  in [`inference_simulation.py`](tave-event-study-upload/inference_simulation.py).
 
 ## Repository contents
 
@@ -77,7 +64,8 @@ the tool and the citation file are in the root folder.
 | `build_notebooks.py` | Deterministic builder that regenerates the Colab notebooks from the two source modules |
 | `TAVE Full Pipeline.ipynb` | The Colab notebook: both modules and the run cells |
 | `index.html` | The TAVE valuation tool — single-file, no build step, evidence-labeled parameters |
-| `TAVE_Framework_Figure1.png` / `.svg` | Framework diagram (Figure 1 of the paper) |
+| `TAVE_Framework.png` | Framework diagram with the current evidence status |
+| `TAVE_Framework_Figure1.png` / `.svg` | Figure 1 as printed in the paper; its evidence column is out of date |
 | `CITATION.cff` | Machine-readable citation metadata |
 | `DISCLAIMER.md` | Scope, limitations, and what the model is **not** |
 
@@ -101,23 +89,25 @@ Open `TAVE Full Pipeline.ipynb` in Google Colab and choose Run all. `build_noteb
 regenerates the notebook from the two source modules.
 
 The pipeline is **cache-first**: a healthy master file is analyzed directly
-with no re-scrape, so reruns are deterministic. Set `prefer_cache=False` only
-to deliberately refresh source data. The master database is *not* committed —
+with no re-scrape, so reruns are deterministic. A master file from before December
+2026 is not healthy: it is collected again. Set `prefer_cache=False` only to
+deliberately refresh source data. The master database is *not* committed —
 it regenerates from public sources.
 
 **Verification built in.** Every run performs a self-test of all defined
 functions, canary-firm checks per market (known anchor events must be
-present), index-health validation, and a read-back integrity check before
-analysis.
+present), a check that no SEC filing is listed under two companies, index-health
+validation, and a read-back integrity check before analysis.
 
 ## The valuation tool
 
 `index.html` runs in any browser with no server or build step.
 Its design principle is that **evidence status travels with every parameter**:
 
-- **Empirical** — effect measured in this study (the liquidity channel; its significance is under review)
-- **Directional** — sign established, magnitude not (smart-contract risk)
-- **Literature-assumed** — magnitude imported with a sensitivity range, untested here (information, collateral, and — after the robustness battery — regulatory)
+- **Literature** — magnitude taken from published work, not measured here (liquidity, information, collateral)
+- **Directional** — sign from theory, magnitude assumed (smart-contract and regulatory risk)
+
+No channel carries a value measured in the event study while that study is under review.
 
 The tool deliberately produces a **decomposition, not a point estimate**,
 because the evidence does not support one.

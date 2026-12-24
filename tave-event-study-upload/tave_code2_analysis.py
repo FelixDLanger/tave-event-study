@@ -139,6 +139,14 @@ def _prepare_events_in_memory(df_in):
     return df
 
 
+def _shared_filings(df) -> int:
+    """SEC filings listed under more than one firm. There must be none (see Code 1, December 2026)."""
+    if not {"source", "accession_no", "firm_name"} <= set(df.columns):
+        return 0
+    n = df[df["source"] == "EDGAR"].groupby("accession_no")["firm_name"].nunique()
+    return int((n > 1).sum())
+
+
 def load_events() -> pd.DataFrame:
     """Load verified events from the master database."""
     # Freshness guard: report the file's age + per-market breakdown so a STALE
@@ -156,6 +164,10 @@ def load_events() -> pd.DataFrame:
         pass
 
     df = pd.read_excel(INPUT_FILE, sheet_name="Events_Classified")
+    if _shared_filings(df):
+        raise ValueError(f"{_shared_filings(df)} SEC filings in this sample are listed under several firms. It was "
+                         "collected before the SEC search was corrected (December 2026). Collect a new sample first: "
+                         "run_pipeline() does this by itself.")
     df["event_date"] = pd.to_datetime(df["event_date"])
 
     # Show what markets are actually in the file BEFORE filtering — the fastest
@@ -2109,6 +2121,9 @@ def _cached_file_is_healthy(markets=("US", "SGX", "SIX", "XETRA", "LSE"), min_pe
         return False, f"no readable master file ({e}) → scrape fresh"
     if "exchange" not in df.columns or df.empty:
         return False, "master file has no events/exchange column → scrape fresh"
+    if _shared_filings(df):
+        return False, (f"{_shared_filings(df)} SEC filings are listed under several firms "
+                       "(collected before the search was corrected) → scrape fresh")
 
     # Canary firms per market (mirror of Code 1's CANARY_EVENTS, kept local so Code 2
     # needs no import from Code 1; only the firm substring matters here).

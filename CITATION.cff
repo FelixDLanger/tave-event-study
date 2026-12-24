@@ -4,8 +4,9 @@ title: "TAVE - Tokenized Asset Valuation Engine: event-study pipeline and valuat
 abstract: >-
   Replication code for a five-channel framework mapping enterprise asset
   tokenization onto the weighted average cost of capital, an event study of
-  1,169 verified tokenization announcements by 35 listed firms (2021-2025),
-  and an open-source valuation tool implementing the framework.
+  tokenization announcements by listed firms (2021-2025; under review since
+  December 2026, the sample has to be rebuilt), and an open-source valuation
+  tool implementing the framework.
 type: software
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/FelixDLanger/tave-event-study"

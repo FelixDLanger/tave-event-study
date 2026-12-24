@@ -23,25 +23,22 @@ assumptions**, and it is only as reliable as those assumptions.
 
 Channels carry **different evidentiary weight**, and the tool labels each one:
 
-- **Empirical** - an effect measured in the underlying study.
-- **Directional** - a sign established by evidence, magnitude not established.
-- **Literature-assumed** - a magnitude imported from prior work, untested here,
-  reported with a sensitivity range.
+- **Literature** - a magnitude taken from prior work, not measured here.
+- **Directional** - a sign from theory, magnitude assumed.
+
+No channel carries a value measured in the event study, which is under review
+(see README).
 
 A calibrated assumption must never be read as an estimated effect.
 
 ## Known limitations
 
-- The event study measures announcement-window reactions, not long-horizon
-  programme value.
-- Cross-sectional inference rests on a small number of firm clusters; the
-  wild cluster bootstrap is the governing inference, not analytic
-  standard errors.
-- The liquidity result is control-adjusted but not randomized: firms
-  self-select into tokenization. Its reported significance treats
-  overlapping events as independent and is under review (see README).
-- The significance of the announcement return is overstated for the same
-  reason, to a smaller degree.
+- The event study is under review: its sample attached SEC filings to
+  companies that did not make them and has to be rebuilt (see README).
+  Please do not use its results until then.
+- Also after that it measures announcement-window reactions, not long-horizon
+  programme value. Firms self-select into tokenization, and cross-sectional
+  inference rests on a small number of firm clusters.
 - The framework operates on the discount rate; cash-flow effects of
   tokenization are outside its scope.
 - The practitioner-perception layer (N = 12) is interpreted qualitatively

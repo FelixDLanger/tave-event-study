@@ -35,6 +35,7 @@
 #   !pip install requests pandas numpy tqdm beautifulsoup4 lxml openpyxl yfinance simfin
 # ─────────────────────────────────────────────────────────────────────────────
 
+import json
 import requests
 import pandas as pd
 import numpy as np
@@ -346,6 +347,61 @@ def _date_in_range(date_str: str) -> bool:
         return False
 
 
+# ── WHOSE EVENT IS IT? ───────────────────────────────────────────────────────
+# Corrected in December 2026. The SEC search was sent the company name under a
+# parameter it does not know ("entity") and searched all filers, so one filing was
+# listed under up to 17 firms. It is now limited to the firm's own filer number (CIK),
+# and every result is checked again. A news item counts only if the headline names
+# the firm.
+HEADLINE_NAMES = {
+    "D05.SI": ["DBS"], "S68.SI": ["Singapore Exchange", "SGX"], "O39.SI": ["OCBC"],
+    "U11.SI": ["UOB", "United Overseas Bank"], "9CI.SI": ["CapitaLand"], "BN4.SI": ["Keppel"],
+    "N2IU.SI": ["Mapletree"], "SIE.DE": ["Siemens"], "DBK.DE": ["Deutsche Bank"],
+    "CBK.DE": ["Commerzbank"], "DWS.DE": ["DWS"],
+    "DB1.DE": ["Deutsche Boerse", "Deutsche Börse", "Clearstream", "Eurex"],
+    "HSBA.L": ["HSBC"], "BARC.L": ["Barclays"], "STAN.L": ["Standard Chartered", "StanChart"],
+    "LSEG.L": ["LSEG", "London Stock Exchange"], "SDR.L": ["Schroders"], "LLOY.L": ["Lloyds"],
+    "ABDN.L": ["abrdn", "Aberdeen"], "UBSG.SW": ["UBS"], "BAER.SW": ["Julius Baer", "Julius Bär"],
+    "ZURN.SW": ["Zurich Insurance"], "PGHN.SW": ["Partners Group"], "VONN.SW": ["Vontobel"],
+    "SQN.SW": ["Swissquote"], "BCVN.SW": ["Banque Cantonale Vaudoise", "BCV"],
+    "BSKP.SW": ["Basler Kantonalbank", "BKB"],
+}
+
+
+def _own_filing(firm, source) -> bool:
+    """True if the firm itself is a filer of this SEC document."""
+    return int(firm["cik"]) in {int(c) for c in source.get("ciks") or [] if str(c).strip().isdigit()}
+
+
+def _names_firm(yf_ticker, firm_name, headline) -> bool:
+    """True if the headline names the firm, as a whole word."""
+    names = HEADLINE_NAMES.get(str(yf_ticker), [str(firm_name)])
+    return any(re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", str(headline), re.IGNORECASE) for n in names)
+
+
+def own_events(events_df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Keep the rows that belong to the firm they are listed under. In a sample collected
+    before the correction, one SEC filing is listed under several firms: all its SEC rows
+    are dropped, so that they are collected again.
+    """
+    if events_df is None or events_df.empty or "source" not in events_df.columns:
+        return events_df
+    df = events_df
+    sec = df["source"] == "EDGAR"
+    if sec.any() and df[sec].groupby("accession_no")["firm_name"].nunique().max() > 1:
+        print(f"  ⚠ {int(sec.sum())} SEC rows dropped: the same filing is listed under several firms.")
+        df = df[~sec]
+    news = df["source"] == "GoogleNews"
+    if news.any():
+        named = [_names_firm(t, n, h) for t, n, h in zip(df["yf_ticker"], df["firm_name"], df["headline"])]
+        keep = ~news | pd.Series(named, index=df.index)
+        if (~keep).any():
+            print(f"  ⚠ {int((~keep).sum())} news rows dropped: the headline does not name the firm.")
+        df = df[keep]
+    return df.copy()
+
+
 def _base_row(firm, kw, date, form, accession, source, url, headline, body=""):
     """Build a standardized event row with classification applied."""
     cls = classify_event(headline, body)
@@ -448,7 +504,7 @@ def collect_edgar(firm, fetch_body=True) -> list:
             params = {
                 "q": kw, "dateRange": "custom",
                 "startdt": START_DATE, "enddt": END_DATE,
-                "entity": firm["name"],
+                "ciks": f"{int(firm['cik']):010d}",
                 "forms": "8-K,6-K",
             }
             r = requests.get(endpoint, params=params, headers=headers, timeout=20)
@@ -457,6 +513,8 @@ def collect_edgar(firm, fetch_body=True) -> list:
             hits = r.json().get("hits", {}).get("hits", [])
             for hit in hits:
                 src = hit.get("_source", {})
+                if not _own_filing(firm, src):      # filed by another company
+                    continue
                 acc = hit.get("_id", "").split(":")[0]
                 date = src.get("file_date", "")
                 if not _date_in_range(date):
@@ -464,7 +522,7 @@ def collect_edgar(firm, fetch_body=True) -> list:
                 # Keep the most specific keyword that matched this filing
                 if acc not in candidates or (kw in specific_keywords and not candidates[acc]["matched_specific"]):
                     candidates[acc] = {
-                        "date": date, "form": src.get("form_type", "8-K"),
+                        "date": date, "form": src.get("form") or "8-K",
                         "kw": kw.strip('"'), "matched_specific": kw in specific_keywords,
                     }
             time.sleep(0.15)
@@ -825,6 +883,8 @@ def collect_google_news(firm) -> list:
                 # Require a genuine tokenization keyword in the headline (drop loose matches)
                 if not any(k.lower() in low for k in TOKENIZATION_KEYWORDS):
                     continue
+                if not _names_firm(firm["yf"], name, title):
+                    continue
                 # Parse the RSS date (RFC-822, e.g. 'Mon, 04 Sep 2024 ...')
                 date = ""
                 if published:
@@ -1079,6 +1139,10 @@ def run_extension_collection(extension=None):
         print("  ✗ Events_Classified sheet empty — aborting (nothing to extend).")
         return None
     master["event_date"] = pd.to_datetime(master["event_date"], errors="coerce")
+    if len(own_events(master)) < len(master):
+        print("  ✗ The master file was collected before the SEC search was corrected.")
+        print("    Run the pipeline cell first (it collects a new sample), then this cell again.")
+        return None
     existing = set(master["firm_name"].astype(str).unique())
     n_before = len(master)
 
@@ -1766,7 +1830,7 @@ def _load_cached_market(market):
     if not os.path.isfile(OUTPUT_FILE):
         return None
     try:
-        prev = pd.read_excel(OUTPUT_FILE, sheet_name="Events_Classified")
+        prev = own_events(pd.read_excel(OUTPUT_FILE, sheet_name="Events_Classified"))
         prev = prev[prev["exchange"] == market].copy()
         if prev.empty:
             return None
@@ -2118,7 +2182,7 @@ def self_test():
     line' class of bug in <1 second instead of 15 minutes in. Returns True if OK.
     """
     required = [
-        "classify_event", "_base_row", "_date_in_range",
+        "classify_event", "_base_row", "_date_in_range", "_own_filing", "_names_firm", "own_events",
         "collect_edgar", "_fetch_edgar_doc_text", "collect_sgx", "collect_six",
         "collect_newsroom", "collect_google_news", "collect_eqs", "collect_rns", "collect_hkex", "collect_tse",
         "score_impact", "deduplicate_events", "_resolve_cluster",
