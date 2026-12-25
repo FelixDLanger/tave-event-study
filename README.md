@@ -51,7 +51,7 @@ Corrected in the code:
   in [`inference_simulation.py`](tave-event-study-upload/inference_simulation.py).
 
 **The new event study** is built from scratch in one notebook:
-[Open TAVE event study · v2.3 in Colab](https://colab.research.google.com/github/FelixDLanger/tave-event-study/blob/main/TAVE_event_study_v2.ipynb).
+[Open TAVE event study · v2.4 in Colab](https://colab.research.google.com/github/FelixDLanger/tave-event-study/blob/main/TAVE_event_study_v2.ipynb).
 It collects the announcements again and locks hypotheses, tests and exclusions before
 the first return is calculated. It has no results yet.
 
@@ -63,7 +63,7 @@ the tool and the citation file are in the root folder.
 
 | File | Purpose |
 |---|---|
-| `TAVE_event_study_v2.ipynb` | The new event study (v2.3): collects the candidates and the company news around each event, locks the design, runs the checks and tests |
+| `TAVE_event_study_v2.ipynb` | The new event study (v2.4): collects the candidates together with the company news around each event, locks the design, runs the checks and tests |
 | `tave_code1_collection.py` | Event collection from primary disclosure systems (SEC EDGAR, SGXNet, SIX, XETRA, LSE), classification, de-duplication, canary verification, sample extension |
 | `tave_code2_analysis.py` | Event study, significance tests, cross-sectional regressions, wild cluster bootstrap, matched-control DiD with randomization test, placebo battery, exports |
 | `inference_simulation.py` | How often the two headline tests report an effect when there is none |
