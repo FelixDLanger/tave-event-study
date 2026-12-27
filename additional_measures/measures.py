@@ -149,7 +149,7 @@ def yearly_result(an, d, grid, seed):
     year = d.groupby("block")["value"].agg(["sum", "size"])
     rest = (d["value"].sum() - year["sum"]) / (len(d) - year["size"]) - r["shifted_mean"]
     one = (d["value"].sum() - d.groupby("key")["value"].sum()) / (len(d) - d.groupby("key").size()) - r["shifted_mean"]
-    return r | {"planned_low": r["low"], "planned_high": r["high"], "low": r["effect"] - hi * r["se"], "high": r["effect"] - lo * r["se"], "planned_interval_misses": float(np.mean(out)),
+    return r | {"calibrated_p": float((1 + np.sum(np.abs(t) >= abs(r["effect"] / r["se"]))) / (1 + np.isfinite(t).sum())), "planned_low": r["low"], "planned_high": r["high"], "low": r["effect"] - hi * r["se"], "high": r["effect"] - lo * r["se"], "planned_interval_misses": float(np.mean(out)),
                 "own": float(d["own"].mean()), "matched": float(d["matched_mean"].mean()), "median": float(d["value"].median()), "detectable": detectable(r["se"], 0.05) * (hi - lo) / 3.92,
                 "one_year_left_out": f"{rest.min():+.4f} (without {rest.idxmin()}) to {rest.max():+.4f} (without {rest.idxmax()})",
                 "one_company_left_out": f"{one.min():+.4f} (without {one.idxmin()}) to {one.max():+.4f} (without {one.idxmax()})",
