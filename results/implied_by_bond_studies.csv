@@ -1,0 +1,3 @@
+source,events,median_size_usd,median_size_to_market_value,saving_per_year_at_median_size_usd,saving_over_life_share_of_size,median_saving_to_market_value,smallest_detectable_reaction,size_to_market_value_needed,size_needed_if_rolled_over_for_ever_at_5pct
+ECB,72,66000000.0,0.001000475005821039,92400.0,0.004956,4.9583541288490695e-06,0.004023200375974182,0.8117837723918848,0.1436857277133636
+HKMA,72,66000000.0,0.001000475005821039,514800.0,0.029812,2.9826160873536815e-05,0.004023200375974182,0.1349523807853945,0.0257897459998345

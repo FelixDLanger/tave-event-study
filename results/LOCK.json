@@ -1,0 +1,5000 @@
+{
+ "locked_utc": "2026-12-27T15:33:47+00:00",
+ "sha256": {
+  "event list": "c8a7e088f5d353fdbaf199218e72b45b158d7a8e2de68dc1a928e723f1f103b4",
+  "design": "5a00d91c6e8b57949ea8fe176e8b962f4ab5ba3ff526b5888d4bd93c1b57fb10",
+  "excluded events": "aefd7ca3562d5d6092f81a436eff7a24dd82148ff9532dd83511bd576a9d240b",
+  "matched companies": "9fde1071b564dadd6b3cb675d4d3ac592b7b10803a46da84683f10e7d7103e09",
+  "days 0": "022ac597e2f548645e70b51aa979e3d8f032a1df873e975cb6d3c6adf7b2f587",
+  "code": "54c13c9c8fb11c0f39764329adbdca5cae96d99a5c9fe5d88e3642777c67deb2"
+ },
+ "design": {
+  "hypotheses": {
+   "H1": "Mean abnormal return of the share over days -1 to +1 around the announcement differs from zero (two-sided).",
+   "H2": "Mean log change of the Amihud price impact, 60 trading days after against 60 before (days -5 to +5 left out), minus the mean of three matched companies, differs from its value at shifted dates (two-sided)."
+  },
+  "correction": "Holm across H1 and H2 at 5%. Everything else is exploratory.",
+  "period": [
+   "2019-01-01",
+   "2026-08-31"
+  ],
+  "h1_window": [
+   -1,
+   1
+  ],
+  "estimation": [
+   -250,
+   -31
+  ],
+  "estimation_min_days": 120,
+  "h2_days": 60,
+  "h2_gap": 5,
+  "h2_min_days": 40,
+  "controls": 3,
+  "control_event_gap": 65,
+  "h1_test": "Boehmer-Musumeci-Poulsen on standardized abnormal returns with forecast-error correction; Kolari-Pynnönen correction with the residual correlation of event pairs whose windows overlap, weighted by the overlap; never lets the correction raise the statistic",
+  "h2_test": "Randomization: every calendar month of events moves as one block, all companies together, to another place in the price history at least 21 weekdays away; shifted dates keep out results days like the events do; p = (1 + draws at least as far from their mean as the estimate) / (1 + draws)",
+  "shift": [
+   21,
+   4000
+  ],
+  "shift_first_plan": [
+   21,
+   250
+  ],
+  "draws": 2000,
+  "alpha": 0.05,
+  "power": 0.8,
+  "seed": 20261224,
+  "exclusions": [
+   "results, dividend change, guidance or M&A news of the same company within two trading days of day 0",
+   "a takeover offer for the company is open, from two trading days before the offer to two after its end",
+   "another coded event of the same company in the five trading days before",
+   "no usable price history"
+  ],
+  "other_news": "results days from SEC item 2.02 and Yahoo's calendar (day at the home market); dividends, guidance and deals read by hand from the headlines of the days around every event, before any price is loaded",
+  "price_errors": "days quoted in another unit (factor 100) are converted; single days more than 80% off both neighbours are dropped",
+  "confound_days": 2,
+  "same_company_days": 5,
+  "min_events": 110,
+  "max_company_share": 0.1,
+  "market_value": "close on day -6 times shares outstanding then (latest count where Yahoo has no history), in US dollars",
+  "day0": "first trading day on which the home market could react; at or after the close counts for the next day; without a time the publication day counts",
+  "borderline": "an announcement that meets the four conditions only on one reading is marked when it is coded; the main result follows the coder's decision, and all borderline cases are also left out and also counted (extreme-coding bounds)",
+  "robustness": [
+   "curated lists only",
+   "time of day known",
+   "borderline cases all left out",
+   "borderline cases all counted",
+   "global financials index as second factor (H1)",
+   "winsorized at 1% and 99% of all days",
+   "equal weight per company",
+   "events left out for other company news or an open takeover offer counted back in",
+   "no other event of the company inside the 60-day windows (H2)",
+   "shifts of 21 to 250 weekdays only (H2)",
+   "each company left out once"
+  ],
+  "exploratory": [
+   "other windows: 0, 0 to +1, -1 to +3, -2 to +2, -5 to +5, -10 to +10, +2 to +20",
+   "asset class",
+   "pilot or live",
+   "program size relative to market value",
+   "jurisdiction",
+   "repeated from the published paper: slope on its regulatory clarity score, on the price impact before the announcement (its second market hypothesis) and on company size; change in share turnover against the matched companies",
+   "law on tokenized securities in the company's home country: change after it took effect, less the change over the same dates in countries without such a law; and all events with such a law in force against all without",
+   "share of unusually large reactions"
+  ],
+  "clarity": {
+   "US": 2,
+   "Japan": 3,
+   "EU": 4,
+   "UK": 4,
+   "Hong Kong": 4,
+   "Singapore": 5,
+   "Switzerland": 5
+  },
+  "laws": {
+   "rule": "first national or EU law in force that names tokenized or ledger-based securities and settles how they are issued, recorded or traded; no licenses for service providers alone, no guidance, no bills, no state law, no free zones; countries with at least five coded events; an event counts as after from the day on which the law took effect",
+   "in force since": {
+    "Thailand": "2018-05-14",
+    "France": "2018-07-01",
+    "Malaysia": "2019-01-15",
+    "Japan": "2020-05-01",
+    "Switzerland": "2021-02-01",
+    "Germany": "2021-06-10",
+    "Italy": "2023-03-18",
+    "Spain": "2023-03-23",
+    "Netherlands": "2023-03-23",
+    "UK": "2024-01-08",
+    "US": "none by August 31, 2026",
+    "Singapore": "none by August 31, 2026",
+    "Canada": "none by August 31, 2026",
+    "Australia": "none by August 31, 2026"
+   },
+   "estimate": "for every country with events on both sides: mean after - mean before, less mean after - mean before of all events in countries without such a law, split on the same day; countries weighted by before x after / (before + after); same randomization by months, no p-value",
+   "expected by the channel": "a higher share reaction once the law settles the legal classification; no expectation for the price impact"
+  },
+  "announcement_texts": "the page behind every counted announcement is read in full; sentences about an audit, a certification or an independent review of the code are listed and judged by hand; no prices are involved",
+  "exploratory_reporting": "effects with 95% intervals, no significance verdicts",
+  "positive_control": "abnormal returns on the same companies' results days must fall outside the usual 95% range far more often than on ordinary days",
+  "tickers": "a company whose ticker Yahoo does not know, or gives to somebody else, is skipped and listed; a ticker updated by hand later adds only that company's events, the locked sample stays as it is, and the results report it as a deviation with the first results next to it",
+  "winsor": [
+   0.01,
+   0.99
+  ],
+  "placebo_samples": 1000,
+  "placebo_band": [
+   0.02,
+   0.08
+  ],
+  "source_check": [
+   38,
+   40
+  ]
+ },
+ "events": 479,
+ "in_the_sample": 340,
+ "version": "2.6",
+ "versions": "Python 3.13.18, numpy 2.4.6, pandas 2.2.3, scipy 1.16.3, yfinance 1.9.0, pypdf 7.4.2, beautifulsoup4 4.13.5, openpyxl 3.1.5, matplotlib 3.10.0",
+ "ticker_updates": {
+  "ZION": [
+   "ZION",
+   ""
+  ],
+  "WBS": [
+   "WBS",
+   ""
+  ],
+  "FCNCA": [
+   "FCNCA",
+   ""
+  ],
+  "PEO.WA": [
+   "PEO.WA",
+   ""
+  ],
+  "BMW.DE": [
+   "BMW.DE",
+   ""
+  ],
+  "8053.T": [
+   "8053.T",
+   ""
+  ],
+  "7013.T": [
+   "7013.T",
+   ""
+  ],
+  "4768.T": [
+   "4768.T",
+   ""
+  ],
+  "3626.T": [
+   "3626.T",
+   ""
+  ],
+  "600016.SS": [
+   "600016.SS",
+   ""
+  ],
+  "3908.HK": [
+   "3908.HK",
+   ""
+  ],
+  "0165.HK": [
+   "0165.HK",
+   ""
+  ],
+  "ICICIPRULI.NS": [
+   "ICICIPRULI.NS",
+   ""
+  ],
+  "T82U.SI": [
+   "T82U.SI",
+   ""
+  ],
+  "0823.HK": [
+   "0823.HK",
+   ""
+  ],
+  "0004.HK": [
+   "0004.HK",
+   ""
+  ],
+  "S63.SI": [
+   "S63.SI",
+   ""
+  ],
+  "C07.SI": [
+   "C07.SI",
+   ""
+  ],
+  "V03.SI": [
+   "V03.SI",
+   ""
+  ],
+  "TRUE.BK": [
+   "TRUE.BK",
+   ""
+  ],
+  "TLKM.JK": [
+   "TLKM.JK",
+   ""
+  ],
+  "EXCL.JK": [
+   "EXCL.JK",
+   ""
+  ],
+  "030200.KS": [
+   "030200.KS",
+   ""
+  ],
+  "JDO.AX": [
+   "JDO.AX",
+   ""
+  ],
+  "YKBNK.IS": [
+   "YKBNK.IS",
+   ""
+  ],
+  "VAKBN.IS": [
+   "VAKBN.IS",
+   ""
+  ],
+  "HALKB.IS": [
+   "HALKB.IS",
+   ""
+  ],
+  "TSKB.IS": [
+   "TSKB.IS",
+   ""
+  ],
+  "CBQK.QA": [
+   "CBQK.QA",
+   ""
+  ],
+  "MARK.QA": [
+   "MARK.QA",
+   ""
+  ],
+  "INL.JO": [
+   "INL.JO",
+   ""
+  ],
+  "SANB11.SA": [
+   "SANB11.SA",
+   ""
+  ],
+  "BSAC": [
+   "BSAC",
+   ""
+  ],
+  "SYDB.CO": [
+   "ALSYDB.CO",
+   ""
+  ],
+  "HELN.SW": [
+   "HBAN.SW",
+   ""
+  ],
+  "PEHN.SW": [
+   "PMN.SW",
+   ""
+  ],
+  "PHNX.L": [
+   "SDLF.L",
+   ""
+  ]
+ },
+ "sample": {
+  "E2119-JPM": {
+   "key": "JPM",
+   "day0": "2019-02-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "C"
+   ]
+  },
+  "E0476-CBK": {
+   "key": "CBK",
+   "day0": "2019-02-21",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "A5G.IR",
+    "RBI.VI",
+    "MB.MI"
+   ]
+  },
+  "E0476-CON": {
+   "key": "CON",
+   "day0": "2019-02-21",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ML.PA",
+    "BA.L",
+    "ASSA-B.ST"
+   ]
+  },
+  "E0476-SIE": {
+   "key": "SIE",
+   "day0": "2019-02-21",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AIR.PA",
+    "SAF.PA",
+    "BMW.DE"
+   ]
+  },
+  "E0477-CBK": {
+   "key": "CBK",
+   "day0": "2019-03-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "A5G.IR",
+    "MB.MI",
+    "RBI.VI"
+   ]
+  },
+  "E0477-DB1": {
+   "key": "DB1",
+   "day0": "2019-03-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "LSEG.L",
+    "PGHN.SW",
+    "INVE-B.ST"
+   ]
+  },
+  "E0593-DB1": {
+   "key": "DB1",
+   "day0": "2019-03-11",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0477-DB1",
+   "matched": []
+  },
+  "E0593-SCMN": {
+   "key": "SCMN",
+   "day0": "2019-03-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BT-A.L",
+    "TEL.OL",
+    "TELIA.ST"
+   ]
+  },
+  "E0343-BME": {
+   "key": "BME",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0343-R4": {
+   "key": "R4",
+   "day0": "2019-03-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CMCX.L",
+    "FTK.DE",
+    "DBAN.DE"
+   ]
+  },
+  "E1115-TCS": {
+   "key": "TCS",
+   "day0": "2019-04-10",
+   "why": "other news within two days: results",
+   "why_detail": "2019-04-12 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0647-GLE": {
+   "key": "GLE",
+   "day0": "2019-04-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ABN.AS",
+    "STAN.L",
+    "SHB-A.ST"
+   ]
+  },
+  "E0156-ASX": {
+   "key": "ASX",
+   "day0": "2019-05-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CPU.AX",
+    "AMP.AX",
+    "CGF.AX"
+   ]
+  },
+  "E0474-TD": {
+   "key": "TD",
+   "day0": "2019-05-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "RY.TO",
+    "USB",
+    "C"
+   ]
+  },
+  "E0474-CBA": {
+   "key": "CBA",
+   "day0": "2019-05-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "WBC.AX",
+    "ANZ.AX",
+    "NAB.AX"
+   ]
+  },
+  "E1036-SAN": {
+   "key": "SAN",
+   "day0": "2019-06-19",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNP.PA",
+    "LLOY.L",
+    "INGA.AS"
+   ]
+  },
+  "E1214-VEDL": {
+   "key": "VEDL",
+   "day0": "2019-07-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "JSWSTEEL.NS",
+    "TATASTEEL.NS",
+    "HINDALCO.NS"
+   ]
+  },
+  "E1214-YESBANK": {
+   "key": "YESBANK",
+   "day0": "2019-07-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CANBK.NS",
+    "IDFCFIRSTB.NS",
+    "FEDERALBNK.NS"
+   ]
+  },
+  "E0998-O39": {
+   "key": "O39",
+   "day0": "2019-07-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "0998.HK",
+    "1988.HK",
+    "ICICIBANK.NS"
+   ]
+  },
+  "E0998-UBP": {
+   "key": "UBP",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0475-CBA": {
+   "key": "CBA",
+   "day0": "2019-08-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "WBC.AX",
+    "NAB.AX",
+    "ANZ.AX"
+   ]
+  },
+  "E0475-RY": {
+   "key": "RY",
+   "day0": "2019-08-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "USB",
+    "C",
+    "BNS.TO"
+   ]
+  },
+  "E0475-TD": {
+   "key": "TD",
+   "day0": "2019-08-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "USB",
+    "C",
+    "BNS.TO"
+   ]
+  },
+  "E1037-SAN": {
+   "key": "SAN",
+   "day0": "2019-09-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNP.PA",
+    "LLOY.L",
+    "ISP.MI"
+   ]
+  },
+  "E0478-CBK": {
+   "key": "CBK",
+   "day0": "2019-10-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "PEO.WA",
+    "A5G.IR",
+    "RBI.VI"
+   ]
+  },
+  "E0478-DB1": {
+   "key": "DB1",
+   "day0": "2019-10-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "PGHN.SW",
+    "LSEG.L",
+    "INVE-B.ST"
+   ]
+  },
+  "E0478-MUV2": {
+   "key": "MUV2",
+   "day0": "2019-10-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "PRU.L",
+    "G.MI",
+    "SREN.SW"
+   ]
+  },
+  "E0029-1818": {
+   "key": "1818",
+   "day0": "2019-11-01",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "039490.KS",
+    "1788.HK",
+    "U10.SI"
+   ]
+  },
+  "E0045-8306": {
+   "key": "8306",
+   "day0": "2019-11-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8316.T",
+    "8411.T",
+    "7182.T"
+   ]
+  },
+  "E0730-HSBA": {
+   "key": "HSBA",
+   "day0": "2019-11-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNP.PA",
+    "LLOY.L",
+    "INGA.AS"
+   ]
+  },
+  "E0730-S68": {
+   "key": "S68",
+   "day0": "2019-11-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "3908.HK",
+    "HDFCAMC.NS",
+    "MOTILALOFS.NS"
+   ]
+  },
+  "E0980-NTRS": {
+   "key": "NTRS",
+   "day0": "2019-11-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AMP",
+    "MSCI",
+    "KKR"
+   ]
+  },
+  "E0448-CBK": {
+   "key": "CBK",
+   "day0": "2019-12-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "PEO.WA",
+    "RBI.VI",
+    "BCVN.SW"
+   ]
+  },
+  "E0448-CSGN": {
+   "key": "CSGN",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0448-DB1": {
+   "key": "DB1",
+   "day0": "2019-12-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "PGHN.SW",
+    "INVE-B.ST",
+    "LSEG.L"
+   ]
+  },
+  "E0448-UBSG": {
+   "key": "UBSG",
+   "day0": "2019-12-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INGA.AS",
+    "ISP.MI",
+    "ACA.PA"
+   ]
+  },
+  "E0344-BME": {
+   "key": "BME",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0344-R4": {
+   "key": "R4",
+   "day0": "2019-12-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "GAM.SW",
+    "FTK.DE",
+    "CMCX.L"
+   ]
+  },
+  "E1019-RBI": {
+   "key": "RBI",
+   "day0": "2020-05-18",
+   "why": "other news within two days: results",
+   "why_detail": "2020-05-14 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0649-GLE": {
+   "key": "GLE",
+   "day0": "2020-05-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "NWG.L",
+    "SWED-A.ST",
+    "CABK.MC"
+   ]
+  },
+  "E1143-UBP": {
+   "key": "UBP",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E1111-TASE": {
+   "key": "TASE",
+   "day0": "2020-07-28",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "JSE.JO",
+    "CML.JO",
+    "HARL.TA"
+   ]
+  },
+  "E0030-1818": {
+   "key": "1818",
+   "day0": "2020-07-29",
+   "why": "other news within two days: results",
+   "why_detail": "2020-07-28 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0981-NTRS": {
+   "key": "NTRS",
+   "day0": "2020-08-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AMP",
+    "FDS",
+    "IBKR"
+   ]
+  },
+  "E0981-U10": {
+   "key": "U10",
+   "day0": "2020-08-12",
+   "why": "other news within two days: results",
+   "why_detail": "2020-08-14 https://www.investing.com/equities/uob-kay-hian-holdings-ltd-earnings",
+   "matched": []
+  },
+  "E0731-HSBA": {
+   "key": "HSBA",
+   "day0": "2020-09-01",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UBSG.SW",
+    "ISP.MI",
+    "SAN.MC"
+   ]
+  },
+  "E0731-S68": {
+   "key": "S68",
+   "day0": "2020-09-01",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "HDFCAMC.NS",
+    "MOTILALOFS.NS",
+    "006800.KS"
+   ]
+  },
+  "E0731-VC2": {
+   "key": "VC2",
+   "day0": "2020-09-01",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BN4.SI",
+    "S58.SI",
+    "V03.SI"
+   ]
+  },
+  "E0002-BNP": {
+   "key": "BNP",
+   "day0": "2020-09-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UBSG.SW",
+    "ISP.MI",
+    "SAN.MC"
+   ]
+  },
+  "E2127-JPM": {
+   "key": "JPM",
+   "day0": "2020-10-27",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "RY.TO",
+    "WFC"
+   ]
+  },
+  "E0007-0939": {
+   "key": "0939",
+   "day0": "2020-11-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "1288.HK",
+    "3968.HK",
+    "1398.HK"
+   ]
+  },
+  "E0031-1818": {
+   "key": "1818",
+   "day0": "2020-12-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "1788.HK",
+    "039490.KS",
+    "MCX.NS"
+   ]
+  },
+  "E1051-STAN": {
+   "key": "STAN",
+   "day0": "2020-12-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SHB-A.ST",
+    "SWED-A.ST",
+    "GLE.PA"
+   ]
+  },
+  "E1051-UBP": {
+   "key": "UBP",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0384-BNY": {
+   "key": "BNY",
+   "day0": "2020-12-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "WT",
+    "VRTS",
+    "PIPR"
+   ]
+  },
+  "E0384-GS": {
+   "key": "GS",
+   "day0": "2020-12-10",
+   "why": "other news within two days: deal",
+   "why_detail": "2020-12-08 https://news.google.com/rss/articles/CBMingFBVV95cUxQelZvTEtkdU9WZTBEOUFzck1ha2tMNEVwWFNPSDBzSmJSQzYzS2Z2eFI4bkxndmZCSll4c3hST19oV2k5OEUxM0xScjhSY0pXMGRBTllRLWc1RjVaemNHd1B2R1BMZWtQbm9GRVY3QU82bS1rb1V1akFnWnFWai1rdnpJOEtXZmZHVkxocnlRX0lSOWotSVpQTmljaEQ5QQ?oc=5",
+   "matched": []
+  },
+  "E0384-JPM": {
+   "key": "JPM",
+   "day0": "2020-12-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "C"
+   ]
+  },
+  "E0561-D05": {
+   "key": "D05",
+   "day0": "2020-12-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "3328.HK",
+    "KOTAKBANK.NS",
+    "600000.SS"
+   ]
+  },
+  "E0624-DBK": {
+   "key": "DBK",
+   "day0": "2021-01-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SEB-A.ST",
+    "UCG.MI",
+    "SWED-A.ST"
+   ]
+  },
+  "E1221-VNA": {
+   "key": "VNA",
+   "day0": "2021-01-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "DWNI.DE",
+    "SGRO.L",
+    "GFC.PA"
+   ]
+  },
+  "E2068-DB1": {
+   "key": "DB1",
+   "day0": "2021-01-19",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "PGHN.SW",
+    "EQT.ST",
+    "AMUN.PA"
+   ]
+  },
+  "E1028-S68": {
+   "key": "S68",
+   "day0": "2021-01-22",
+   "why": "other news within two days: results",
+   "why_detail": "2021-01-22 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0064-8316": {
+   "key": "8316",
+   "day0": "2021-01-29",
+   "why": "other news within two days: results",
+   "why_detail": "2021-02-02 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0064-8473": {
+   "key": "8473",
+   "day0": "2021-01-29",
+   "why": "other news within two days: results",
+   "why_detail": "2021-01-29 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E1029-S68": {
+   "key": "S68",
+   "day0": "2021-01-29",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E1028-S68",
+   "matched": []
+  },
+  "E0171-DB1": {
+   "key": "DB1",
+   "day0": "2021-03-24",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "PGHN.SW",
+    "EQT.ST",
+    "LSEG.L"
+   ]
+  },
+  "E0688-GLE": {
+   "key": "GLE",
+   "day0": "2021-04-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "STAN.L",
+    "SHB-A.ST"
+   ]
+  },
+  "E0688-GS": {
+   "key": "GS",
+   "day0": "2021-04-13",
+   "why": "other news within two days: results",
+   "why_detail": "2021-04-14 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E0688-SAN": {
+   "key": "SAN",
+   "day0": "2021-04-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UBSG.SW",
+    "ISP.MI",
+    "INGA.AS"
+   ]
+  },
+  "E0651-GLE": {
+   "key": "GLE",
+   "day0": "2021-04-15",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0688-GLE",
+   "matched": []
+  },
+  "E0564-D05": {
+   "key": "D05",
+   "day0": "2021-05-31",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BBCA.JK",
+    "ICICIBANK.NS",
+    "3328.HK"
+   ]
+  },
+  "E0146-ACN": {
+   "key": "ACN",
+   "day0": "2021-06-10",
+   "why": "other news within two days: deal",
+   "why_detail": "2021-06-14 https://news.google.com/rss/articles/CBMid0FVX3lxTFBKV2EzTXFFUkRFZXcyRjNnci1lT2hCVUEzV2ZWQzRvYVdEc0lNSW5wbzY1ZGFWVlp1NE1aTUpYZW8ybXo5NXQwY1JrREt1ODBNenJqeHJlWUxXVFYwMVRQWl9UZl9uVlRoS2NtTUw0Y1ZLVDdxYkZZ?oc=5",
+   "matched": []
+  },
+  "E0416-BR": {
+   "key": "BR",
+   "day0": "2021-06-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SSNC",
+    "CPAY",
+    "SYF"
+   ]
+  },
+  "E2130-GS": {
+   "key": "GS",
+   "day0": "2021-06-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BLK",
+    "SCHW",
+    "MS"
+   ]
+  },
+  "E2130-JPM": {
+   "key": "JPM",
+   "day0": "2021-06-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "C"
+   ]
+  },
+  "E0589-DAVIV": {
+   "key": "DAVIV",
+   "day0": "2021-07-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BOGOTA.CL",
+    "PFAVAL.CL",
+    "PFCIBEST.CL"
+   ]
+  },
+  "E0655-GLE": {
+   "key": "GLE",
+   "day0": "2021-09-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "DBK.DE",
+    "CABK.MC",
+    "UCG.MI"
+   ]
+  },
+  "E0358-DB1": {
+   "key": "DB1",
+   "day0": "2021-10-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EQT.ST",
+    "PGHN.SW",
+    "LSEG.L"
+   ]
+  },
+  "E0690-GS": {
+   "key": "GS",
+   "day0": "2021-11-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BLK",
+    "SCHW",
+    "SPGI"
+   ]
+  },
+  "E0147-ACN": {
+   "key": "ACN",
+   "day0": "2021-12-08",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CSCO",
+    "QCOM",
+    "INTU"
+   ]
+  },
+  "E0551-CS": {
+   "key": "CS",
+   "day0": "2021-12-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ZURN.SW",
+    "ALV.DE",
+    "PRU.L"
+   ]
+  },
+  "E0551-GLE": {
+   "key": "GLE",
+   "day0": "2021-12-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "DBK.DE",
+    "SWED-A.ST"
+   ]
+  },
+  "E0737-HSBA": {
+   "key": "HSBA",
+   "day0": "2021-12-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNP.PA",
+    "UBSG.SW",
+    "INGA.AS"
+   ]
+  },
+  "E0737-IBM": {
+   "key": "IBM",
+   "day0": "2021-12-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "TXN",
+    "INTU",
+    "QCOM"
+   ]
+  },
+  "E0558-CSGN": {
+   "key": "CSGN",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0558-MIKN": {
+   "key": "MIKN",
+   "day0": "2022-01-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "PMN.SW",
+    "KOMN.SW",
+    "KARN.SW"
+   ]
+  },
+  "E0558-SFSN": {
+   "key": "SFSN",
+   "day0": "2022-01-11",
+   "why": "other news within two days: results",
+   "why_detail": "2022-01-13 https://sfs.biz/ch/en/media-newsroom/sfs-harnesses-strong-market-demand-in-2021-to-achieve-record-results.html",
+   "matched": []
+  },
+  "E0991-NWG": {
+   "key": "NWG",
+   "day0": "2022-02-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "DNB.OL",
+    "KBC.BR",
+    "UCG.MI"
+   ]
+  },
+  "E0991-SAN": {
+   "key": "SAN",
+   "day0": "2022-02-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ISP.MI",
+    "INGA.AS",
+    "UBSG.SW"
+   ]
+  },
+  "E0645-G": {
+   "key": "G",
+   "day0": "2022-04-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MUV2.DE",
+    "PRU.L",
+    "SREN.SW"
+   ]
+  },
+  "E0645-GLE": {
+   "key": "GLE",
+   "day0": "2022-04-13",
+   "why": "other news within two days: deal",
+   "why_detail": "2022-04-11 https://news.google.com/rss/articles/CBMirgFBVV95cUxQODRfaWllTnBpeU5YWEpScnpEeG5VWE0wWExMdzF1SjFEcWFVN3pna21ZUmU2Y0gzckh5QlNnTUJSUGt5bEZydmpPcHdHSHhxS1IzbmZwWS1oU2xuYzBzRFR0d1lpZWQ3d3IwdmNTUlhwUkh6ZXpGMnhiRFRpc1hMSUxTZk5PZ2M0VWpWUUJ0S0U1S0t5OHFaX1BjT3pQaE5Ld0RsdFJKamZ0Qm56Snc?oc=5",
+   "matched": []
+  },
+  "E1136-U11": {
+   "key": "U11",
+   "day0": "2022-04-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "600000.SS",
+    "2388.HK",
+    "0998.HK"
+   ]
+  },
+  "E1136-Z74": {
+   "key": "Z74",
+   "day0": "2022-04-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "TLKM.JK",
+    "2412.TW",
+    "ADVANC.BK"
+   ]
+  },
+  "E0359-BNP": {
+   "key": "BNP",
+   "day0": "2022-05-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UBSG.SW",
+    "SAN.MC",
+    "ISP.MI"
+   ]
+  },
+  "E0359-JPM": {
+   "key": "JPM",
+   "day0": "2022-05-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E1145-UBP": {
+   "key": "UBP",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E2132-JPM": {
+   "key": "JPM",
+   "day0": "2022-05-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E0566-D05": {
+   "key": "D05",
+   "day0": "2022-05-31",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "601166.SS",
+    "SBIN.NS",
+    "BBCA.JK"
+   ]
+  },
+  "E0566-JPM": {
+   "key": "JPM",
+   "day0": "2022-05-31",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E2132-JPM",
+   "matched": []
+  },
+  "E0999-O39": {
+   "key": "O39",
+   "day0": "2022-06-01",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "2388.HK",
+    "600000.SS",
+    "BBRI.JK"
+   ]
+  },
+  "E0999-S68": {
+   "key": "S68",
+   "day0": "2022-06-01",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MOTILALOFS.NS",
+    "6881.HK",
+    "HDFCAMC.NS"
+   ]
+  },
+  "E0417-GLE": {
+   "key": "GLE",
+   "day0": "2022-06-29",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "DBK.DE",
+    "STAN.L",
+    "SEB-A.ST"
+   ]
+  },
+  "E0361-BNP": {
+   "key": "BNP",
+   "day0": "2022-07-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UBSG.SW",
+    "SAN.MC",
+    "INGA.AS"
+   ]
+  },
+  "E0387-BNY": {
+   "key": "BNY",
+   "day0": "2022-07-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "VRTS",
+    "WT",
+    "STEP"
+   ]
+  },
+  "E0387-GS": {
+   "key": "GS",
+   "day0": "2022-07-20",
+   "why": "other news within two days: results",
+   "why_detail": "2022-07-18 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E0181-BBVA": {
+   "key": "BBVA",
+   "day0": "2022-07-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ACA.PA",
+    "NWG.L",
+    "DNB.OL"
+   ]
+  },
+  "E0159-ASX": {
+   "key": "ASX",
+   "day0": "2022-08-16",
+   "why": "other news within two days: results",
+   "why_detail": "2022-08-18 https://www.asx.com.au/asxpdf/20220818/pdf/45cznvnjqfj3qv.pdf",
+   "matched": []
+  },
+  "E0590-DAVIV": {
+   "key": "DAVIV",
+   "day0": "2022-08-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BOGOTA.CL",
+    "PFAVAL.CL",
+    "PFCIBEST.CL"
+   ]
+  },
+  "E0846-JPM": {
+   "key": "JPM",
+   "day0": "2022-10-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E1113-TASE": {
+   "key": "TASE",
+   "day0": "2022-10-19",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ISMEN.IS",
+    "CML.JO",
+    "JSE.JO"
+   ]
+  },
+  "E1113-VMW": {
+   "key": "VMW",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0073-8473": {
+   "key": "8473",
+   "day0": "2022-11-02",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8601.T",
+    "8439.T",
+    "8593.T"
+   ]
+  },
+  "E0073-D05": {
+   "key": "D05",
+   "day0": "2022-11-02",
+   "why": "other news within two days: results",
+   "why_detail": "2022-11-03 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0073-JPM": {
+   "key": "JPM",
+   "day0": "2022-11-02",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "TD.TO"
+   ]
+  },
+  "E1150-UBSG": {
+   "key": "UBSG",
+   "day0": "2022-11-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INGA.AS",
+    "NDA-SE.ST",
+    "ISP.MI"
+   ]
+  },
+  "E0740-HSBA": {
+   "key": "HSBA",
+   "day0": "2022-11-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INGA.AS",
+    "ISP.MI",
+    "NDA-SE.ST"
+   ]
+  },
+  "E0569-D05": {
+   "key": "D05",
+   "day0": "2022-11-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SBIN.NS",
+    "BBCA.JK",
+    "ICICIBANK.NS"
+   ]
+  },
+  "E0569-JPM": {
+   "key": "JPM",
+   "day0": "2022-11-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "TD.TO"
+   ]
+  },
+  "E0661-GLE": {
+   "key": "GLE",
+   "day0": "2022-11-29",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SHB-A.ST",
+    "STAN.L",
+    "KBC.BR"
+   ]
+  },
+  "E0661-GS": {
+   "key": "GS",
+   "day0": "2022-11-29",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SPGI",
+    "SCHW",
+    "BX"
+   ]
+  },
+  "E0661-SAN": {
+   "key": "SAN",
+   "day0": "2022-11-29",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INGA.AS",
+    "ISP.MI",
+    "NDA-SE.ST"
+   ]
+  },
+  "E0694-GS": {
+   "key": "GS",
+   "day0": "2022-12-05",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0661-GS",
+   "matched": []
+  },
+  "E0694-SAN": {
+   "key": "SAN",
+   "day0": "2022-12-05",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0661-SAN",
+   "matched": []
+  },
+  "E0694-UBSG": {
+   "key": "UBSG",
+   "day0": "2022-12-05",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INGA.AS",
+    "ISP.MI",
+    "NDA-SE.ST"
+   ]
+  },
+  "E0984-NTRS": {
+   "key": "NTRS",
+   "day0": "2022-12-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "LPLA",
+    "FDS",
+    "ARES"
+   ]
+  },
+  "E0123-ABN": {
+   "key": "ABN",
+   "day0": "2023-01-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EBS.VI",
+    "CBK.DE",
+    "A5G.IR"
+   ]
+  },
+  "E0363-BNP": {
+   "key": "BNP",
+   "day0": "2023-01-31",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INGA.AS",
+    "ISP.MI",
+    "BBVA.MC"
+   ]
+  },
+  "E0363-HSBA": {
+   "key": "HSBA",
+   "day0": "2023-01-31",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INGA.AS",
+    "ISP.MI",
+    "BBVA.MC"
+   ]
+  },
+  "E0363-RY": {
+   "key": "RY",
+   "day0": "2023-01-31",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "TD.TO",
+    "WFC",
+    "C"
+   ]
+  },
+  "E0697-2388": {
+   "key": "2388",
+   "day0": "2023-02-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AXISBANK.NS",
+    "U11.SI",
+    "0998.HK"
+   ]
+  },
+  "E0697-ACA": {
+   "key": "ACA",
+   "day0": "2023-02-13",
+   "why": "other news within two days: results",
+   "why_detail": "2023-02-09 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0697-GS": {
+   "key": "GS",
+   "day0": "2023-02-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SPGI",
+    "BX",
+    "BLK"
+   ]
+  },
+  "E0697-HSBA": {
+   "key": "HSBA",
+   "day0": "2023-02-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INGA.AS",
+    "ISP.MI",
+    "BBVA.MC"
+   ]
+  },
+  "E1075-SIE": {
+   "key": "SIE",
+   "day0": "2023-02-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AIR.PA",
+    "SU.PA",
+    "MBG.DE"
+   ]
+  },
+  "E0134-ACA": {
+   "key": "ACA",
+   "day0": "2023-04-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "NWG.L",
+    "NDA-SE.ST"
+   ]
+  },
+  "E0134-SEB": {
+   "key": "SEB",
+   "day0": "2023-04-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "STAN.L",
+    "SWED-A.ST",
+    "BARC.L"
+   ]
+  },
+  "E0419-BR": {
+   "key": "BR",
+   "day0": "2023-04-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SSNC",
+    "CPAY",
+    "SYF"
+   ]
+  },
+  "E0419-UBSG": {
+   "key": "UBSG",
+   "day0": "2023-04-03",
+   "why": "other news within two days: deal",
+   "why_detail": "2023-04-03 https://news.google.com/rss/articles/CBMipgFBVV95cUxNemZMaWNuazQxYWtpVUJrYmlRcmstMmRqamt4MDdKeVk3eGxKNDdpY1hFcy1BbFlOaUlCRzVaemtYMVlBQVE2VVd1eXdfNmpGLXRMLU1oZEpNd0RkcDJFU3ZGY2N5TENyVG9jR25ndGJKOTNBMWlsVGc5LTRQMEV3VmtQRXNKbE9hUVgzenlRV3FlMkdOTFF5eFV5dWRLUm53cG1qVjBn?oc=5",
+   "matched": []
+  },
+  "E0150-ANZ": {
+   "key": "ANZ",
+   "day0": "2023-04-05",
+   "why": "other news within two days: deal",
+   "why_detail": "2023-04-04 https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZGM5NjQ4Wm5zT3RLNkpKQ3RhdnhHX3Rua012YjFYajZsMDB5anB4dk1mTVVYY3JfZC1BOFllN0hDTWppenpBUGpZNGFPWWZFLTA5MkFwNkZYZ0JvSE1KLS1LU2l2S1g0NG85NlgycEdEdnR3cFdjZm1HR0FuY1E3SXhBNTU2NEtvajdieWFiYXV6ZlZObHVsNjdSXzVKQjFySXNGVEoyRHFra0NDN1lMMGk4Tk0tT1dPM0xNRzRFZ09aWUhFVkFKM1NyMW12Y2p4?oc=5",
+   "matched": []
+  },
+  "E0364-BNP": {
+   "key": "BNP",
+   "day0": "2023-04-05",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "ISP.MI",
+    "INGA.AS"
+   ]
+  },
+  "E0190-BEN": {
+   "key": "BEN",
+   "day0": "2023-04-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "COIN",
+    "FDS",
+    "LPLA"
+   ]
+  },
+  "E0048-8306": {
+   "key": "8306",
+   "day0": "2023-04-28",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8316.T",
+    "8411.T",
+    "7182.T"
+   ]
+  },
+  "E0048-8601": {
+   "key": "8601",
+   "day0": "2023-04-28",
+   "why": "other news within two days: results",
+   "why_detail": "2023-04-27 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E1000-O39": {
+   "key": "O39",
+   "day0": "2023-05-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "0998.HK",
+    "KOTAKBANK.NS",
+    "U11.SI"
+   ]
+  },
+  "E2140-JPM": {
+   "key": "JPM",
+   "day0": "2023-06-05",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E1114-TASE": {
+   "key": "TASE",
+   "day0": "2023-06-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CML.JO",
+    "JSE.JO",
+    "ISMEN.IS"
+   ]
+  },
+  "E0116-ABDN": {
+   "key": "ABDN",
+   "day0": "2023-06-08",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ICG.L",
+    "RF.PA",
+    "TKO.PA"
+   ]
+  },
+  "E0034-3988": {
+   "key": "3988",
+   "day0": "2023-06-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "0939.HK",
+    "1288.HK",
+    "3968.HK"
+   ]
+  },
+  "E0034-UBSG": {
+   "key": "UBSG",
+   "day0": "2023-06-09",
+   "why": "other news within two days: deal",
+   "why_detail": "2023-06-12 https://news.google.com/rss/articles/CBMitgFBVV95cUxQQVJ3Q3Q5Y2xHczA3WmJEOGQ4aHlsUzVKYS04V1oycnRZbk9MU1MxVlZCVmNfTUpjT2M0VnF4TC1Mb3VqSnZ5RmlmQ05IYzA3MGllaUFRa21Wdm16MEtHUkJVTHYxNU92NkVLSkY4MHQzNlFmSTZWa3JpVHg0VWR1SmJHY0RxQUdWUDA5eHk2QWg1WHNZdU1ZVVF5Vk1PMl8wMUdtTklrY0dfRDhVdUNDLWJya3E2UQ?oc=5",
+   "matched": []
+  },
+  "E0135-ACA": {
+   "key": "ACA",
+   "day0": "2023-06-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "LLOY.L",
+    "NDA-SE.ST"
+   ]
+  },
+  "E0135-SEB": {
+   "key": "SEB",
+   "day0": "2023-06-20",
+   "why": "other news within two days: deal",
+   "why_detail": "2023-06-21 https://news.google.com/rss/articles/CBMiogFBVV95cUxPNzJTamVpeXV2anR3TUh4YnZqYnU4YUk1X1lVd2FaTE5FbTRDU0dSZndxS1lTRGNWTS1YNjJ2WVRLb3VoZjFTZnkxWHNIRl8tY3lRWnZVQno5TllGUkhjNVBjM25uQ0xjUThIa0lnbnRsZ3lja3pOS3VONkNhUVNZQzJLMWxhV3FZV3M5Ukt3cGFLUVZDRlN3Q19wd0k2MlY1aFE?oc=5",
+   "matched": []
+  },
+  "E2141-JPM": {
+   "key": "JPM",
+   "day0": "2023-06-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E2141-SIE": {
+   "key": "SIE",
+   "day0": "2023-06-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AIR.PA",
+    "SU.PA",
+    "MBG.DE"
+   ]
+  },
+  "E1055-SDR": {
+   "key": "SDR",
+   "day0": "",
+   "why": "price history too short",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0907-MA": {
+   "key": "MA",
+   "day0": "2023-06-28",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "V",
+    "AXP",
+    "ADP"
+   ]
+  },
+  "E0050-8306": {
+   "key": "8306",
+   "day0": "2023-08-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8316.T",
+    "8411.T",
+    "7182.T"
+   ]
+  },
+  "E0050-9613": {
+   "key": "9613",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0125-ABN": {
+   "key": "ABN",
+   "day0": "2023-09-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CBK.DE",
+    "A5G.IR",
+    "EBS.VI"
+   ]
+  },
+  "E2027-C": {
+   "key": "C",
+   "day0": "2023-09-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BMO.TO",
+    "USB",
+    "BNS.TO"
+   ]
+  },
+  "E2144-JPM": {
+   "key": "JPM",
+   "day0": "2023-09-25",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E0423-BR": {
+   "key": "BR",
+   "day0": "2023-10-02",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CPAY",
+    "GPN",
+    "FIS"
+   ]
+  },
+  "E0423-UBSG": {
+   "key": "UBSG",
+   "day0": "2023-10-02",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNP.PA",
+    "ISP.MI",
+    "BBVA.MC"
+   ]
+  },
+  "E1156-UBSG": {
+   "key": "UBSG",
+   "day0": "2023-10-02",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0423-UBSG",
+   "matched": []
+  },
+  "E0174-BARC": {
+   "key": "BARC",
+   "day0": "2023-10-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CABK.MC",
+    "DNB.OL",
+    "SEB-A.ST"
+   ]
+  },
+  "E0174-BLK": {
+   "key": "BLK",
+   "day0": "2023-10-11",
+   "why": "other news within two days: results",
+   "why_detail": "2023-10-13 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E0174-JPM": {
+   "key": "JPM",
+   "day0": "2023-10-11",
+   "why": "other news within two days: results",
+   "why_detail": "2023-10-13 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E0458-C": {
+   "key": "C",
+   "day0": "2023-10-24",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BMO.TO",
+    "BNS.TO",
+    "RY.TO"
+   ]
+  },
+  "E0458-TD": {
+   "key": "TD",
+   "day0": "2023-10-24",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "RY.TO",
+    "WFC",
+    "BMO.TO"
+   ]
+  },
+  "E0749-HSBA": {
+   "key": "HSBA",
+   "day0": "2023-11-01",
+   "why": "other news within two days: results",
+   "why_detail": "2023-10-30 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E1076-JPM": {
+   "key": "JPM",
+   "day0": "2023-11-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E1076-SIE": {
+   "key": "SIE",
+   "day0": "2023-11-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AIR.PA",
+    "SU.PA",
+    "SAF.PA"
+   ]
+  },
+  "E1121-TD": {
+   "key": "TD",
+   "day0": "2023-11-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "RY.TO",
+    "WFC",
+    "BMO.TO"
+   ]
+  },
+  "E2149-JPM": {
+   "key": "JPM",
+   "day0": "2023-11-15",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E1076-JPM",
+   "matched": []
+  },
+  "E2149-WT": {
+   "key": "WT",
+   "day0": "2023-11-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNY",
+    "VRTS",
+    "APAM"
+   ]
+  },
+  "E2291-STAN": {
+   "key": "STAN",
+   "day0": "2023-11-14",
+   "why": "other news within two days: deal",
+   "why_detail": "2023-11-15 https://news.google.com/rss/articles/CBMif0FVX3lxTE82M3IyMHJoTTZIWWdCZVNpY1VheHNMRjdXMUtXMlRoRTdsOXpIeGpONDIwcXNrU1JIdnlKdXFUY3o4Q1RTTG4yZVQwZ3Q2NHlKU3VCcWt4Y0Zwb1BWWVZacU83YTdTQUJfdExwN0QtWXpnNk9EQjVOT3NraW1rRW8?oc=5",
+   "matched": []
+  },
+  "E0076-8473": {
+   "key": "8473",
+   "day0": "2023-11-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8439.T",
+    "8601.T",
+    "8593.T"
+   ]
+  },
+  "E0076-D05": {
+   "key": "D05",
+   "day0": "2023-11-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SBIN.NS",
+    "1658.HK",
+    "BBCA.JK"
+   ]
+  },
+  "E0076-UBSG": {
+   "key": "UBSG",
+   "day0": "2023-11-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNP.PA",
+    "ISP.MI",
+    "BBVA.MC"
+   ]
+  },
+  "E0445-BSKP": {
+   "key": "BSKP",
+   "day0": "2023-11-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "TKBP.SW",
+    "PAG.L",
+    "GRKP.SW"
+   ]
+  },
+  "E0871-KBC": {
+   "key": "KBC",
+   "day0": "2023-11-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SEB-A.ST",
+    "DBK.DE",
+    "NWG.L"
+   ]
+  },
+  "E0040-6501": {
+   "key": "6501",
+   "day0": "2023-11-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8058.T",
+    "8031.T",
+    "8001.T"
+   ]
+  },
+  "E0040-8604": {
+   "key": "8604",
+   "day0": "2023-11-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8601.T",
+    "8591.T"
+   ]
+  },
+  "E0040-8697": {
+   "key": "8697",
+   "day0": "2023-11-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8601.T",
+    "8591.T"
+   ]
+  },
+  "E1158-UBSG": {
+   "key": "UBSG",
+   "day0": "2023-11-20",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0076-UBSG",
+   "matched": []
+  },
+  "E2020-8473": {
+   "key": "8473",
+   "day0": "2023-11-20",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0076-8473",
+   "matched": []
+  },
+  "E0552-CS": {
+   "key": "CS",
+   "day0": "2023-12-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ZURN.SW",
+    "MUV2.DE",
+    "ALV.DE"
+   ]
+  },
+  "E0552-GLE": {
+   "key": "GLE",
+   "day0": "2023-12-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SHB-A.ST",
+    "SWED-A.ST",
+    "DANSKE.CO"
+   ]
+  },
+  "E0483-COIN": {
+   "key": "COIN",
+   "day0": "2023-12-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ARES",
+    "IBKR",
+    "NDAQ"
+   ]
+  },
+  "E0755-HSBA": {
+   "key": "HSBA",
+   "day0": "2024-02-06",
+   "why": "other news within two days: deal",
+   "why_detail": "2024-02-06 https://news.google.com/rss/articles/CBMiXEFVX3lxTE9VT0h0YW44WVMzdnZXWFliU3kzOHNxcV9IaHlfN1YwamlpSHkza2JyR3VZYkZycTVlUGdYV2RyUHh1U0pCb0JnZlFzVUN1bE9MZGRtLUVObm5BSVRk?oc=5",
+   "matched": []
+  },
+  "E0126-ABN": {
+   "key": "ABN",
+   "day0": "2024-02-14",
+   "why": "other news within two days: results",
+   "why_detail": "2024-02-14 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0126-C": {
+   "key": "C",
+   "day0": "2024-02-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "TD.TO",
+    "RY.TO",
+    "BMO.TO"
+   ]
+  },
+  "E0126-WT": {
+   "key": "WT",
+   "day0": "2024-02-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNY",
+    "VRTS",
+    "VIRT"
+   ]
+  },
+  "E0001-0023": {
+   "key": "0023",
+   "day0": "2024-02-27",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "1015.KL",
+    "1988.HK",
+    "BANDHANBNK.NS"
+   ]
+  },
+  "E0001-HSBA": {
+   "key": "HSBA",
+   "day0": "2024-02-27",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNP.PA",
+    "BBVA.MC",
+    "ISP.MI"
+   ]
+  },
+  "E0149-ALTHO": {
+   "key": "ALTHO",
+   "day0": "2024-03-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "GUI.PA",
+    "ATO.PA",
+    "INF.PA"
+   ]
+  },
+  "E0235-BLK": {
+   "key": "BLK",
+   "day0": "2024-03-21",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SCHW",
+    "GS",
+    "SPGI"
+   ]
+  },
+  "E0759-HSBA": {
+   "key": "HSBA",
+   "day0": "2024-03-27",
+   "why": "other news within two days: deal",
+   "why_detail": "2024-03-28 https://news.google.com/rss/articles/CBMilAFBVV95cUxQM3EwVEluMk1zbHktS1ZmWDUzdUlOQmtqWFZSUXhQSGl5MEJKNG9jcVktRWZQUUpqejhVakQ1dndWNTBPOWtvQjgxZHA2Wkg0NmNEdlRXbFBLTTNHalZHVDd4c1gtTC1WWVdmX1JGanFodnROUFpuMVVmVnFWdkFTRUtIeWYwSXJ4eU4zaG04VjM4QWZ5?oc=5",
+   "matched": []
+  },
+  "E0849-JPM": {
+   "key": "JPM",
+   "day0": "2024-04-25",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E0425-BR": {
+   "key": "BR",
+   "day0": "2024-05-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CPAY",
+    "GPN",
+    "SYF"
+   ]
+  },
+  "E0425-JPM": {
+   "key": "JPM",
+   "day0": "2024-05-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E0628-DBK": {
+   "key": "DBK",
+   "day0": "2024-05-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "NWG.L",
+    "KBC.BR",
+    "BARC.L"
+   ]
+  },
+  "E0910-MA": {
+   "key": "MA",
+   "day0": "2024-05-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "V",
+    "AXP",
+    "ADP"
+   ]
+  },
+  "E0910-STAN": {
+   "key": "STAN",
+   "day0": "2024-05-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "DANSKE.CO",
+    "SWED-A.ST",
+    "DNB.OL"
+   ]
+  },
+  "E1161-UBSG": {
+   "key": "UBSG",
+   "day0": "2024-05-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "UCG.MI",
+    "BBVA.MC"
+   ]
+  },
+  "E0674-GLXY": {
+   "key": "GLXY",
+   "day0": "",
+   "why": "announced before the share was listed",
+   "why_detail": "",
+   "matched": []
+  },
+  "E2156-JPM": {
+   "key": "JPM",
+   "day0": "2024-06-10",
+   "why": "other news within two days: guidance",
+   "why_detail": "2024-06-12 https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUjVrckpfbGFxbXZOS2N2ZlVxSGloSlhaSzJYRTUtcUdrMkQ3eEphOS1iWGpjYWRsYndXNG1VbEFYVDhNTXhOV0pSeC1uV2VVZkZmelhwalV4elgyMmlXalFHeV9ud2FsMW81N2VGaHBxYjk0RmMzb2dqYXlFaVVJN1hZSTdES0dOazhyWWFwZmpnZFhqdGxGQ0xOQ0hzTnA0SnhtQkVTWFJDYVhubG5lRm95ZG9MRWF5UnVqQTdjUk9Ldw?oc=5",
+   "matched": []
+  },
+  "E1056-SDR": {
+   "key": "SDR",
+   "day0": "",
+   "why": "price history too short",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0366-BNP": {
+   "key": "BNP",
+   "day0": "2024-07-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "UCG.MI",
+    "INGA.AS"
+   ]
+  },
+  "E0837-ISP": {
+   "key": "ISP",
+   "day0": "2024-07-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "SAN.MC",
+    "INGA.AS"
+   ]
+  },
+  "E0722-HLNE": {
+   "key": "HLNE",
+   "day0": "2024-07-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "IVZ",
+    "X.TO",
+    "SF"
+   ]
+  },
+  "E0367-BNP": {
+   "key": "BNP",
+   "day0": "2024-07-26",
+   "why": "other news within two days: results",
+   "why_detail": "2024-07-24 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0573-D05": {
+   "key": "D05",
+   "day0": "2024-08-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BBCA.JK",
+    "3328.HK",
+    "1658.HK"
+   ]
+  },
+  "E1098-STT": {
+   "key": "STT",
+   "day0": "2024-08-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "TROW",
+    "RJF",
+    "CBOE"
+   ]
+  },
+  "E0346-BMO": {
+   "key": "BMO",
+   "day0": "2024-08-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BNS.TO",
+    "TFC",
+    "USB"
+   ]
+  },
+  "E0346-C": {
+   "key": "C",
+   "day0": "2024-08-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "TD.TO",
+    "RY.TO",
+    "WFC"
+   ]
+  },
+  "E0631-SIE": {
+   "key": "SIE",
+   "day0": "2024-09-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SU.PA",
+    "AIR.PA",
+    "ABBN.SW"
+   ]
+  },
+  "E0985-NTRS": {
+   "key": "NTRS",
+   "day0": "2024-09-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "LPLA",
+    "FDS",
+    "CBOE"
+   ]
+  },
+  "E0427-BR": {
+   "key": "BR",
+   "day0": "2024-09-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "GPN",
+    "CPAY",
+    "SYF"
+   ]
+  },
+  "E1235-WT": {
+   "key": "WT",
+   "day0": "2024-09-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "VRTS",
+    "BNY",
+    "APAM"
+   ]
+  },
+  "E0765-HSBA": {
+   "key": "HSBA",
+   "day0": "2024-09-19",
+   "why": "other news within two days: deal",
+   "why_detail": "2024-09-23 https://news.google.com/rss/articles/CBMiswFBVV95cUxNeUlyY3p2alZNLWk2MUxoWkhZRVR2WF9SQWJQVzFBY29PV3hvampPTi1jTUJabHVneVBQZm10YkhHT1htVGhSbV9Ud3pyRDBMWjJtaTlURUswSE9lc0l4RmQ1MlBIWmk3R0pYVlEteThHdUh6VzV0RDNKVmh3eVhqWEpHV3VEcDN4VEU0N1FPVnYyeUNfRzJYZElQN054V0pKcXNQLTRnUktTZmtfWWhfa1RUYw?oc=5",
+   "matched": []
+  },
+  "E1079-JPM": {
+   "key": "JPM",
+   "day0": "2024-09-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E1079-SIE": {
+   "key": "SIE",
+   "day0": "2024-09-23",
+   "why": "other news within two days: deal",
+   "why_detail": "2024-09-23 https://news.google.com/rss/articles/CBMipwFBVV95cUxOd2JOelk3MFVLNkl4ZTlKN3VQVjkybDFYQjJEa1J5cjFDd2czV19ubnZUSzFFZ2J6QjViYjM4S3VqTTBHQmhkcnJ1THdudzhCUTFxblc2NENGb3V3UUMxaTBCai1qTUpFcVBvLWhZQWRycGZzSjgyT2VtOWdjT0loZ0NRNExyelVERVNtNzhwMEVXWlE4aDBvSVVsNHVnWjNFWi1EMjNtVQ?oc=5",
+   "matched": []
+  },
+  "E0869-KBANK": {
+   "key": "KBANK",
+   "day0": "2024-09-24",
+   "why": "",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0766-HSBA": {
+   "key": "HSBA",
+   "day0": "2024-09-26",
+   "why": "other news within two days: deal",
+   "why_detail": "2024-09-26 https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSFI0bk91UUM0cS1vS1E0bTRJWkZRbEd6bE9CRlExaDhHX2g3VG5Sa3JjLU5sdEhfcmhMTGV0U0hqYUZmbWhGQmtuWk5CMkdVTmhRbDVUSVBkaExpOVV1dVdnRVZrbzFGTDA0LTJMQjFMRkY0M3R6SGV0bWkyYzJqY3NRaTY3RmtGRzI4UzR3cTRLUW5NTDBCT1JmYi1JQUxXX2FPS09ZNVVaVWxjZklCOHR6bFMyb0g2?oc=5",
+   "matched": []
+  },
+  "E0192-BEN": {
+   "key": "BEN",
+   "day0": "2024-10-02",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "HLI",
+    "EVR",
+    "SF"
+   ]
+  },
+  "E0184-V": {
+   "key": "V",
+   "day0": "2024-10-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MA",
+    "AXP",
+    "ADP"
+   ]
+  },
+  "E0128-ABN": {
+   "key": "ABN",
+   "day0": "2024-10-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MB.MI",
+    "A5G.IR",
+    "PKO.WA"
+   ]
+  },
+  "E0129-ABN": {
+   "key": "ABN",
+   "day0": "2024-10-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MB.MI",
+    "A5G.IR",
+    "SAB.MC"
+   ]
+  },
+  "E0605-DB1": {
+   "key": "DB1",
+   "day0": "2024-10-23",
+   "why": "other news within two days: results",
+   "why_detail": "2024-10-22 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0606-DB1": {
+   "key": "DB1",
+   "day0": "2024-10-25",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0605-DB1",
+   "matched": []
+  },
+  "E0186-BBVA": {
+   "key": "BBVA",
+   "day0": "2024-10-28",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INGA.AS",
+    "LLOY.L",
+    "UCG.MI"
+   ]
+  },
+  "E0194-BEN": {
+   "key": "BEN",
+   "day0": "2024-10-31",
+   "why": "other news within two days: results",
+   "why_detail": "2024-11-04 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E1163-UBSG": {
+   "key": "UBSG",
+   "day0": "2024-11-01",
+   "why": "other news within two days: results",
+   "why_detail": "2024-10-30 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0078-8473": {
+   "key": "8473",
+   "day0": "2024-11-05",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8439.T",
+    "8601.T",
+    "8593.T"
+   ]
+  },
+  "E0078-UBSG": {
+   "key": "UBSG",
+   "day0": "2024-11-04",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E1163-UBSG",
+   "matched": []
+  },
+  "E2035-C": {
+   "key": "C",
+   "day0": "2024-11-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "TD.TO",
+    "RY.TO",
+    "USB"
+   ]
+  },
+  "E0153-ANZ": {
+   "key": "ANZ",
+   "day0": "2024-11-06",
+   "why": "other news within two days: results",
+   "why_detail": "2024-11-08 https://news.google.com/rss/articles/CBMipwFBVV95cUxObGtPR0wtekFQaEU2QmJKeG9lUWFsLWhHZm44aS04T0oxWWxPMklKSFE2SXpzOG9xX0duRTVySEZ4TWlycmh0N0xHQzk2UnlRNFd1cVVQMzJlQ3cwZkh4LV9iMnNodE5DVE1fSjJyTDhuVnUyNGhQVVQ3aE1UcFFTeDMyVTRPaEo5dmRrVE02amczYXVfZXhhUHE1aGwxbGlXa3VtUFE2SQ?oc=5",
+   "matched": []
+  },
+  "E0140-ACA": {
+   "key": "ACA",
+   "day0": "2024-11-07",
+   "why": "other news within two days: results",
+   "why_detail": "2024-11-06 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0140-BNP": {
+   "key": "BNP",
+   "day0": "2024-11-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "INGA.AS",
+    "BARC.L"
+   ]
+  },
+  "E0607-DB1": {
+   "key": "DB1",
+   "day0": "2024-11-08",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "III.L",
+    "PGHN.SW",
+    "EQT.ST"
+   ]
+  },
+  "E0607-ISP": {
+   "key": "ISP",
+   "day0": "2024-11-08",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "INGA.AS",
+    "BARC.L"
+   ]
+  },
+  "E0247-BLK": {
+   "key": "BLK",
+   "day0": "2024-11-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SPGI",
+    "GS",
+    "SCHW"
+   ]
+  },
+  "E0369-BNP": {
+   "key": "BNP",
+   "day0": "2024-11-14",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0140-BNP",
+   "matched": []
+  },
+  "E0369-HSBA": {
+   "key": "HSBA",
+   "day0": "2024-11-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "INGA.AS",
+    "BARC.L"
+   ]
+  },
+  "E0369-NWG": {
+   "key": "NWG",
+   "day0": "2024-11-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "NDA-SE.ST",
+    "LLOY.L",
+    "CABK.MC"
+   ]
+  },
+  "E0141-ACA": {
+   "key": "ACA",
+   "day0": "2024-11-21",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "LLOY.L",
+    "CABK.MC",
+    "NDA-SE.ST"
+   ]
+  },
+  "E0370-BNP": {
+   "key": "BNP",
+   "day0": "2024-12-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "BARC.L",
+    "INGA.AS"
+   ]
+  },
+  "E0370-CS": {
+   "key": "CS",
+   "day0": "2024-12-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MUV2.DE",
+    "ZURN.SW",
+    "ALV.DE"
+   ]
+  },
+  "E0371-BNP": {
+   "key": "BNP",
+   "day0": "2024-12-13",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0370-BNP",
+   "matched": []
+  },
+  "E0371-GLE": {
+   "key": "GLE",
+   "day0": "2024-12-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SHB-A.ST",
+    "EBS.VI",
+    "SWED-A.ST"
+   ]
+  },
+  "E0770-HSBA": {
+   "key": "HSBA",
+   "day0": "2024-12-23",
+   "why": "other news within two days: deal",
+   "why_detail": "2024-12-20 https://news.google.com/rss/articles/CBMiigFBVV95cUxQcHF4ZkFKOFd1RGQ2M05TWXpnNzROY3lZR3h1SWY1cVZyMXFIakI3ajZESUhIU2ZlQXduald4dWVEVDRjOHluajlPV2MwNnJMOXJOWHdaRC1pMkp6TnhDd0luSDIxU0xpZFFlYnYwdlBveW1IUGNqNFZ1a003ZVR6T3N4bEdidG0yYnc?oc=5",
+   "matched": []
+  },
+  "E0069-8411": {
+   "key": "8411",
+   "day0": "2024-12-25",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "7182.T",
+    "8306.T",
+    "8308.T"
+   ]
+  },
+  "E1001-O39": {
+   "key": "O39",
+   "day0": "2025-01-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "601166.SS",
+    "0998.HK",
+    "U11.SI"
+   ]
+  },
+  "E1044-JPM": {
+   "key": "JPM",
+   "day0": "2025-01-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E1044-SAN": {
+   "key": "SAN",
+   "day0": "2025-01-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "INGA.AS",
+    "BARC.L"
+   ]
+  },
+  "E0724-HLNE": {
+   "key": "HLNE",
+   "day0": "2025-01-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "X.TO",
+    "IGM.TO",
+    "STEP"
+   ]
+  },
+  "E1166-UBSG": {
+   "key": "UBSG",
+   "day0": "2025-01-31",
+   "why": "other news within two days: results",
+   "why_detail": "2025-02-04 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0197-BEN": {
+   "key": "BEN",
+   "day0": "2025-02-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EVR",
+    "SF",
+    "HLI"
+   ]
+  },
+  "E0198-BEN": {
+   "key": "BEN",
+   "day0": "2025-02-19",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0197-BEN",
+   "matched": []
+  },
+  "E0913-MA": {
+   "key": "MA",
+   "day0": "2025-02-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "V",
+    "AXP",
+    "ADP"
+   ]
+  },
+  "E0067-8316": {
+   "key": "8316",
+   "day0": "2025-03-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8306.T",
+    "7182.T",
+    "8308.T"
+   ]
+  },
+  "E0067-8604": {
+   "key": "8604",
+   "day0": "2025-03-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8591.T",
+    "8697.T",
+    "8601.T"
+   ]
+  },
+  "E0772-HSBA": {
+   "key": "HSBA",
+   "day0": "2025-03-18",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-03-19 https://www.pymnts.com/?p=2514484",
+   "matched": []
+  },
+  "E0772-NWG": {
+   "key": "NWG",
+   "day0": "2025-03-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "NDA-SE.ST",
+    "ACA.PA",
+    "CABK.MC"
+   ]
+  },
+  "E0252-BLK": {
+   "key": "BLK",
+   "day0": "2025-03-25",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SPGI",
+    "SCHW",
+    "GS"
+   ]
+  },
+  "E2297-STAN": {
+   "key": "STAN",
+   "day0": "2025-03-25",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-03-26 https://news.google.com/rss/articles/CBMipgFBVV95cUxNOHA2TzMwZWNJbTlnS3pnYkZSd3JTZXk5VjZVN2VfZWN4MHR3Q3RqQTNNLXEyUjFFUkZnMl9zaXBqMkl3TTY3TVJFWXJsNmtCbU9XSmltOG8tWnEyeGRfRWVrRm9xTDl4bnFNcFB6TTZnVG8xdHBZaDgtaHR6Smcxem0wYmlFUEVBUWpKNEdpM3V4ZF8wXy1lcXAyN05PODJqeXQ5T2hB?oc=5",
+   "matched": []
+  },
+  "E2168-JPM": {
+   "key": "JPM",
+   "day0": "2025-03-27",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E0255-BLK": {
+   "key": "BLK",
+   "day0": "2025-04-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SCHW",
+    "GS",
+    "BX"
+   ]
+  },
+  "E0255-BNY": {
+   "key": "BNY",
+   "day0": "2025-04-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "APAM",
+    "WT",
+    "FHI"
+   ]
+  },
+  "E1071-SEIC": {
+   "key": "SEIC",
+   "day0": "2025-04-08",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SF",
+    "X.TO",
+    "JEF"
+   ]
+  },
+  "E0429-BR": {
+   "key": "BR",
+   "day0": "2025-04-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CPAY",
+    "FIS",
+    "SYF"
+   ]
+  },
+  "E2169-JPM": {
+   "key": "JPM",
+   "day0": "2025-04-14",
+   "why": "other news within two days: results",
+   "why_detail": "2025-04-11 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E2169-LSEG": {
+   "key": "LSEG",
+   "day0": "2025-04-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "INVE-B.ST",
+    "III.L",
+    "PGHN.SW"
+   ]
+  },
+  "E2172-QNBK": {
+   "key": "QNBK",
+   "day0": "2025-05-05",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EMIRATESNBD.AE",
+    "1180.SR",
+    "1010.SR"
+   ]
+  },
+  "E2037-8473": {
+   "key": "8473",
+   "day0": "2025-05-07",
+   "why": "other news within two days: results",
+   "why_detail": "2025-05-09 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E2037-C": {
+   "key": "C",
+   "day0": "2025-05-06",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-05-08 https://news.google.com/rss/articles/CBMitAFBVV95cUxORWRrQ2sycW5tS2RTTzh0Rk5YVHU3TGRzNnBOM3lxN2tkS3BFc2RaMFVEQk5HbVZEb2ZYRE9rLUVwYVB1dTlxOVBGak4tZkF4V2JobVNQQ0RoOC1kMTEzMnBSazhpWTdDS2N3MVFBeDBoNy1qUHZCaFNuTTU5WXU3U2Y4WERUa1ZtMTRHRXlQcDZaLXRicXRoTGtpejUzeGlrMHh3MTN0YmlmS0diNTdwMHFOV00?oc=5",
+   "matched": []
+  },
+  "E1168-UBSG": {
+   "key": "UBSG",
+   "day0": "2025-05-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ISP.MI",
+    "UCG.MI",
+    "SAN.MC"
+   ]
+  },
+  "E2174-JPM": {
+   "key": "JPM",
+   "day0": "2025-05-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E0373-BNP": {
+   "key": "BNP",
+   "day0": "2025-05-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ISP.MI",
+    "UCG.MI",
+    "SAN.MC"
+   ]
+  },
+  "E0773-HSBA": {
+   "key": "HSBA",
+   "day0": "2025-05-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "ISP.MI",
+    "UCG.MI"
+   ]
+  },
+  "E0776-HSBA": {
+   "key": "HSBA",
+   "day0": "2025-05-27",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0773-HSBA",
+   "matched": []
+  },
+  "E2181-JPM": {
+   "key": "JPM",
+   "day0": "2025-06-17",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E0609-DB1": {
+   "key": "DB1",
+   "day0": "2025-06-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "III.L",
+    "INVE-B.ST",
+    "EQT.ST"
+   ]
+  },
+  "E0947-NDAQ": {
+   "key": "NDAQ",
+   "day0": "2025-06-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AMP",
+    "ARES",
+    "MSCI"
+   ]
+  },
+  "E0461-C": {
+   "key": "C",
+   "day0": "2025-06-30",
+   "why": "other news within two days: dividend",
+   "why_detail": "2025-07-02 https://www.sec.gov/Archives/edgar/data/831001/000110465925064857/c-20250701x8k.htm",
+   "matched": []
+  },
+  "E0461-ISCTR": {
+   "key": "ISCTR",
+   "day0": "2025-06-30",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AKBNK.IS",
+    "ABG.JO",
+    "NED.JO"
+   ]
+  },
+  "E0611-DB1": {
+   "key": "DB1",
+   "day0": "2025-06-30",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "III.L",
+    "INVE-B.ST",
+    "EQT.ST"
+   ]
+  },
+  "E1083-JPM": {
+   "key": "JPM",
+   "day0": "2025-07-02",
+   "why": "other news within two days: dividend",
+   "why_detail": "2025-07-02 https://www.sec.gov/Archives/edgar/data/19617/000001961725000509/jpmc2025ccarresultsex99.htm",
+   "matched": []
+  },
+  "E1083-SPGI": {
+   "key": "SPGI",
+   "day0": "2025-07-02",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BX",
+    "KKR",
+    "MS"
+   ]
+  },
+  "E0610-FAB": {
+   "key": "FAB",
+   "day0": "",
+   "why": "no price history on Yahoo",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0610-HSBA": {
+   "key": "HSBA",
+   "day0": "2025-07-03",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-07-03 https://news.google.com/rss/articles/CBMi0wFBVV95cUxQU0F4aUZvZTFodUJWRjQ1N010ZGtqYzdYNUU2ODYzamtrYmREQk5DVmFCZm1VXzlVUm5kZ3k5dUhKRzI3bkRyR0pUWTg0SmU4cjBGOElZc1dtUWc4OVRqcXJ5T1ItajNiM2k5akVhMW1CakNGaWUyZklONy1YX0lnYzRSWUN3eWNReDNYVXBPbjNBMHp5eTRjZFlEUmpxRUdPX3FGaGhjUS1rRFRWdFpJN0VsV3BXdl9KUlJfblVZSlVPZGI2YkN0Ymc5Zmxfb3JMd2pB?oc=5",
+   "matched": []
+  },
+  "E0154-ANZ": {
+   "key": "ANZ",
+   "day0": "2025-07-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MQG.AX",
+    "WBC.AX",
+    "NAB.AX"
+   ]
+  },
+  "E0154-ASX": {
+   "key": "ASX",
+   "day0": "2025-07-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "NWL.AX",
+    "CPU.AX",
+    "HUB.AX"
+   ]
+  },
+  "E0117-ABDN": {
+   "key": "ABDN",
+   "day0": "2025-07-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "VONN.SW",
+    "AZM.MI",
+    "RF.PA"
+   ]
+  },
+  "E0117-LLOY": {
+   "key": "LLOY",
+   "day0": "2025-07-14",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-07-14 https://news.google.com/rss/articles/CBMipAFBVV95cUxQZXl4a1VCR1Zsa2REaUhlallDMDRfME96YjJocVEzVmk3dUktaU1zSkdFZGxUdWx4VWJqUXF0aHNKSE5naVFVMkswSnJrYW5sQzMxTjM0alRUdms5OGZyclpxaXdJUzN4aUU2MTJyTUNaY2FlblU2XzFlRUhxUk11VXJLWV9GbEl2bC0xSHVOVDdIak9ybzJYVGxza29adjhkNFU0SA?oc=5",
+   "matched": []
+  },
+  "E0398-BNY": {
+   "key": "BNY",
+   "day0": "2025-07-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "WT",
+    "APAM",
+    "FHI"
+   ]
+  },
+  "E0398-GS": {
+   "key": "GS",
+   "day0": "2025-07-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MS",
+    "BX",
+    "BLK"
+   ]
+  },
+  "E0612-DB1": {
+   "key": "DB1",
+   "day0": "2025-07-29",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "III.L",
+    "EQT.ST",
+    "INVE-B.ST"
+   ]
+  },
+  "E0612-JPM": {
+   "key": "JPM",
+   "day0": "2025-07-29",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-07-29 https://news.google.com/rss/articles/CBMisgFBVV95cUxONEdSQUswOVowVmF1cV9ia1hYbEZFdFg4ZFRpUmk0WlhoNldZVWpibE9VRWhQQ210dDFKZExPNDUzT2RzV2c2N1RUN3JpY3FoZ3lqSjdQQktFUjJsWUEtUHBvTUdudnJCbFhPa1F2TjdwVGE5Q0ZHSEVQLWM2ZEZmaHBQRmlRRl8xZ3hRNjlRcVNUbVJfRFNoQTFIOUhBUFhGSHJTOG9rNE80eUkyekRuWDd3?oc=5",
+   "matched": []
+  },
+  "E2194-JPM": {
+   "key": "JPM",
+   "day0": "2025-08-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E0400-BNY": {
+   "key": "BNY",
+   "day0": "2025-08-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "WT",
+    "APAM",
+    "CNS"
+   ]
+  },
+  "E0574-D05": {
+   "key": "D05",
+   "day0": "2025-08-21",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ICICIBANK.NS",
+    "1658.HK",
+    "3328.HK"
+   ]
+  },
+  "E1099-JPM": {
+   "key": "JPM",
+   "day0": "2025-08-21",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E1099-STT": {
+   "key": "STT",
+   "day0": "2025-08-21",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "RJF",
+    "TW",
+    "LPLA"
+   ]
+  },
+  "E0080-8473": {
+   "key": "8473",
+   "day0": "2025-08-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8697.T",
+    "8604.T"
+   ]
+  },
+  "E0851-JPM": {
+   "key": "JPM",
+   "day0": "2025-08-25",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E1099-JPM",
+   "matched": []
+  },
+  "E0851-O39": {
+   "key": "O39",
+   "day0": "2025-08-25",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "0998.HK",
+    "600000.SS",
+    "601166.SS"
+   ]
+  },
+  "E0677-GLXY": {
+   "key": "GLXY",
+   "day0": "2025-09-03",
+   "why": "fewer than 120 trading days before",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0888-LSEG": {
+   "key": "LSEG",
+   "day0": "2025-09-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "III.L",
+    "INVE-B.ST",
+    "EQT.ST"
+   ]
+  },
+  "E1170-UBSG": {
+   "key": "UBSG",
+   "day0": "2025-09-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "ISP.MI",
+    "BBVA.MC"
+   ]
+  },
+  "E1014-QNBK": {
+   "key": "QNBK",
+   "day0": "2025-09-17",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "1180.SR",
+    "EMIRATESNBD.AE",
+    "LUMI.TA"
+   ]
+  },
+  "E1014-STAN": {
+   "key": "STAN",
+   "day0": "2025-09-17",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CBK.DE",
+    "KBC.BR",
+    "DNB.OL"
+   ]
+  },
+  "E0203-BEN": {
+   "key": "BEN",
+   "day0": "2025-09-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EVR",
+    "JEF",
+    "FDS"
+   ]
+  },
+  "E0203-D05": {
+   "key": "D05",
+   "day0": "2025-09-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ICICIBANK.NS",
+    "1658.HK",
+    "3968.HK"
+   ]
+  },
+  "E0779-HSBA": {
+   "key": "HSBA",
+   "day0": "2025-09-22",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-09-24 https://news.google.com/rss/articles/CBMitgFBVV95cUxQU2VBdF9GbTVydVdhWUdvUVhITllkQTd6TG5VSWREU0V6emxaY1dpX2hqeDV6aDcxcDNrQUFBUFRocHUzbW5LcmtqRGxRR0o0elAwS1NxZjFDNzF0QURjeVpPRDFoNjNDMGQ3MjJOaFktLUM1TXBUZ0t5anBndjFzM0N4VGJVWnZWbWJzSEUxY0ZFYlZlcFhmSWhZVHV1ejRYTWJBbW9OeEJqZk1INjdwZzVQdWYwZw?oc=5",
+   "matched": []
+  },
+  "E0205-BEN": {
+   "key": "BEN",
+   "day0": "2025-09-24",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0203-BEN",
+   "matched": []
+  },
+  "E0081-8473": {
+   "key": "8473",
+   "day0": "2025-09-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8697.T",
+    "8591.T"
+   ]
+  },
+  "E0081-SCB": {
+   "key": "SCB",
+   "day0": "2025-09-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "316140.KS",
+    "PNB.NS",
+    "BANKBARODA.NS"
+   ]
+  },
+  "E2043-C": {
+   "key": "C",
+   "day0": "2025-09-29",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-09-25 https://news.google.com/rss/articles/CBMisAFBVV95cUxNNldyVXNBdWJTa0NvMGhlX0hLNHF0bm5SYkxUblpnMl9nUUVkRUN0QVpESlZHcDRFdVRxMk5CMHkySjJmYXJsRk1lTFg2Ukh5V0xIZ2JLMUxzQk5SeENmdlhZcnFRWkpIX0V1RWl4eno0ZDZ3NlRGUEZFLTljdjdfVV9zQUg1UFVrcGg0ZjhiX0JjMDNSNnN4ay1USV9oZEVUTDRTd2E1dkQxelRhd1BrMg?oc=5",
+   "matched": []
+  },
+  "E0537-CRCL": {
+   "key": "CRCL",
+   "day0": "2025-10-01",
+   "why": "fewer than 120 trading days before",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0375-BNP": {
+   "key": "BNP",
+   "day0": "2025-10-06",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-10-06 https://group.bnpparibas/en/newsroom/press-release/bnp-paribas-completes-the-acquisition-of-hsbc-private-banking-activities-in-germany",
+   "matched": []
+  },
+  "E1340-JPM": {
+   "key": "JPM",
+   "day0": "2025-10-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E1340-SIE": {
+   "key": "SIE",
+   "day0": "2025-10-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AIR.PA",
+    "SU.PA",
+    "SAF.PA"
+   ]
+  },
+  "E0870-KBANK": {
+   "key": "KBANK",
+   "day0": "2025-10-27",
+   "why": "other news within two days: results",
+   "why_detail": "2025-10-21 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0402-BNY": {
+   "key": "BNY",
+   "day0": "2025-10-29",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "APAM",
+    "WT",
+    "CNS"
+   ]
+  },
+  "E0019-1155": {
+   "key": "1155",
+   "day0": "2025-10-30",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "6818.HK",
+    "600919.SS",
+    "2891.TW"
+   ]
+  },
+  "E0019-BNP": {
+   "key": "BNP",
+   "day0": "2025-10-30",
+   "why": "other news within two days: results",
+   "why_detail": "2025-10-28 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E2206-JPM": {
+   "key": "JPM",
+   "day0": "2025-10-30",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E2301-HSBA": {
+   "key": "HSBA",
+   "day0": "2025-11-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "BBVA.MC",
+    "BARC.L"
+   ]
+  },
+  "E2301-STAN": {
+   "key": "STAN",
+   "day0": "2025-11-03",
+   "why": "other news within two days: results",
+   "why_detail": "2025-10-30 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0614-DB1": {
+   "key": "DB1",
+   "day0": "2025-11-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EQT.ST",
+    "III.L",
+    "PGHN.SW"
+   ]
+  },
+  "E1172-UBSG": {
+   "key": "UBSG",
+   "day0": "2025-11-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BBVA.MC",
+    "SAN.MC",
+    "CABK.MC"
+   ]
+  },
+  "E0206-BEN": {
+   "key": "BEN",
+   "day0": "2025-11-05",
+   "why": "other news within two days: results",
+   "why_detail": "2025-11-07 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E2045-C": {
+   "key": "C",
+   "day0": "2025-11-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "RY.TO",
+    "TD.TO",
+    "WFC"
+   ]
+  },
+  "E0207-BEN": {
+   "key": "BEN",
+   "day0": "2025-11-10",
+   "why": "other news within two days: results",
+   "why_detail": "2025-11-07 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E0207-D05": {
+   "key": "D05",
+   "day0": "2025-11-10",
+   "why": "other news within two days: results",
+   "why_detail": "2025-11-06 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0581-D05": {
+   "key": "D05",
+   "day0": "2025-11-11",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0207-D05",
+   "matched": []
+  },
+  "E0581-JPM": {
+   "key": "JPM",
+   "day0": "2025-11-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "WFC",
+    "RY.TO"
+   ]
+  },
+  "E2214-JPM": {
+   "key": "JPM",
+   "day0": "2025-11-12",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0581-JPM",
+   "matched": []
+  },
+  "E0208-BEN": {
+   "key": "BEN",
+   "day0": "2025-11-12",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0207-BEN",
+   "matched": []
+  },
+  "E0288-BLK": {
+   "key": "BLK",
+   "day0": "2025-11-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SCHW",
+    "BX",
+    "SPGI"
+   ]
+  },
+  "E1174-UBSG": {
+   "key": "UBSG",
+   "day0": "2025-11-17",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BBVA.MC",
+    "SAN.MC",
+    "BARC.L"
+   ]
+  },
+  "E0430-BR": {
+   "key": "BR",
+   "day0": "2025-11-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SYF",
+    "SSNC",
+    "FIS"
+   ]
+  },
+  "E0430-GLE": {
+   "key": "GLE",
+   "day0": "2025-11-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "KBC.BR",
+    "CBK.DE",
+    "NDA-SE.ST"
+   ]
+  },
+  "E0784-HSBA": {
+   "key": "HSBA",
+   "day0": "2025-11-24",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "BBVA.MC",
+    "INGA.AS"
+   ]
+  },
+  "E0784-QNBK": {
+   "key": "QNBK",
+   "day0": "2025-11-24",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "1180.SR",
+    "LUMI.TA",
+    "POLI.TA"
+   ]
+  },
+  "E0143-ACA": {
+   "key": "ACA",
+   "day0": "2025-11-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "NDA-SE.ST",
+    "NWG.L",
+    "KBC.BR"
+   ]
+  },
+  "E0101-8604": {
+   "key": "8604",
+   "day0": "2025-12-02",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-12-01 https://news.google.com/rss/articles/CBMikgFBVV95cUxQX3dpREJwYng3RURRbXM2MnZfVGgyVzh0bUFrVFJHSWZPT05vZDZ6eEhJRUZJTU5xVmtEZHVSM1BDSG9Na0xrVlVUYkExeEQ5blNyMF9LMjkwcFQzNVEzdUZnNXlRUFlYcnppX3hPMXZvU1RIRFZaNDJWcUp1UXFQQXBBNW5IWlBac1lLa05oWTRhUQ?oc=5",
+   "matched": []
+  },
+  "E2305-STAN": {
+   "key": "STAN",
+   "day0": "2025-12-09",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-12-05 https://news.google.com/rss/articles/CBMiywFBVV95cUxQWkhmNGQ4SnE0X2hwUkw4M2h4ZWVFRWxaR3BKQ2hyQVgxaDAtLVpJZTJUUVFBZEpaamtDLTUxUFFDckhxSUxpa043dVlkRFBYTG9Ram92R2xyaFlDaHdXbk9XYnNiUWdVX1FDdlRVdHZKazlIOXpSajB1cWg2dzVnMlZGcWd5a005T0VIY3h1T21LMzhQZW5CWnNnaE82QnY1YmFJdDZZVkpGM1ZYQWZkM0pXMGRsSlpzdkFqQmJ1R2JVV3llWDZiekhNTQ?oc=5",
+   "matched": []
+  },
+  "E0678-GLXY": {
+   "key": "GLXY",
+   "day0": "2025-12-10",
+   "why": "fewer than 120 trading days before",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0678-STT": {
+   "key": "STT",
+   "day0": "2025-12-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "RJF",
+    "LPLA",
+    "MSCI"
+   ]
+  },
+  "E0212-BEN": {
+   "key": "BEN",
+   "day0": "2025-12-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "JEF",
+    "HLI",
+    "SF"
+   ]
+  },
+  "E0212-COIN": {
+   "key": "COIN",
+   "day0": "2025-12-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MCO",
+    "ARES",
+    "IBKR"
+   ]
+  },
+  "E0212-GLXY": {
+   "key": "GLXY",
+   "day0": "2025-12-11",
+   "why": "fewer than 120 trading days before",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0212-JPM": {
+   "key": "JPM",
+   "day0": "2025-12-11",
+   "why": "other news within two days: guidance",
+   "why_detail": "2025-12-09 https://news.google.com/rss/articles/CBMivwFBVV95cUxPRlFua0tXR202di1PXzBoZ0Z5SGNlbVhOamY4MFhxSVk1dzlNWWFsbEhodkhEWG9iSzVWY0JFZjJvblhoYW9CSUJKU2dlYWtaa2MzNHFRdDB5Q2NBRHpvLW55RjNXVDdXT1IyVmxRRW4xUEFuR21mWjZWSGoyNlBtSHF5ME83V202VGd1MUVJNjNFcE4yNTJwMzVQOFA5M2lUN3BBYjZhcG5TeG1na2RYRXVDaUJfeTVNTFQ0Vlcwdw?oc=5",
+   "matched": []
+  },
+  "E0785-HSBA": {
+   "key": "HSBA",
+   "day0": "2025-12-11",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-12-11 https://news.google.com/rss/articles/CBMisAFBVV95cUxNVUZ0bzJfLURTYlpjdnlFYmtVVkRSQ2h2SXkzTzlsRDE0MUZuOUNuVTRlZDh4Z1FUTFFadDJ5VFJUSERZWVI4UFpMTzctSnFxME1WbUtpSTJCeVQwMTRXeE1ONXAtV092Tkt3Y0tKQW1jNmdIek5naVItdmdzbjIxM2lEQXZzWHBEbDNTSWFoNEJyajl6eUc3dVJjZDk3QldnclBUUmVONm9IZ1FaR05feQ?oc=5",
+   "matched": []
+  },
+  "E1179-UCG": {
+   "key": "UCG",
+   "day0": "2025-12-11",
+   "why": "other news within two days: deal",
+   "why_detail": "2025-12-09 https://news.google.com/rss/articles/CBMi0wFBVV95cUxOdmhaQ1ZIMlJnRDNiSS1wSEFMZE1qVTJIQUprRWR6TFkxZ3dCaTRjSVV3bXZPaUJiQmsxalZJQ25fQWxhb1JJNllic2VjekpUSGNDcnlKdHA4QUVlNVJKN0FEaGVJcWVHRkN3MHk4NWN0dXdWQXkwR1pmanBJblZiTjhVVHBRUUItSFl6aXRqMmF3b0tteHNFM3NGdEFOMXJMYXd3QmJSOEx6Q1E5U0E2UEcwXzQzRXBZeEtxdmVIQjRlSWlWMkVFSnJPSFRmQmU2bExv?oc=5",
+   "matched": []
+  },
+  "E0853-JPM": {
+   "key": "JPM",
+   "day0": "2025-12-15",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0212-JPM",
+   "matched": []
+  },
+  "E2307-STAN": {
+   "key": "STAN",
+   "day0": "2025-12-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "KBC.BR",
+    "CBK.DE",
+    "EBS.VI"
+   ]
+  },
+  "E0089-8473": {
+   "key": "8473",
+   "day0": "2025-12-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8697.T",
+    "8439.T"
+   ]
+  },
+  "E0089-8601": {
+   "key": "8601",
+   "day0": "2025-12-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8697.T",
+    "8439.T"
+   ]
+  },
+  "E0884-LLOY": {
+   "key": "LLOY",
+   "day0": "2026-01-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "DBK.DE",
+    "INGA.AS",
+    "NWG.L"
+   ]
+  },
+  "E2232-JPM": {
+   "key": "JPM",
+   "day0": "2026-01-07",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-01-08 https://news.google.com/rss/articles/CBMicEFVX3lxTE5uekpFMTl3YnZWV0JOSmFJYjROM0k0WkFEQ0c5a3hWSnhWMkFTNmhySE14OC1ZRnl6cWxyMVdtYkpWRFZ5ODlXWVRSWGlaOUFMb1FZSEVYekhERkVWcjJIMi15dnBzNW5xNFoxVFhIWGvSAXZBVV95cUxOaU5pUEtqMWZhNVc2endrSElhblZiQXNpeDZGaFo5NjJsX0lIRUhXLU9VaHVqNWF5ZDdxand6b1lNUVlWVHhsRjR0S3lxTXN2MklkVW9IcGtfQ015ekRjVWlxZUlYTGNOV0JVYkpiS3Vhc1JiT2Jn?oc=5",
+   "matched": []
+  },
+  "E0404-BNY": {
+   "key": "BNY",
+   "day0": "2026-01-09",
+   "why": "other news within two days: results",
+   "why_detail": "2026-01-13 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E0377-BNP": {
+   "key": "BNP",
+   "day0": "2026-01-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BARC.L",
+    "CABK.MC",
+    "BBVA.MC"
+   ]
+  },
+  "E0377-GLE": {
+   "key": "GLE",
+   "day0": "2026-01-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "NDA-SE.ST",
+    "NWG.L",
+    "KBC.BR"
+   ]
+  },
+  "E0377-ISP": {
+   "key": "ISP",
+   "day0": "2026-01-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BBVA.MC",
+    "BARC.L",
+    "CABK.MC"
+   ]
+  },
+  "E0890-LSEG": {
+   "key": "LSEG",
+   "day0": "2026-01-15",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EQT.ST",
+    "III.L",
+    "PGHN.SW"
+   ]
+  },
+  "E1103-STT": {
+   "key": "STT",
+   "day0": "2026-01-15",
+   "why": "other news within two days: results",
+   "why_detail": "2026-01-16 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E0406-BNY": {
+   "key": "BNY",
+   "day0": "2026-01-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "APAM",
+    "CNS",
+    "FHI"
+   ]
+  },
+  "E0406-C": {
+   "key": "C",
+   "day0": "2026-01-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "WFC",
+    "BAC",
+    "BNS.TO"
+   ]
+  },
+  "E0406-ICE": {
+   "key": "ICE",
+   "day0": "2026-01-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "IBKR",
+    "KKR",
+    "ARES"
+   ]
+  },
+  "E0059-8306": {
+   "key": "8306",
+   "day0": "2026-02-02",
+   "why": "other news within two days: results",
+   "why_detail": "2026-02-04 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0059-8604": {
+   "key": "8604",
+   "day0": "2026-02-02",
+   "why": "other news within two days: results",
+   "why_detail": "2026-01-30 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0891-LSEG": {
+   "key": "LSEG",
+   "day0": "2026-02-10",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-02-11 https://news.google.com/rss/articles/CBMi5gFBVV95cUxPQm1SUW00WVl4VVkwbjRycG9Dc2VacnNSUXgxdHFiRzNTWmZXREwtNk9YVEhwS0ZHczY2eHNCdkQ0TVVLNk84enRQX3ZOWGVCcUYxMS0tUHRPRFVPZ3BFSUNiT3hfaW42MV95LTlVbVRkdEdRM3IyNVZhWnlYNkxkUl9acm55YmVwZEV2VnBfUHpPcmF0akVHdjlsSWF5Zk9mbk9OU3JQSUdabWxSRkNDNlZELXQ4dEM4Q3QwUmF2Wmg5Ym1CUGJ2MGZndVJvZEluS2NTZEFjUUMyMUhEdXVpdUxUcUZwZw?oc=5",
+   "matched": []
+  },
+  "E0011-1023": {
+   "key": "1023",
+   "day0": "2026-02-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "600016.SS",
+    "1295.KL",
+    "1988.HK"
+   ]
+  },
+  "E0020-1155": {
+   "key": "1155",
+   "day0": "2026-02-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "2882.TW",
+    "BBRI.JK",
+    "105560.KS"
+   ]
+  },
+  "E0213-BEN": {
+   "key": "BEN",
+   "day0": "2026-02-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EVR",
+    "SF",
+    "JEF"
+   ]
+  },
+  "E0297-BLK": {
+   "key": "BLK",
+   "day0": "2026-02-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SCHW",
+    "SPGI",
+    "IBKR"
+   ]
+  },
+  "E0789-HSBA": {
+   "key": "HSBA",
+   "day0": "2026-02-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "BBVA.MC",
+    "CABK.MC"
+   ]
+  },
+  "E0893-LSEG": {
+   "key": "LSEG",
+   "day0": "2026-02-12",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-02-11 https://news.google.com/rss/articles/CBMi5gFBVV95cUxPQm1SUW00WVl4VVkwbjRycG9Dc2VacnNSUXgxdHFiRzNTWmZXREwtNk9YVEhwS0ZHczY2eHNCdkQ0TVVLNk84enRQX3ZOWGVCcUYxMS0tUHRPRFVPZ3BFSUNiT3hfaW42MV95LTlVbVRkdEdRM3IyNVZhWnlYNkxkUl9acm55YmVwZEV2VnBfUHpPcmF0akVHdjlsSWF5Zk9mbk9OU3JQSUdabWxSRkNDNlZELXQ4dEM4Q3QwUmF2Wmg5Ym1CUGJ2MGZndVJvZEluS2NTZEFjUUMyMUhEdXVpdUxUcUZwZw?oc=5",
+   "matched": []
+  },
+  "E0084-8473": {
+   "key": "8473",
+   "day0": "2026-02-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8439.T",
+    "8591.T"
+   ]
+  },
+  "E0379-BNP": {
+   "key": "BNP",
+   "day0": "2026-02-20",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-02-19 https://news.google.com/rss/articles/CBMi5wFBVV95cUxNaHVrQ3ZnQjlRcVFqUmZaUGI2ZGxPQXE1czdmdjNPSm9PVGVoNHI4anhaNFIzS1ZFZjBvTVAwZV8xV1dDRmE5S3B1YXdRRno4RGZ6SFBXb2RXRXJNcGliUGg1S1NXZFdZNEU4bGRvQXZNdTYzQ3ZrYW83VlhoY2RXeVNQSXdmS1BTdUZ0emJvM2xWbWJOOE0wVWlkMEZVU3NqZ3ZqN1B6eUpobGZIQVZOZEY5d2hGUlBTQ2hDYWo2NGN6NVVha0pRWnpGejdDVV9JOGxYZG5nOHg5UEV4ci00eUhaUzVYZWfSAewBQVVfeXFMTUZ6NXNWWTQ4YmdUcEhjRnhLeE90RXhDY010QXpKcnNCZ0JneVFzWnY5QWhxeFk0STdQRmhZRnRaUWlSRUdvZklQSGM1MFpwWWxNZjNhRmFXMlo4VXN2bEJETy02OUZxbHFXZFhiZTZvMUluWDdNNEQtMlNRWGJoVnhFdDRoZnRvcmFXbXFWTFBTNjNnenNpZ0lHLV9DY3NoTHdTdVdqQldpYnd2d2tUYjNrSUk4WklHc3c5T1h2NjBEYlNVeURDSFhqcDVTSmtfby1QSFVDUmFMMGhKZDItNm9CejlGa1VkQ19Ob1I?oc=5",
+   "matched": []
+  },
+  "E1239-WT": {
+   "key": "WT",
+   "day0": "2026-02-24",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "APAM",
+    "CNS",
+    "FHI"
+   ]
+  },
+  "E0013-1023": {
+   "key": "1023",
+   "day0": "2026-02-26",
+   "why": "other news within two days: results",
+   "why_detail": "2026-02-27 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0987-NTRS": {
+   "key": "NTRS",
+   "day0": "2026-02-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "LPLA",
+    "CBOE",
+    "TW"
+   ]
+  },
+  "E1024-RY": {
+   "key": "RY",
+   "day0": "2026-03-05",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "WFC",
+    "BAC",
+    "BNS.TO"
+   ]
+  },
+  "E1024-TD": {
+   "key": "TD",
+   "day0": "2026-03-05",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "WFC",
+    "BNS.TO",
+    "CM.TO"
+   ]
+  },
+  "E0963-NDAQ": {
+   "key": "NDAQ",
+   "day0": "2026-03-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AMP",
+    "MSCI",
+    "ARES"
+   ]
+  },
+  "E2049-C": {
+   "key": "C",
+   "day0": "2026-03-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "WFC",
+    "BAC",
+    "BNS.TO"
+   ]
+  },
+  "E0644-FSR": {
+   "key": "FSR",
+   "day0": "2026-03-18",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CPI.JO",
+    "SBK.JO",
+    "POLI.TA"
+   ]
+  },
+  "E0969-NDAQ": {
+   "key": "NDAQ",
+   "day0": "2026-03-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MSCI",
+    "AMP",
+    "ARES"
+   ]
+  },
+  "E0347-BMO": {
+   "key": "BMO",
+   "day0": "2026-03-24",
+   "why": "other news within two days: guidance",
+   "why_detail": "2026-03-26 https://news.google.com/rss/articles/CBMivwFBVV95cUxOLUhwSU9jaU9pQUY0bnR5S2hyYmJEQ3ZjOVpLalVpYjhuMTJKYXU5VUU5bEpLRVFRcDhjMU9xYTBhMGhKTXE2VHVGaWVvTTBEZE9MWXMyZTZxRVBJdDJlTnY0RUN0N1BjYy1jSWNDREwzTUh4Qy01dlh2MGV5UEdtNVNtajlQVkU0bEZ5Q3VtdEdFZURqanNFeTBtOGt1NTdMYVM1NTlLT09TU2d3cnVmcGg1Tll2ZkR5MkI5YXE2TQ?oc=5",
+   "matched": []
+  },
+  "E0822-ICE": {
+   "key": "ICE",
+   "day0": "2026-03-24",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "KKR",
+    "IBKR",
+    "SPGI"
+   ]
+  },
+  "E0214-BEN": {
+   "key": "BEN",
+   "day0": "2026-03-25",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "IGM.TO",
+    "EVR",
+    "SF"
+   ]
+  },
+  "E0021-1155": {
+   "key": "1155",
+   "day0": "2026-03-30",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "2882.TW",
+    "2881.TW",
+    "2891.TW"
+   ]
+  },
+  "E2240-8058": {
+   "key": "8058",
+   "day0": "2026-03-30",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "6501.T",
+    "7011.T",
+    "8001.T"
+   ]
+  },
+  "E0432-BR": {
+   "key": "BR",
+   "day0": "2026-04-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "GPN",
+    "SYF",
+    "CRCL"
+   ]
+  },
+  "E0432-GLXY": {
+   "key": "GLXY",
+   "day0": "2026-04-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "AMG",
+    "FDS",
+    "JEF"
+   ]
+  },
+  "E0795-HSBA": {
+   "key": "HSBA",
+   "day0": "2026-04-14",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "UBSG.SW",
+    "UCG.MI"
+   ]
+  },
+  "E0619-DB1": {
+   "key": "DB1",
+   "day0": "2026-04-15",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-04-14 https://news.google.com/rss/articles/CBMilAFBVV95cUxOZ2V3NzFQYnBWMWIxNUhXQkwxTUU4TGsxZGcyTUFra3YtS2V0UVB0QTR6Q01RQ3pBclY2S2d4am1zeENJWnp6WWlZTE91aUxrRHVHZmVxdWpTY2pXTVliYzdhdy14YVR0Y3psQmdwVEMwTHA3ZTZ6ME9JamJPTGtzU1M4dFFZMFNaSV9lNkNhM0FkYk1L?oc=5",
+   "matched": []
+  },
+  "E0070-8411": {
+   "key": "8411",
+   "day0": "2026-04-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8316.T",
+    "7182.T",
+    "8308.T"
+   ]
+  },
+  "E0070-8604": {
+   "key": "8604",
+   "day0": "2026-04-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8591.T",
+    "8593.T",
+    "8439.T"
+   ]
+  },
+  "E0070-8697": {
+   "key": "8697",
+   "day0": "2026-04-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8439.T",
+    "8591.T"
+   ]
+  },
+  "E0796-HSBA": {
+   "key": "HSBA",
+   "day0": "2026-04-20",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-04-17 https://news.google.com/rss/articles/CBMi0wFBVV95cUxQS3JmVlNWemxPRG1TYmVQVFh5U212MG1udHRKeF9KX3RQZ1lOQzhIdE9CdEUyN2dGSkFSR3FLYXdrYWlfY1ExVEszeFJHT3QwM2g3RFNZVkV4ZjNWcDI2UThMUXdJMmk3aElOVVhJV1RQUHZMUjhHVjltbWpjcWR3VlN2WHdVZTNaYzY0RDZSYUl1LVBLclhqOE1TYTFESnZJdHY4dk5ydWhiak43ajhjR2ZnWmNvSlQ2a09qc0NyaDAwRGRkY09yZlFzYjlIQVJlb1lR?oc=5",
+   "matched": []
+  },
+  "E1007-O39": {
+   "key": "O39",
+   "day0": "2026-04-20",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-04-17 https://news.google.com/rss/articles/CBMi0wFBVV95cUxQS3JmVlNWemxPRG1TYmVQVFh5U212MG1udHRKeF9KX3RQZ1lOQzhIdE9CdEUyN2dGSkFSR3FLYXdrYWlfY1ExVEszeFJHT3QwM2g3RFNZVkV4ZjNWcDI2UThMUXdJMmk3aElOVVhJV1RQUHZMUjhHVjltbWpjcWR3VlN2WHdVZTNaYzY0RDZSYUl1LVBLclhqOE1TYTFESnZJdHY4dk5ydWhiak43ajhjR2ZnWmNvSlQ2a09qc0NyaDAwRGRkY09yZlFzYjlIQVJlb1lR?oc=5",
+   "matched": []
+  },
+  "E0090-8473": {
+   "key": "8473",
+   "day0": "2026-04-24",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8439.T",
+    "8591.T"
+   ]
+  },
+  "E0090-8601": {
+   "key": "8601",
+   "day0": "2026-04-24",
+   "why": "other news within two days: results",
+   "why_detail": "2026-04-27 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E1061-SDR": {
+   "key": "SDR",
+   "day0": "",
+   "why": "price history too short",
+   "why_detail": "",
+   "matched": []
+  },
+  "E0014-1023": {
+   "key": "1023",
+   "day0": "2026-04-28",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "601009.SS",
+    "601229.SS",
+    "1988.HK"
+   ]
+  },
+  "E0023-1155": {
+   "key": "1155",
+   "day0": "2026-04-28",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "2882.TW",
+    "2891.TW",
+    "055550.KS"
+   ]
+  },
+  "E0304-BLK": {
+   "key": "BLK",
+   "day0": "2026-04-28",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SCHW",
+    "IBKR",
+    "SPGI"
+   ]
+  },
+  "E0304-STAN": {
+   "key": "STAN",
+   "day0": "2026-04-28",
+   "why": "other news within two days: results",
+   "why_detail": "2026-04-30 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0434-BR": {
+   "key": "BR",
+   "day0": "2026-04-28",
+   "why": "other news within two days: results",
+   "why_detail": "2026-04-30 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E1105-STT": {
+   "key": "STT",
+   "day0": "2026-04-28",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MSCI",
+    "AMP",
+    "ARES"
+   ]
+  },
+  "E0507-COIN": {
+   "key": "COIN",
+   "day0": "2026-04-30",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MSCI",
+    "AMP",
+    "ARES"
+   ]
+  },
+  "E0509-COIN": {
+   "key": "COIN",
+   "day0": "2026-05-05",
+   "why": "other news within two days: results",
+   "why_detail": "2026-05-07 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E1107-GLXY": {
+   "key": "GLXY",
+   "day0": "2026-05-05",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "LAZ",
+    "VIRT",
+    "PIPR"
+   ]
+  },
+  "E1107-STT": {
+   "key": "STT",
+   "day0": "2026-05-05",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E1105-STT",
+   "matched": []
+  },
+  "E0921-JPM": {
+   "key": "JPM",
+   "day0": "2026-05-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "CM.TO",
+    "BNS.TO"
+   ]
+  },
+  "E0921-MA": {
+   "key": "MA",
+   "day0": "2026-05-06",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "V",
+    "AXP",
+    "COF"
+   ]
+  },
+  "E1081-CBK": {
+   "key": "CBK",
+   "day0": "2026-05-07",
+   "why": "takeover offer for the company open",
+   "why_detail": "2026-03-16 to 2026-12-31 https://www.unicreditgroup.eu/content/dam/unicreditgroup-eu/documents/en/investors/unicredit-unlimited-next-phase/20260316-Publication-of-the-decision-to-make-a-voluntary-public-takeover-offer.pdf",
+   "matched": []
+  },
+  "E1081-SIE": {
+   "key": "SIE",
+   "day0": "2026-05-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SU.PA",
+    "ABBN.SW",
+    "ENR.DE"
+   ]
+  },
+  "E0217-BEN": {
+   "key": "BEN",
+   "day0": "2026-05-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CG",
+    "IGM.TO",
+    "EVR"
+   ]
+  },
+  "E0436-BR": {
+   "key": "BR",
+   "day0": "2026-05-12",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "GPN",
+    "SYF",
+    "JKHY"
+   ]
+  },
+  "E0672-GLE": {
+   "key": "GLE",
+   "day0": "2026-05-13",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-05-13 https://news.google.com/rss/articles/CBMiwwFBVV95cUxOd01DLWw4ZVNyN1ZsT1JMajhJNURQWFdHSmY3QXJCdkNVNC1KMFc1Q1FCSnZFVDZ1bndkeUpONExncnJQal9oU3FmbDI2NzlOYWEwUVFTRmxEb3ZPaGY5emFhZzN3WG1Ibklndlc1d3FLWVl2SDJwYVB3ektvQ2NBSGo4dkJ0ZVdoYVhySnllenJKQkdZdUVBOFhaM2R1UV9tY0JXb2FIVzdscHk1bFlaOHo2cEEwYlN3S3A4YmwyQW42MTQ?oc=5",
+   "matched": []
+  },
+  "E0855-JPM": {
+   "key": "JPM",
+   "day0": "2026-05-13",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0921-JPM",
+   "matched": []
+  },
+  "E0218-BEN": {
+   "key": "BEN",
+   "day0": "2026-05-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CG",
+    "EVR",
+    "IGM.TO"
+   ]
+  },
+  "E0673-GLE": {
+   "key": "GLE",
+   "day0": "2026-05-21",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "ACA.PA",
+    "NWG.L",
+    "DBK.DE"
+   ]
+  },
+  "E0188-BBVA": {
+   "key": "BBVA",
+   "day0": "2026-05-26",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "UCG.MI",
+    "ISP.MI",
+    "BNP.PA"
+   ]
+  },
+  "E0725-HLNE": {
+   "key": "HLNE",
+   "day0": "2026-05-26",
+   "why": "other news within two days: results",
+   "why_detail": "2026-05-21 SEC 8-K item 2.02",
+   "matched": []
+  },
+  "E1328-KBANK": {
+   "key": "KBANK",
+   "day0": "2026-05-28",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "316140.KS",
+    "BANKBARODA.NS",
+    "KTB.BK"
+   ]
+  },
+  "E0727-HLNE": {
+   "key": "HLNE",
+   "day0": "2026-06-02",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0725-HLNE",
+   "matched": []
+  },
+  "E0799-HSBA": {
+   "key": "HSBA",
+   "day0": "2026-06-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "UBSG.SW",
+    "UCG.MI"
+   ]
+  },
+  "E0714-GS": {
+   "key": "GS",
+   "day0": "2026-06-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MS",
+    "SPGI",
+    "KKR"
+   ]
+  },
+  "E0464-C": {
+   "key": "C",
+   "day0": "2026-06-11",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-06-12 https://news.google.com/rss/articles/CBMi3wFBVV95cUxPdVVuOEhoMFVWQloyalBnaFRSUnhYZl9DNFRyWjJJcXZwVmtwZzBlS3NlZlFUMGJtVVlaam5hcEVpWmp3TlVuZHpsLU9MN21XUzFjUlFHMGhSbHNER29nV1BTbHY0Z05RZXYxSDlQcEZCUDNnMFJGZXlyTVFLcE1CYWJ6ZDl0bnNmR0tjc0JTX2xzNmRoNjdGd2NyVXB0Nm1HLTF3RTl0ZjVfd3BtUWxUT1o1S1Q5RkQ3aXJOc1ZLc2tpaW1IaHZzYUFOeFMtcXVBb0ZoeXUwdldMNml0VmZN?oc=5",
+   "matched": []
+  },
+  "E0585-D05": {
+   "key": "D05",
+   "day0": "2026-06-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "3968.HK",
+    "HDFCBANK.NS",
+    "3988.HK"
+   ]
+  },
+  "E0620-DB1": {
+   "key": "DB1",
+   "day0": "2026-06-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EQT.ST",
+    "III.L",
+    "PGHN.SW"
+   ]
+  },
+  "E0510-COIN": {
+   "key": "COIN",
+   "day0": "2026-06-16",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "MSCI",
+    "AMP",
+    "IBKR"
+   ]
+  },
+  "E0220-BEN": {
+   "key": "BEN",
+   "day0": "2026-06-22",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-06-23 https://news.google.com/rss/articles/CBMijgFBVV95cUxObzhybzZHa09WdE50aHBBRzN4NlhRR2RONnRvWmxaT3pqb0xITG9vOXRCSVVZR1JuZEZleTJ1eFExT3JPTjMyMm51ckNmVE9WUElpZ0VfRVNqRVJKMGZyTGlSUHE5VGtsVFN6TFpRMTF5SzIwSEVfWlAxUVJvRFd1dkZVWXdWZ2JfU002ZzR3?oc=5",
+   "matched": []
+  },
+  "E0408-BNY": {
+   "key": "BNY",
+   "day0": "2026-06-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "KKR",
+    "SPGI",
+    "MSCI"
+   ]
+  },
+  "E0801-HSBA": {
+   "key": "HSBA",
+   "day0": "2026-06-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "UBSG.SW",
+    "UCG.MI"
+   ]
+  },
+  "E0824-ICE": {
+   "key": "ICE",
+   "day0": "2026-06-22",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "KKR",
+    "SPGI",
+    "MSCI"
+   ]
+  },
+  "E0466-C": {
+   "key": "C",
+   "day0": "2026-06-29",
+   "why": "other news within two days: dividend",
+   "why_detail": "2026-06-25 https://news.google.com/rss/articles/CBMioAFBVV95cUxQSWlVVlg0WVlRZjIwb0VyVWh6emVqTlhwMUM0dUFZNmtBaldpSHpaMWstZlppWkRtOTBXOVBqdlF2T2tadHZRSmFsZHo1Nlo2dkVpajNJRFJ5elRrUXFMRVB4THRqcDhhUUZsa3hTVW15X2RLbHl3ZWJKSkFkMERSdzN4aWU4S0swQzB3ZHJiVnc0M3hxXzNmTHp4VG9RQ2df?oc=5",
+   "matched": []
+  },
+  "E0466-DB1": {
+   "key": "DB1",
+   "day0": "2026-06-29",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "EQT.ST",
+    "III.L",
+    "PGHN.SW"
+   ]
+  },
+  "E0857-JPM": {
+   "key": "JPM",
+   "day0": "2026-06-29",
+   "why": "other news within two days: dividend",
+   "why_detail": "2026-06-25 https://www.sec.gov/Archives/edgar/data/0000019617/000162828026045167/jpmc2026ccarresultsex99.htm",
+   "matched": []
+  },
+  "E1132-TW": {
+   "key": "TW",
+   "day0": "2026-07-01",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "LPLA",
+    "ARES",
+    "CG"
+   ]
+  },
+  "E0439-BR": {
+   "key": "BR",
+   "day0": "2026-07-02",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CRCL",
+    "GPN",
+    "SYF"
+   ]
+  },
+  "E0091-8473": {
+   "key": "8473",
+   "day0": "2026-07-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8439.T",
+    "8572.T"
+   ]
+  },
+  "E0091-8601": {
+   "key": "8601",
+   "day0": "2026-07-07",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8593.T",
+    "8439.T",
+    "8591.T"
+   ]
+  },
+  "E0467-C": {
+   "key": "C",
+   "day0": "2026-07-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "RY.TO",
+    "BAC",
+    "BMO.TO"
+   ]
+  },
+  "E0467-SCB": {
+   "key": "SCB",
+   "day0": "2026-07-09",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BANKBARODA.NS",
+    "600015.SS",
+    "601169.SS"
+   ]
+  },
+  "E0803-HSBA": {
+   "key": "HSBA",
+   "day0": "2026-07-10",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "UBSG.SW",
+    "UCG.MI"
+   ]
+  },
+  "E2017-8473": {
+   "key": "8473",
+   "day0": "2026-07-15",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-07-17 https://news.google.com/rss/articles/CBMi7gFBVV95cUxNdUZEMGxXMHl1ZElPT1lKU1JYYU5zU01vMnMtVnBMTTluSEFjXzA4TWxvam8zbzFHbTkyWGFOMXprdG9TVXhRWFkwTGlmQzdhN004ZERXR1FveDIwZmNoZVRNOU5BYWZmOU93WWswV0dCWGVQX250WkpkeWFwd3M3Z1JXQmtPeG15eEtDR05sZndOX25QMk95VENneVZpSFdyel80OWt5eDZGa216dnN0b2w3QzJzVUYxcHQtQVNKcXFIUEdSM2pNMk9HMUprVm9vNEpCQjRBRk5rbm9JQjFVREtVODhVaUN5MTkxenlR?oc=5",
+   "matched": []
+  },
+  "E0086-8473": {
+   "key": "8473",
+   "day0": "2026-07-17",
+   "why": "other news within two days: deal",
+   "why_detail": "2026-07-17 https://news.google.com/rss/articles/CBMi7gFBVV95cUxNdUZEMGxXMHl1ZElPT1lKU1JYYU5zU01vMnMtVnBMTTluSEFjXzA4TWxvam8zbzFHbTkyWGFOMXprdG9TVXhRWFkwTGlmQzdhN004ZERXR1FveDIwZmNoZVRNOU5BYWZmOU93WWswV0dCWGVQX250WkpkeWFwd3M3Z1JXQmtPeG15eEtDR05sZndOX25QMk95VENneVZpSFdyel80OWt5eDZGa216dnN0b2w3QzJzVUYxcHQtQVNKcXFIUEdSM2pNMk9HMUprVm9vNEpCQjRBRk5rbm9JQjFVREtVODhVaUN5MTkxenlR?oc=5",
+   "matched": []
+  },
+  "E0441-BR": {
+   "key": "BR",
+   "day0": "2026-07-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CRCL",
+    "GPN",
+    "SYF"
+   ]
+  },
+  "E0519-COIN": {
+   "key": "COIN",
+   "day0": "2026-07-23",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "IBKR",
+    "AMP",
+    "NDAQ"
+   ]
+  },
+  "E0411-BNY": {
+   "key": "BNY",
+   "day0": "2026-07-29",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SPGI",
+    "KKR",
+    "CME"
+   ]
+  },
+  "E0472-CABK": {
+   "key": "CABK",
+   "day0": "2026-07-30",
+   "why": "other news within two days: results",
+   "why_detail": "2026-07-29 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0886-LLOY": {
+   "key": "LLOY",
+   "day0": "2026-07-30",
+   "why": "other news within two days: results",
+   "why_detail": "2026-07-30 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0335-BLK": {
+   "key": "BLK",
+   "day0": "2026-08-03",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SPGI",
+    "CME",
+    "KKR"
+   ]
+  },
+  "E0337-BLK": {
+   "key": "BLK",
+   "day0": "2026-08-04",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0335-BLK",
+   "matched": []
+  },
+  "E0337-JPM": {
+   "key": "JPM",
+   "day0": "2026-08-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "BAC",
+    "RY.TO",
+    "BMO.TO"
+   ]
+  },
+  "E1230-WFC": {
+   "key": "WFC",
+   "day0": "2026-08-04",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "RY.TO",
+    "BAC",
+    "BMO.TO"
+   ]
+  },
+  "E0523-COIN": {
+   "key": "COIN",
+   "day0": "2026-08-11",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "IBKR",
+    "NTRS",
+    "ARES"
+   ]
+  },
+  "E0061-8306": {
+   "key": "8306",
+   "day0": "2026-08-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "8316.T",
+    "8411.T",
+    "7182.T"
+   ]
+  },
+  "E0413-BNY": {
+   "key": "BNY",
+   "day0": "2026-08-13",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SPGI",
+    "CME",
+    "KKR"
+   ]
+  },
+  "E0807-HSBA": {
+   "key": "HSBA",
+   "day0": "2026-08-19",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "UBSG.SW",
+    "UCG.MI"
+   ]
+  },
+  "E0807-STAN": {
+   "key": "STAN",
+   "day0": "2026-08-19",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "NDA-SE.ST",
+    "ACA.PA",
+    "DBK.DE"
+   ]
+  },
+  "E0026-1155": {
+   "key": "1155",
+   "day0": "2026-08-20",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "600919.SS",
+    "BBRI.JK",
+    "1295.KL"
+   ]
+  },
+  "E0896-STAN": {
+   "key": "STAN",
+   "day0": "2026-08-20",
+   "why": "second event of the company within five trading days",
+   "why_detail": "E0807-STAN",
+   "matched": []
+  },
+  "E0527-COIN": {
+   "key": "COIN",
+   "day0": "2026-08-24",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "IBKR",
+    "NTRS",
+    "ARES"
+   ]
+  },
+  "E0226-BEN": {
+   "key": "BEN",
+   "day0": "2026-08-25",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "CG",
+    "IGM.TO",
+    "SEIC"
+   ]
+  },
+  "E1242-WT": {
+   "key": "WT",
+   "day0": "2026-08-25",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "STEP",
+    "APAM",
+    "GLXY"
+   ]
+  },
+  "E0016-1023": {
+   "key": "1023",
+   "day0": "2026-08-27",
+   "why": "other news within two days: results",
+   "why_detail": "2026-08-28 Yahoo calendar, day at the home market",
+   "matched": []
+  },
+  "E0470-C": {
+   "key": "C",
+   "day0": "2026-08-27",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "RY.TO",
+    "BMO.TO",
+    "BAC"
+   ]
+  },
+  "E0809-HSBA": {
+   "key": "HSBA",
+   "day0": "2026-08-27",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "SAN.MC",
+    "UBSG.SW",
+    "BBVA.MC"
+   ]
+  },
+  "E0809-U11": {
+   "key": "U11",
+   "day0": "2026-08-27",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "0998.HK",
+    "2881.TW",
+    "601166.SS"
+   ]
+  },
+  "E2118-ICE": {
+   "key": "ICE",
+   "day0": "2026-08-31",
+   "why": "",
+   "why_detail": "",
+   "matched": [
+    "KKR",
+    "CME",
+    "SPGI"
+   ]
+  }
+ }
+}

@@ -26,19 +26,18 @@ Channels carry **different evidentiary weight**, and the tool labels each one:
 - **Literature** - a magnitude taken from prior work, not measured here.
 - **Directional** - a sign from theory, magnitude assumed.
 
-No channel carries a value measured in the event study, which is under review
-(see README).
+No channel carries a value measured in the event study: at the level of the firm
+the study measures none (see README).
 
 A calibrated assumption must never be read as an estimated effect.
 
 ## Known limitations
 
-- The event study is under review: its sample attached SEC filings to
-  companies that did not make them and has to be rebuilt (see README).
-  Please do not use its results until then.
-- Also after that it measures announcement-window reactions, not long-horizon
-  programme value. Firms self-select into tokenization, and cross-sectional
-  inference rests on a small number of firm clusters.
+- The event study (version 2.6, December 2026) finds no measurable effect at the
+  firm. Mean reactions below about 0.4% can stay hidden. It replaces the study of
+  the first version, which is withdrawn (see README).
+- It measures announcement-window reactions, not long-horizon program value.
+  Firms choose what they announce and when.
 - The framework operates on the discount rate; cash-flow effects of
   tokenization are outside its scope.
 - The practitioner-perception layer (N = 12) is interpreted qualitatively

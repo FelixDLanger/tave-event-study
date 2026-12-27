@@ -42,3 +42,8 @@ env/
 Thumbs.db
 .vscode/
 .idea/
+
+# ---- Results of the event study: published ----
+!results/*.csv
+!results/*.png
+!additional_measures/channel_sample.csv
