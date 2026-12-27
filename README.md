@@ -51,10 +51,11 @@ Corrected in the code:
   in [`inference_simulation.py`](tave-event-study-upload/inference_simulation.py).
 
 **The new event study** is built from scratch in one notebook:
-[Open TAVE event study · v2.5 in Colab](https://colab.research.google.com/github/FelixDLanger/tave-event-study/blob/main/TAVE_event_study_v2.ipynb).
+[Open TAVE event study · v2.6 in Colab](https://colab.research.google.com/github/FelixDLanger/tave-event-study/blob/main/TAVE_event_study_v2.ipynb).
 It collects the announcements again, locks hypotheses, tests and exclusions before the
-first return is calculated, and reads every announcement in full for audits and code
-reviews. It has no results yet.
+first return is calculated, reads every announcement in full for audits and code reviews,
+and compares announcements before and after each country's law on tokenized securities.
+It has no results yet.
 
 ## Repository contents
 
@@ -64,7 +65,7 @@ the tool and the citation file are in the root folder.
 
 | File | Purpose |
 |---|---|
-| `TAVE_event_study_v2.ipynb` | The new event study (v2.5): collects the candidates together with the company news around each event, locks the design, runs the checks and tests, looks for audits and code reviews in the announcements |
+| `TAVE_event_study_v2.ipynb` | The new event study (v2.6): collects the candidates together with the company news around each event, locks the design, runs the checks and tests, looks for audits and code reviews in the announcements, compares announcements before and after the laws on tokenized securities |
 | `tave_code1_collection.py` | Event collection from primary disclosure systems (SEC EDGAR, SGXNet, SIX, XETRA, LSE), classification, de-duplication, canary verification, sample extension |
 | `tave_code2_analysis.py` | Event study, significance tests, cross-sectional regressions, wild cluster bootstrap, matched-control DiD with randomization test, placebo battery, exports |
 | `inference_simulation.py` | How often the two headline tests report an effect when there is none |
