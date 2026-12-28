@@ -65,3 +65,14 @@ announced bonds above that size.
 ## Correction for the number of estimates
 
 The six comparisons of B and the two versions of C join the 85 earlier estimates. Benjamini-Hochberg at 10% is applied to all 93.
+
+## Added after the calculation (December 28, 2026)
+
+Two counts were not planned and are reported as additions. Neither is a test.
+
+- **Cost of a ledger node.** The research paper of Project Samara (Bank of Canada, Staff Analytical Paper 2026-8, March 2026,
+  p. 36), a program of this sample, was found after the numbers of part D had been calculated. It puts the set-up of one node at about
+  CAD 65,000 and its operation at CAD 15,000 a month. The size of tokenized bonds that pays for one node is calculated
+  from it with the two yield advantages of part D.
+- **Cheaper funding.** Number of the 233 texts that promise a lower interest rate, yield, or cost of capital: search by fixed
+  words, every hit read.

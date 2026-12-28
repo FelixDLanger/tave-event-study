@@ -168,7 +168,7 @@ def per_dollar(an, without=()):
 
 # Tokenized against matched conventional bonds: yield difference at issuance, difference in underwriting fees (points of par), average maturity in years
 ECB = {"yield": 0.14, "fee": 0.0, "years": 3.54}      # Born et al. (2026), 23 tokenized bonds, 5% level; fees: no significant difference; maturity of the matched sample
-HKMA = {"yield": 0.78, "fee": 0.22, "years": 3.54}    # Leung et al. (2023), 15 matched pairs, 10% level; no average maturity given, so the ECB's is used
+HKMA = {"yield": 0.78, "fee": 0.22, "years": 3.54}    # Leung et al. (2023), 10% level; no average maturity given, so the ECB's is used
 
 
 def implied(an, smallest):

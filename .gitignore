@@ -47,3 +47,5 @@ Thumbs.db
 !results/*.csv
 !results/*.png
 !additional_measures/channel_sample.csv
+!additional_measures/gains_coded.csv
+!practitioner_survey/*.csv

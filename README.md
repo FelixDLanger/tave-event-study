@@ -39,8 +39,10 @@ first return was calculated ([`results/LOCK.json`](results/LOCK.json)).
 
 - Sample: 340 firm-events from 262 announcements by 91 listed firms, February 2019 to August 2026.
 - A mean reaction above 0.26% in either direction can be ruled out at the 5% level.
-- 85 exploratory estimates (role, sector, period, country, law, size, trading, risk, cost of equity):
-  none survives a correction for their number.
+- 93 exploratory estimates (role, sector, period, country, law, size, promised benefit, trading, risk, cost
+  of equity, default risk): none survives a correction for their number.
+- What firms promise most often lies outside the five channels: of 233 announcements, 48% promise lower cost
+  or automation and 36% more speed. One puts a figure on the cost saved, and none promises cheaper borrowing.
 - 2 of 311 announcements disclose an independent review of the code or platform.
 - The gain documented so far sits at the asset: in the European Central Bank's study, tokenized bonds
   have 27% narrower bid-ask spreads and yields 0.14 percentage points lower.
@@ -49,8 +51,9 @@ first return was calculated ([`results/LOCK.json`](results/LOCK.json)).
 
 ![Evidence map](results/evidence_map.png)
 
-"No measurable effect" is not "no effect": smaller effects can stay hidden, and the firms' cost of debt
-was not measured. Nothing here is investment advice.
+"No measurable effect" is not "no effect": smaller effects can stay hidden. Open and left to future research:
+the effect on operating cost, the cost of debt (it needs bond prices), and the cost of the programs themselves.
+Nothing here is investment advice.
 
 ### The event study of the first version is withdrawn
 
@@ -63,20 +66,23 @@ use these results of the first version:
 - the tests by jurisdiction, asset class and provenance
 - the audit count (0 of 1,169 events)
 
-**Not affected:** the five channels and their theory, the literature ranges, the practitioner
-survey (N = 12) and the calculation in the valuation tool.
+**Also corrected:** the questions and answers of the practitioner survey (N = 12) are unchanged, but several
+figures that the first version calculated from them were wrong: four of the six averages, the profile of the
+respondents, and the structural model. `practitioner_survey/` holds the answers and the code for every figure.
+
+**Not affected:** the five channels and their theory, the literature ranges, and the calculation in the
+valuation tool.
 
 ## Repository contents
-
-
 
 | File | Purpose |
 |---|---|
 | `TAVE_event_study_v2.ipynb` | The event study (v2.6): collects the candidates and the company news around each event, locks the design, runs the checks and tests |
 | `results/` | Every result as CSV, the lock, the figures, the coded event list with a source for every event, the events left out with the reason, and the announcements read for code reviews |
 | `additional_measures/` | Plans and scripts of the exploratory measures added after the main results were known; each plan was written before its numbers were calculated |
+| `practitioner_survey/` | The 12 anonymous answers of the survey and one script that calculates every figure from them |
 | `index.html` | The TAVE valuation tool: single file, no build step, evidence-labeled parameters |
-| `tave-event-study-upload/TAVE_Framework.png` | Framework diagram with the current evidence status |
+| `tave-event-study-upload/TAVE_Framework.png` | Framework diagram: blockchain properties, channels, theory, and the current evidence |
 | `tave-event-study-upload/TAVE_Framework_Figure1.*` | Figure 1 of the first version; its evidence column is out of date |
 | `CITATION.cff` | Machine-readable citation metadata |
 | `tave-event-study-upload/DISCLAIMER.md` | Scope, limitations, and what the model is **not** |
@@ -108,7 +114,11 @@ The exploratory measures run on the saved data of the notebook:
 ```
 python additional_measures/measures.py <folder TAVE_Research/v2> <output folder>
 python additional_measures/explore.py  <folder TAVE_Research/v2> <output folder>
+python additional_measures/gains.py    <folder TAVE_Research/v2> <output folder>
 ```
+
+Run them in this order; the last one adds its estimates and corrects all 93 together. The survey needs no
+other data: `python practitioner_survey/recalculate.py`.
 
 ## The valuation tool
 
@@ -130,8 +140,8 @@ the 2026 monitoring report of the International Organization of Securities Commi
 Google News and SEC filings; every coded event links to its source. Prices come from Yahoo Finance. Prices
 and the full texts of the announcements belong to others and are not included; the notebook loads them again.
 
-Survey data is anonymous and aggregated; the complete item-level response matrix (12 × 24) is published
-in Appendix F of the paper. No personal identifiers were collected or retained, and no proprietary or
+Survey data is anonymous; the complete item-level response matrix (12 × 24) is published in Appendix F of the
+paper and in `practitioner_survey/responses.csv`. No personal identifiers were collected or retained, and no proprietary or
 non-public data is included here.
 
 ## Citation
