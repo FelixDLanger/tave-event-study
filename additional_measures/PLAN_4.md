@@ -61,3 +61,9 @@ Number of the 233 texts in which the headline or a sentence that names the techn
 ## Correction for the number of estimates
 
 The five measures of A, two of B and four of C join the 93 earlier estimates. Benjamini-Hochberg at 10% is applied to all 104.
+
+## Added after the calculation (December 28, 2026)
+
+- **Firsts.** The fixed words of part F hit 107 of the 233 texts. Of 24 random hits read, 14 claim a first for the announced program; the
+  others speak of an earlier program, another product, or a menu of the page. The words are too loose for a count, so it is not used in the paper.
+- **Surprise on results days.** The planned comparison with matched firms was not possible, as stated in the plan; it is a comparison with random dates of the same firms.

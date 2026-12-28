@@ -1,4 +1,4 @@
-# TAVE — Tokenized Asset Valuation Engine
+# TAVE – Tokenized Asset Valuation Engine
 
 Replication code and open-source valuation tool for the paper:
 
@@ -39,15 +39,19 @@ first return was calculated ([`results/LOCK.json`](results/LOCK.json)).
 
 - Sample: 340 firm-events from 262 announcements by 91 listed firms, February 2019 to August 2026.
 - A mean reaction above 0.26% in either direction can be ruled out at the 5% level.
-- 93 exploratory estimates (role, sector, period, country, law, size, promised benefit, trading, risk, cost
-  of equity, default risk): none survives a correction for their number.
+- No gain follows later: a dip with a gain over the next three months comes after 25.0% of the announcements and
+  after 24.0% of random dates.
+- 104 exploratory estimates (role, sector, period, country, law, size, promised benefit, trading, information,
+  risk, tie to Bitcoin, cost of equity, default risk): none survives a correction for their number.
 - What firms promise most often lies outside the five channels: of 233 announcements, 48% promise lower cost
   or automation and 36% more speed. One puts a figure on the cost saved, and none promises cheaper borrowing.
 - 2 of 311 announcements disclose an independent review of the code or platform.
 - The gain documented so far sits at the asset: in the European Central Bank's study, tokenized bonds
   have 27% narrower bid-ask spreads and yields 0.14 percentage points lower.
 - Size alone is enough to explain why nothing shows at the firm: a typical program (USD 66 million) equals
-  0.1% of its firm's market value.
+  0.1% of its firm's market value. If a firm tokenized all of its debt at the European advantage, its cost of
+  capital would fall by about 0.04 percentage points.
+- Firms come back: an estimated 51% make a second announcement within two years.
 
 ![Evidence map](results/evidence_map.png)
 
@@ -70,8 +74,12 @@ use these results of the first version:
 figures that the first version calculated from them were wrong: four of the six averages, the profile of the
 respondents, and the structural model. `practitioner_survey/` holds the answers and the code for every figure.
 
-**Not affected:** the five channels and their theory, the literature ranges, and the calculation in the
-valuation tool.
+**The valuation tool was corrected in December 2026.** The book value of the asset had no effect on the result; it now
+sets the share of the firm that is tokenized. The information channel entered enterprise value at 6% instead of 7%
+for each point, so the dollars did not match the percentage. The rows of the cost of capital did not add up. The sizes
+of the channels are now labeled as what they are, assumptions, and bonds start at a liquidity score of 3 instead of 7.
+
+**Not affected:** the five channels, their theory, and the sizes assumed for them.
 
 ## Repository contents
 
@@ -115,9 +123,11 @@ The exploratory measures run on the saved data of the notebook:
 python additional_measures/measures.py <folder TAVE_Research/v2> <output folder>
 python additional_measures/explore.py  <folder TAVE_Research/v2> <output folder>
 python additional_measures/gains.py    <folder TAVE_Research/v2> <output folder>
+python additional_measures/crypto_and_information.py <folder TAVE_Research/v2> <output folder>
 ```
 
-Run them in this order; the last one adds its estimates and corrects all 93 together. The survey needs no
+Run them in this order; the last one adds its estimates and corrects all 104 together. The daily Bitcoin prices it
+uses are in `additional_measures/bitcoin_daily.csv`, under a license of their own (see the note next to the file). The survey needs no
 other data: `python practitioner_survey/recalculate.py`.
 
 ## The valuation tool
@@ -125,15 +135,14 @@ other data: `python practitioner_survey/recalculate.py`.
 `index.html` runs in any browser with no server or build step.
 Its design principle is that **evidence status travels with every channel**:
 
-- **Literature** — mechanism with published evidence, size assumed (liquidity, information, collateral)
-- **Directional** — sign from theory, magnitude assumed (smart-contract and regulatory risk)
+- **Literature** – mechanism with published evidence, size assumed (liquidity, information, collateral)
+- **Directional** – sign from theory, magnitude assumed (smart-contract and regulatory risk)
 
 No channel carries a value measured in the event study: at the level of the firm the study measures none.
 Table 8 of the paper sets each assumed value against published estimates. For a fully tokenized bond with an
 audited contract and the clearest rules, the net effect of the tool equals the advantage in borrowing cost that
 the European Central Bank finds (0.14 percentage points) at a liquidity score between 2 and 3, and the one the
-Hong Kong Monetary Authority finds (0.78) between 7 and 8. The preset score of 7 is therefore an optimistic one
-for a bond that rarely trades.
+Hong Kong Monetary Authority finds (0.78) between 7 and 8. The tool starts bonds at 3.
 
 The tool deliberately produces a **decomposition, not a point estimate**,
 because the evidence does not support one.

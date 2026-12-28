@@ -23,13 +23,16 @@ assumptions**, and it is only as reliable as those assumptions.
 
 Channels carry **different evidentiary weight**, and the tool labels each one:
 
-- **Literature** - a magnitude taken from prior work, not measured here.
-- **Directional** - a sign from theory, magnitude assumed.
+- **Literature** - a mechanism with published evidence.
+- **Directional** - a sign from theory.
+
+The size of every channel is an assumption. Table 8 of the paper sets each one
+against published estimates.
 
 No channel carries a value measured in the event study: at the level of the firm
 the study measures none (see README).
 
-A calibrated assumption must never be read as an estimated effect.
+An assumption must never be read as an estimated effect.
 
 ## Known limitations
 
@@ -46,8 +49,7 @@ A calibrated assumption must never be read as an estimated effect.
 ## Data
 
 Event data is collected from public regulatory disclosure sources. Survey
-data is anonymous and aggregated; no personal identifiers were collected
-or retained. No proprietary or non-public data is included in this
+data is anonymous; no personal identifiers were collected or retained. No proprietary or non-public data is included in this
 repository.
 
 ## Warranty

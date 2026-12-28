@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  TAVE — Tokenized Asset Valuation Engine (Research Tool)
+  TAVE – Tokenized Asset Valuation Engine (Research Tool)
   Copyright (C) 2026 Felix Diego Langer
 
   This program is free software: you can redistribute it and/or modify it under
@@ -11,7 +11,7 @@
   See <https://www.gnu.org/licenses/agpl-3.0.html>. Commercial licensing:
   open an issue in the repository.
 
-  RESEARCH TOOL — NOT FINANCIAL ADVICE. Channel values come from published
+  RESEARCH TOOL – NOT FINANCIAL ADVICE. Channel values come from published
   literature ranges or are assumptions. The event study of the paper (December
   2026) measures no channel value and is not used here. Outputs are illustrative research
   estimates, not market parameters, valuations, or investment recommendations.
@@ -20,7 +20,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TAVE — Tokenized Asset Valuation Engine</title>
+<title>TAVE – Tokenized Asset Valuation Engine</title>
 <style>
   :root{
     --bone:#F5F1E8; --cream:#FBF8F1; --sand:#EAE3D3; --earth:#D8CDB6;
@@ -103,6 +103,7 @@
   .input-group{margin-bottom:17px}
   .input-label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-soft);margin-bottom:6px}
   .input-value{color:var(--gold-deep);font-family:'SF Mono',Consolas,monospace;font-size:11px}
+  .hint{font-size:10px;color:var(--ink-soft);margin-top:6px;line-height:1.5}
   input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:3px;background:var(--earth);outline:none}
   input[type=range]::-webkit-slider-thumb{
     -webkit-appearance:none;appearance:none;width:13px;height:13px;background:var(--gold);
@@ -151,6 +152,7 @@
 
   .waterfall-row{display:grid;grid-template-columns:178px 1fr 64px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--sand);font-size:11.5px}
   .waterfall-row:last-child{border-bottom:none}
+  @media(max-width:600px){.waterfall-row{grid-template-columns:1fr 64px}.wf-bar-wrap{display:none}.wf-note-bars{display:none}}
   .wf-label{color:var(--ink-soft)}
   .wf-label .badge{margin-left:4px}
   .wf-bar-wrap{height:7px;background:var(--bone);border:1px solid var(--sand)}
@@ -162,13 +164,14 @@
   .effect-row:last-child{border-bottom:none}
   .effect-name{font-size:12.5px;color:var(--ink)}
   .effect-desc{font-size:10.5px;color:var(--muted);margin-top:3px;max-width:330px;line-height:1.55}
-  .effect-impact{font-family:'SF Mono',Consolas,monospace;font-size:14px;text-align:right}
+  .effect-impact{font-family:'SF Mono',Consolas,monospace;font-size:14px;text-align:right;white-space:nowrap}
   .effect-direction{font-size:9.5px;text-align:right;margin-top:2px;letter-spacing:.5px}
 
   .formula-panel{background:var(--ink);color:var(--bone);padding:20px 24px;margin-bottom:26px}
   .fn-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
   .formula{font-family:'SF Mono',Consolas,monospace;font-size:12px;line-height:1.9;color:var(--sand)}
   .formula b{color:var(--gold)}
+  .fn-note{font-size:11px;line-height:1.7;color:var(--earth);margin-top:10px}
 
   .heatmap{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:10px}
   .hm-cell{padding:9px 4px;text-align:center;font-family:'SF Mono',Consolas,monospace;font-size:10.5px}
@@ -216,25 +219,25 @@
 <!-- ============ DISCLAIMER MODAL ============ -->
 <div class="modal-veil" id="disclaimer">
   <div class="modal" role="dialog" aria-labelledby="dm-title" aria-modal="true">
-    <h2 id="dm-title">Academic Research Tool — Important Notice</h2>
+    <h2 id="dm-title">Academic Research Tool – Important Notice</h2>
     <div class="m-sub">Read before use</div>
     <p><b>TAVE is a research instrument, not an advisory service.</b> It illustrates how a five-channel
     valuation framework for enterprise asset tokenization responds to user-chosen inputs. It does not
     produce valuations, price targets, or recommendations of any kind.</p>
     <ul>
       <li><b>No investment, legal, tax, or accounting advice.</b> Nothing here constitutes a recommendation,
-      solicitation, or offer to buy or sell any security, token, or instrument, in any jurisdiction —
+      solicitation, or offer to buy or sell any security, token, or instrument, in any jurisdiction –
       including for the purposes of MiFID II (EU), the U.S. Investment Advisers Act of 1940, and the
       Singapore Financial Advisers Act 2001. The author is not a licensed financial adviser.</li>
-      <li><b>Research estimates, not market parameters.</b> Literature-badged values are published academic
-      ranges applied as assumptions. The two risk channels are assumptions with a sign from theory. No channel
-      value has been measured: the event study of the paper finds no measurable effect at the firm and is not used here.</li>
+      <li><b>Assumptions, not market parameters.</b> The size of every channel is an assumption. Channels marked
+      Literature rest on a mechanism with published evidence, channels marked Directional take only their sign from
+      theory. The event study of the paper finds no measurable effect at the firm and is not used here.</li>
       <li><b>No warranty; no liability.</b> Provided "as is" under AGPL-3.0, without warranty of any kind.
       The author accepts no liability for decisions made or losses incurred in reliance on this tool.</li>
       <li><b>Cite the research.</b> Academic or commercial use should cite the accompanying SSRN working
       paper (see footer). Commercial licensing of the software is available on request.</li>
     </ul>
-    <button class="ack" onclick="document.getElementById('disclaimer').style.display='none'">I understand — continue to the research tool</button>
+    <button class="ack" onclick="document.getElementById('disclaimer').style.display='none'">I understand – continue to the research tool</button>
   </div>
 </div>
 
@@ -242,12 +245,12 @@
   <div class="brand">
     <div class="brand-mark">T</div>
     <div>
-      <div class="brand-name">TAVE — Tokenized Asset <em>Valuation</em> Engine</div>
+      <div class="brand-name">TAVE – Tokenized Asset <em>Valuation</em> Engine</div>
       <div class="brand-sub">Five-channel WACC framework · Research edition</div>
     </div>
   </div>
   <div class="header-right">
-    Channel values from the literature<br>
+    Channel sizes are assumptions<br>
     <span class="mono">Event study: December 2026</span>
   </div>
 </header>
@@ -256,15 +259,15 @@
 <div class="chain-wrap" id="review-note">
   <div class="chain-label">Event study – December 2026</div>
   <p class="review-text">After 262 tokenization announcements by 91 listed firms, neither the share price nor the liquidity of
-  the share changes measurably. A typical program equals 0.1% of its firm’s market value, so apply this calculation to the
-  tokenized asset, not to the whole firm. The channel values come from the literature or are assumptions, as before.
+  the share changes measurably. A typical program equals 0.1% of its firm’s market value. The tool therefore shows the
+  tokenized asset and the firm that owns it separately. The size of every channel is an assumption; published estimates stand next to it.
   <a href="https://github.com/FelixDLanger/tave-event-study#event-study-results-december-2026" target="_blank" rel="noopener">Results in the repository</a></p>
 </div>
 
 
 <!-- ============ FRAMEWORK DIAGRAM (Figure 1 of the paper) ============ -->
 <div class="fw-wrap">
-  <div class="chain-label">The framework &mdash; five channels from blockchain property to cost of capital</div>
+  <div class="chain-label">The framework &ndash; five channels from blockchain property to cost of capital</div>
   <svg class="fw-svg" viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img"
        aria-label="TAVE framework: enterprise asset tokenization maps through five channels onto WACC.">
     <defs>
@@ -317,16 +320,16 @@
       <text x="639" y="327" text-anchor="middle" font-size="11.5" fill="#5c5344">+ Reg_spread</text>
     </g>
     <g font-size="11" font-weight="700">
-      <text x="790" y="61" fill="#6B6255">Literature-anchored</text>
-      <text x="790" y="76" fill="#6B6255" font-weight="400">Amihud&ndash;Mendelson</text>
-      <text x="790" y="123" fill="#6B6255">Literature-anchored</text>
-      <text x="790" y="138" fill="#6B6255" font-weight="400">Easley&ndash;O'Hara</text>
-      <text x="790" y="185" fill="#6B6255">Literature-anchored</text>
-      <text x="790" y="200" fill="#6B6255" font-weight="400">Bernanke&ndash;Gertler</text>
-      <text x="790" y="247" fill="#8C3A2E">Directional</text>
-      <text x="790" y="262" fill="#8C3A2E" font-weight="400">sign from theory</text>
-      <text x="790" y="309" fill="#8C3A2E">Theoretical mapping</text>
-      <text x="790" y="324" fill="#8C3A2E" font-weight="400">not measured</text>
+      <text x="790" y="61" fill="#2F6B4F">Supported at the asset</text>
+      <text x="790" y="76" fill="#2F6B4F" font-weight="400">share: no measurable change</text>
+      <text x="790" y="123" fill="#6B6255">Not measured at the asset</text>
+      <text x="790" y="138" fill="#6B6255" font-weight="400">share: no measurable change</text>
+      <text x="790" y="185" fill="#6B6255">Not measured so far</text>
+      <text x="790" y="200" fill="#6B6255" font-weight="400">needs bond or credit spreads</text>
+      <text x="790" y="247" fill="#8C3A2E">Sign from theory</text>
+      <text x="790" y="262" fill="#8C3A2E" font-weight="400">2 of 311 disclose a code review</text>
+      <text x="790" y="309" fill="#8C3A2E">Sign from theory</text>
+      <text x="790" y="324" fill="#8C3A2E" font-weight="400">new laws: no measurable effect</text>
     </g>
     <rect x="14" y="358" width="972" height="34" rx="6" fill="#F5F1E8" stroke="#A8842C"/>
     <text x="500" y="380" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3A2F23">
@@ -343,18 +346,21 @@
     <div class="asset-grid" id="asset-grid"></div>
     <div class="asset-meta" id="asset-meta"></div>
 
-    <div class="section-label">Tokenization Programme</div>
+    <div class="section-label">Tokenization Program</div>
     <div class="input-group">
       <div class="input-label">Asset Book Value (USD M) <span class="input-value" id="val-bookval">$420M</span></div>
       <input type="range" min="10" max="2000" value="420" step="10" oninput="update('bookval',this.value,'$','M')" aria-label="Asset book value">
+      <div class="hint" id="hint-share"></div>
     </div>
     <div class="input-group">
       <div class="input-label">% of Asset Tokenized <span class="input-value" id="val-pct">65%</span></div>
       <input type="range" min="0" max="100" value="65" step="5" oninput="update('pct',this.value,'','%')" aria-label="Percent tokenized">
     </div>
     <div class="input-group">
-      <div class="input-label">Token Liquidity Score <span class="input-value" id="val-liq">7 / 10</span></div>
-      <input type="range" min="1" max="10" value="7" step="1" oninput="updateLiq(this.value)" aria-label="Token liquidity score">
+      <div class="input-label">Token Liquidity Score <span class="input-value" id="val-liq">3 / 10</span></div>
+      <input type="range" min="1" max="10" value="3" step="1" oninput="updateLiq(this.value)" aria-label="Token liquidity score">
+      <div class="hint">For a fully tokenized, audited bond under the clearest rules, a score between 2 and 3 gives the yield advantage found by
+        the European Central Bank (0.14 points) and one between 7 and 8 that of the Hong Kong study (0.78 points).</div>
     </div>
 
     <div class="section-label">Baseline Financials</div>
@@ -368,7 +374,7 @@
     </div>
     <div class="input-group">
       <div class="input-label">EBITDA (USD M) <span class="input-value" id="val-ebitda">$88M</span></div>
-      <input type="range" min="5" max="500" value="88" step="5" oninput="update('ebitda',this.value,'$','M')" aria-label="EBITDA">
+      <input type="range" min="5" max="500" value="88" step="1" oninput="update('ebitda',this.value,'$','M')" aria-label="EBITDA">
     </div>
     <div class="input-group">
       <div class="input-label">Base EV / EBITDA <span class="input-value" id="val-mult">11.5x</span></div>
@@ -395,12 +401,13 @@
         <option>Avalanche</option>
         <option>Private / Permissioned</option>
       </select>
+      <div class="hint">For your notes only: it does not enter the calculation, because no difference between blockchains has been measured.</div>
     </div>
     <div class="input-group">
       <div class="input-label">Smart-Contract Audit Disclosed <span class="input-value" id="val-audit">Yes</span></div>
       <input type="range" min="0" max="1" value="1" step="1" oninput="updateAudit(this.value)" aria-label="Smart contract audit disclosed">
-      <div style="font-size:9.5px;color:var(--muted);margin-top:5px;line-height:1.5">
-        The mitigation applied here is literature-assumed, not empirically estimated.
+      <div class="hint">
+        That a disclosed audit removes 60% of the code risk is an assumption.
       </div>
     </div>
   </aside>
@@ -409,8 +416,8 @@
   <main>
     <div class="page-title">Tokenization <em>Impact</em> on Enterprise Equity Valuation</div>
     <div class="page-subtitle">
-      Adjust parameters to see effects cascade through the five-channel WACC framework. Every channel carries
-      its evidence status:
+      Adjust the inputs to see how the five channels change the cost of capital, first of the tokenized asset, then of
+      the firm that owns it. Every size is an assumption; the label says what stands behind the mechanism:
       <span class="badge lit">Literature</span>
       <span class="badge dir">Directional</span>
     </div>
@@ -418,126 +425,118 @@
     <!-- KPI CARDS -->
     <div class="results-grid">
       <div class="metric-card gold">
-        <div class="metric-name">Modelled EV Uplift</div>
+        <div class="metric-name">Firm: modeled change in EV</div>
         <div class="metric-value" id="kpi-ev-uplift">+0.0%</div>
-        <div class="metric-delta" id="kpi-ev-uplift-abs">—</div>
+        <div class="metric-delta" id="kpi-ev-uplift-abs">–</div>
       </div>
       <div class="metric-card">
-        <div class="metric-name">Adjusted WACC</div>
+        <div class="metric-name">Firm: adjusted WACC</div>
         <div class="metric-value" id="kpi-wacc">0.0%</div>
-        <div class="metric-delta delta-down" id="kpi-wacc-delta">—</div>
+        <div class="metric-delta delta-down" id="kpi-wacc-delta">–</div>
       </div>
       <div class="metric-card">
-        <div class="metric-name">Liquidity Premium Δ (theoretical)</div>
-        <div class="metric-value" id="kpi-liq">0 bps</div>
-        <div class="metric-delta">Literature potential only</div>
+        <div class="metric-name">Asset: required return</div>
+        <div class="metric-value" id="kpi-asset">0.00pp</div>
+        <div class="metric-delta" id="kpi-asset-note">–</div>
       </div>
     </div>
 
     <!-- WACC + EFFECTS -->
     <div class="wacc-grid">
       <div class="panel">
-        <div class="section-title">WACC Decomposition <span class="section-tag">Five-channel adjustment</span></div>
+        <div class="section-title">WACC of the Firm <span class="section-tag">Five-channel adjustment</span></div>
         <div class="waterfall-row">
-          <div class="wf-label">Risk-Free Rate</div>
-          <div class="wf-bar-wrap"><div class="wf-bar" style="width:42%;background:var(--ink)"></div></div>
-          <div class="wf-val">3.8%</div>
-        </div>
-        <div class="waterfall-row">
-          <div class="wf-label">Equity Risk Premium</div>
-          <div class="wf-bar-wrap"><div class="wf-bar" style="width:38%;background:var(--bronze)"></div></div>
-          <div class="wf-val" id="wf-erp">3.4%</div>
+          <div class="wf-label">Base WACC</div>
+          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-base" style="width:0;background:var(--ink)"></div></div>
+          <div class="wf-val" id="wf-base">–</div>
         </div>
         <div class="waterfall-row">
           <div class="wf-label">Illiquidity Premium <span class="badge lit">Lit.</span></div>
-          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-iliq" style="width:10%;background:var(--gold)"></div></div>
-          <div class="wf-val" id="wf-iliq">0.9%</div>
+          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-iliq" style="width:0;background:var(--pos)"></div></div>
+          <div class="wf-val" id="wf-iliq">–</div>
         </div>
         <div class="waterfall-row">
-          <div class="wf-label">Info-Asymmetry Premium <span class="badge lit">Lit.</span></div>
-          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-info" style="width:4%;background:var(--earth)"></div></div>
-          <div class="wf-val" id="wf-info">0.4%</div>
+          <div class="wf-label">Information Asymmetry <span class="badge lit">Lit.</span></div>
+          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-info" style="width:0;background:var(--pos)"></div></div>
+          <div class="wf-val" id="wf-info">–</div>
         </div>
         <div class="waterfall-row">
-          <div class="wf-label">Collateral Δ-Kd <span class="badge lit">Lit.</span></div>
-          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-col" style="width:3%;background:var(--earth)"></div></div>
-          <div class="wf-val" id="wf-col">−0.1%</div>
+          <div class="wf-label">Collateral × Debt Share <span class="badge lit">Lit.</span></div>
+          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-col" style="width:0;background:var(--pos)"></div></div>
+          <div class="wf-val" id="wf-col">–</div>
         </div>
         <div class="waterfall-row">
           <div class="wf-label">Smart-Contract Risk <span class="badge dir">Dir.</span></div>
-          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-sc" style="width:3%;background:var(--neg)"></div></div>
-          <div class="wf-val" id="wf-sc">+0.2%</div>
+          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-sc" style="width:0;background:var(--neg)"></div></div>
+          <div class="wf-val" id="wf-sc">–</div>
         </div>
         <div class="waterfall-row">
-          <div class="wf-label">Regulatory Haircut <span class="badge dir">Dir.</span></div>
-          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-reg" style="width:5%;background:var(--gold-deep)"></div></div>
-          <div class="wf-val" id="wf-reg">+0.4%</div>
+          <div class="wf-label">Regulatory Uncertainty <span class="badge dir">Dir.</span></div>
+          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-reg" style="width:0;background:var(--neg)"></div></div>
+          <div class="wf-val" id="wf-reg">–</div>
         </div>
         <div class="waterfall-row wf-total">
           <div class="wf-label">Adjusted WACC</div>
-          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-total" style="width:87%;background:var(--gold)"></div></div>
-          <div class="wf-val" id="wf-total" style="color:var(--gold-deep)">7.9%</div>
+          <div class="wf-bar-wrap"><div class="wf-bar" id="bar-total" style="width:0;background:var(--gold)"></div></div>
+          <div class="wf-val" id="wf-total" style="color:var(--gold-deep)">–</div>
         </div>
-        <div style="font-size:9.5px;color:var(--muted);margin-top:12px;line-height:1.6">
-          The regulatory haircut follows the theoretical clarity→lower-uncertainty mapping. It is an assumption,
-          not a measured value.
-        </div>
+        <div class="hint" id="wf-note"></div>
       </div>
 
       <div class="panel">
-        <div class="section-title">Valuation Effects <span class="section-tag">First-order impacts</span></div>
+        <div class="section-title">Valuation Effects <span class="section-tag">Firm, USD M</span></div>
         <div class="effect-row">
           <div>
             <div class="effect-name">Liquidity Discount Reversal <span class="badge lit">Literature</span></div>
-            <div class="effect-desc">Amihud–Mendelson channel; literature range by asset class, scaled by token liquidity and the share tokenized. For bonds, central-bank studies find yields lower by 0.14 (ECB) and 0.78 (Hong Kong) percentage points, or comparable (BIS).</div>
+            <div class="effect-desc">Assumed: 0.60 points for a bond, 0.10 to 1.80 for other assets, at the highest liquidity score. Mechanism: Amihud and Mendelson (1986). Published for bonds is only the effect of all channels together: yields lower by 0.14 (ECB) or 0.78 points (Hong Kong), or comparable (BIS).</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--pos)" id="eff-liq">+$0M</div>
-            <div class="effect-direction" style="color:var(--muted)">literature-assumed</div>
+            <div class="effect-direction" style="color:var(--muted)">size assumed</div>
           </div>
         </div>
         <div class="effect-row">
           <div>
             <div class="effect-name">Collateral Quality Uplift <span class="badge lit">Literature</span></div>
-            <div class="effect-desc">Bernanke–Gertler channel; 20–60 bps Δ-Kd literature range (mid 40 bps on the debt weight). Not yet measured.</div>
+            <div class="effect-desc">Assumed: 0.40 points on the cost of debt, the middle of 0.20 to 0.60. Mechanism: Bernanke and Gertler (1989). For comparison: pledged collateral makes a bank loan 0.23 points cheaper on average (Luck and Santos, 2024).</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--pos)" id="eff-col">+$0M</div>
-            <div class="effect-direction" style="color:var(--muted)">literature-assumed</div>
+            <div class="effect-direction" style="color:var(--muted)">size assumed</div>
           </div>
         </div>
         <div class="effect-row">
           <div>
             <div class="effect-name">Information Efficiency Gain <span class="badge lit">Literature</span></div>
-            <div class="effect-desc">Easley–O'Hara channel; 0–150 bps literature range (mid 75 bps scaled). Untested directly — requires microstructure data.</div>
+            <div class="effect-desc">Assumed: 0.75 points at the highest liquidity score, the middle of 0 to 1.50. Mechanism: Easley and O'Hara (2004). For comparison: it equals 3 points less probability of informed trading (Easley et al., 2002).</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--pos)" id="eff-info">+$0M</div>
-            <div class="effect-direction" style="color:var(--muted)">literature-assumed</div>
+            <div class="effect-direction" style="color:var(--muted)">size assumed</div>
           </div>
         </div>
         <div class="effect-row">
           <div>
             <div class="effect-name">Smart-Contract Execution Risk <span class="badge dir">Directional</span></div>
-            <div class="effect-desc">Sign from theory: code risk raises the required return. The size is an assumption, and so is the mitigation through an audit.</div>
+            <div class="effect-desc">Sign from theory: code risk raises the required return. Assumed: 0.35 points, 0.14 if an audit is disclosed. No estimate for tokenized assets is known.</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--neg)" id="eff-sc">−$0M</div>
-            <div class="effect-direction" style="color:var(--muted)">assumed</div>
+            <div class="effect-direction" style="color:var(--muted)">size assumed</div>
           </div>
         </div>
         <div class="effect-row">
           <div>
             <div class="effect-name">Regulatory Uncertainty Haircut <span class="badge dir">Directional</span></div>
-            <div class="effect-desc">Theoretical mapping: the clearer the rules, the lower the uncertainty. Not an empirical estimate.</div>
+            <div class="effect-desc">Sign from theory: the clearer the rules, the lower the uncertainty. Assumed: 0.20 to 0.55 points. No estimate for tokenized assets is known.</div>
           </div>
           <div>
             <div class="effect-impact" style="color:var(--neg)" id="eff-reg">−$0M</div>
-            <div class="effect-direction" style="color:var(--muted)">assumed</div>
+            <div class="effect-direction" style="color:var(--muted)">size assumed</div>
           </div>
         </div>
         <div class="effect-row">
-          <div><div class="effect-name" style="font-weight:bold">Net Modelled Effect</div></div>
+          <div><div class="effect-name" style="font-weight:bold">Net Modeled Effect</div></div>
           <div><div class="effect-impact" id="eff-net" style="color:var(--gold-deep)">+$0M</div></div>
         </div>
       </div>
@@ -547,9 +546,11 @@
     <div class="formula-panel">
       <div class="fn-title">The Core Valuation Identity</div>
       <div class="formula">
-        WACC<b>_TAVE</b> = WACC_base − <b>ΔILP</b>(asset, liq) − <b>ΔIAP</b>(lit.) − <b>ΔKd</b>(lit.)·w_d + <b>SC</b>(dir.) + <b>REG</b>(jurisdiction)<br>
-        EV<b>_TAVE</b> = EBITDA × Multiple × (1 + f(ΔWACC)) &nbsp;·&nbsp; channels weighted by evidence status
+        WACC<b>_TAVE</b> = WACC_base − <b>ΔILP</b> − <b>ΔIAP</b> − <b>ΔKd</b> × D/V + <b>SC</b> + <b>REG</b>, each × tokenized share of the firm<br>
+        tokenized share of the firm = book value of the asset × % tokenized ÷ EV, at most 100%<br>
+        EV<b>_TAVE</b> = EBITDA × multiple × (1 + <b>7%</b> × fall of the WACC in points)
       </div>
+      <div class="fn-note" id="fn-note"></div>
     </div>
 
     <!-- SCENARIOS -->
@@ -560,34 +561,35 @@
 
     <!-- HEATMAP -->
     <div class="panel">
-      <div class="section-title">Sensitivity: Modelled EV Uplift (bps) <span class="section-tag">Token liquidity × % tokenized</span></div>
+      <div class="section-title">Sensitivity: Required Return of the Asset (bps) <span class="section-tag">Token liquidity × % tokenized</span></div>
       <div id="heatmap-container"></div>
       <div style="font-size:10px;color:var(--muted);margin-top:12px;line-height:1.6">
-        Rows = % of asset tokenized. Columns = Token Liquidity Score (1–10). Values = modelled net WACC-channel
-        effect in basis points for the selected asset class and jurisdiction. Theoretical model output,
-        not a measured effect.
+        Rows = % of the asset tokenized. Columns = token liquidity score. Values = fall (+) or rise (−) of the asset's required
+        return in basis points, all five channels together, for the selected asset class, jurisdiction, and audit.
+        Output of assumptions, not a measured effect.
       </div>
     </div>
   </main>
 </div>
 
 <footer>
-  <b>TAVE — Tokenized Asset Valuation Engine · Research edition.</b> © 2026 Felix Diego Langer · AGPL-3.0
+  <b>TAVE – Tokenized Asset Valuation Engine · Research edition.</b> © 2026 Felix Diego Langer · AGPL-3.0
   (commercial licensing available on request). This tool implements the five-channel framework of the
   accompanying <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7463278" target="_blank" rel="noopener" style="color:inherit">SSRN working paper</a> ("Tokenization and the Cost of Capital", 2026); please cite the paper in academic or
   commercial use.<br><br>
-  <b>Disclaimer.</b> Research instrument only — not investment, legal, tax, or accounting advice; no
+  <b>Disclaimer.</b> Research instrument only – not investment, legal, tax, or accounting advice; no
   recommendation, solicitation, or offer in any jurisdiction (incl. MiFID II, U.S. Investment Advisers Act 1940,
-  Singapore Financial Advisers Act 2001). The liquidity, information-asymmetry and collateral
-  channels are literature-assumed; smart-contract and regulatory risk are assumptions with a sign from theory. The
+  Singapore Financial Advisers Act 2001). The size of every channel is an
+  assumption; the liquidity, information and collateral channels rest on published mechanisms, smart-contract and
+  regulatory risk take their sign from theory. The
   event study of the paper finds no measurable effect at the firm and is not used here. Outputs are illustrative research estimates, not
   valuations. Provided "as is", without warranty; no liability accepted for
   reliance on this tool.
 </footer>
 
 <script>
-  /* ====== LITERATURE VALUES AND ASSUMPTIONS ====== */
-  // ILP_max: literature illiquidity premium (% p.a.) — Amihud–Mendelson family.
+  /* ====== ASSUMPTIONS (Table 8 of the paper) ====== */
+  // ilp: fall of the illiquidity premium in points for a fully tokenized asset at the highest liquidity score.
   const ASSETS = {
     'Supply Chain':   { ilp: 1.80 },
     'Receivables':    { ilp: 1.60 },
@@ -598,14 +600,15 @@
     'Equity':         { ilp: 0.20 },
     'Deposit':        { ilp: 0.10 }
   };
-  // Regulatory haircut (% on WACC at full tokenization) — theoretical clarity mapping; the span is an assumption.
+  // Regulatory uncertainty in points for a fully tokenized asset, by clarity of the rules (1 to 5).
   function regSpreadFor(score, tf) {
     const base = 0.20, perPoint = 0.117;   // SG/CH 0.20% ... US 0.55% at tf = 1
     return (base + (5 - score) * perPoint) * tf;
   }
   const LIT = { iapMid: 0.75, dKdMid: 0.40, scBase: 0.35, auditMitigation: 0.6 };
+  const EV_PER_POINT = 0.07;                                // enterprise value per point of WACC, the same for every channel
 
-  const state = { bookval: 420, pct: 65, liq: 7, wacc: 9.2, de: 0.55,
+  const state = { bookval: 420, pct: 65, liq: 3, wacc: 9.2, de: 0.55,
                   ebitda: 88, mult: 11.5, audit: 1, asset: 'Bond' };
 
   /* ====== UI wiring ====== */
@@ -637,115 +640,85 @@
     document.getElementById('val-audit').textContent = val === '1' ? 'Yes' : 'No';
     recalc();
   }
-  function fmt(n, dec) { return n.toFixed(dec === undefined ? 1 : dec); }
-  function fmtM(n) { return (n >= 0 ? '+$' : '−$') + Math.abs(Math.round(n)) + 'M'; }
 
   /* ====== MODEL ====== */
   function channels(tf, liqN, score, audit, asset, de) {
     const a = ASSETS[asset];
-    const dLP  = tf * liqN * a.ilp;                                   // ch.1 — literature potential
-    const dIAP = tf * liqN * LIT.iapMid;                              // ch.2 — literature 0–1.5%, mid
+    const dLP  = tf * liqN * a.ilp;                                   // channel 1: illiquidity premium
+    const dIAP = tf * liqN * LIT.iapMid;                              // channel 2: information asymmetry
     const wd   = de / (1 + de);
-    const dKd  = tf * LIT.dKdMid * wd;                                // ch.3 — literature 20–60bps on debt weight
-    const sc   = LIT.scBase * (1 - audit * LIT.auditMitigation) * tf; // ch.4a — directional
-    const reg  = regSpreadFor(score, tf);                             // ch.4b — jurisdiction (theoretical mapping, assumption)
+    const dKd  = tf * LIT.dKdMid * wd;                                // channel 3: cost of debt times its weight
+    const sc   = LIT.scBase * (1 - audit * LIT.auditMitigation) * tf; // channel 4a: smart-contract risk
+    const reg  = regSpreadFor(score, tf);                             // channel 4b: regulatory uncertainty
     return { dLP: dLP, dIAP: dIAP, dKd: dKd, sc: sc, reg: reg };
   }
 
+  const net = c => c.dLP + c.dIAP + c.dKd - c.sc - c.reg;             // fall of the required return in points
+
+  /* Everything the page shows, from the inputs alone. */
+  function model(x) {
+    const ev = x.ebitda * x.mult;
+    const share = ev > 0 ? Math.min(1, x.bookval * x.pct / 100 / ev) : 0;            // tokenized share of the firm
+    const asset = channels(1, x.liq / 10, x.score, x.audit, x.asset, x.de);          // the asset itself, fully tokenized
+    const firm = channels(share, x.liq / 10, x.score, x.audit, x.asset, x.de);
+    const usd = pp => ev * pp * EV_PER_POINT;
+    return { ev: ev, share: share, asset: asset, firm: firm, assetNet: net(asset), firmNet: net(firm), wacc: x.wacc - net(firm), upliftPct: net(firm) * EV_PER_POINT * 100, upliftUSD: usd(net(firm)),
+             effects: { liq: usd(firm.dLP), info: usd(firm.dIAP), col: usd(firm.dKd), sc: -usd(firm.sc), reg: -usd(firm.reg) }, perpetuityPct: x.wacc > 1 ? (x.wacc / (x.wacc - 1) - 1) * 100 : null };
+  }
+  const el = id => document.getElementById(id);
+  const signed = (v, d) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(d);
+  const usdText = v => signed(v, Math.abs(v) < 10 ? 1 : 0).replace(/^([−+])/, '$1$$') + 'M';
+
   function recalc() {
-    const pct = state.pct, liq = state.liq, wacc = state.wacc, de = state.de,
-          ebitda = state.ebitda, mult = state.mult, audit = state.audit, asset = state.asset;
-    const tf = pct / 100, liqN = liq / 10;
-    const score = parseInt(document.getElementById('jurisdiction').value);
-    document.getElementById('val-jur-score').textContent = 'clarity ' + score + '/5';
+    const score = parseInt(el('jurisdiction').value);
+    const x = Object.assign({ score: score }, state), r = model(x);
+    el('val-jur-score').textContent = 'clarity ' + score + '/5';
+    el('hint-share').textContent = 'Tokenized: $' + Math.round(x.bookval * x.pct / 100) + 'M, or ' + (r.share * 100).toFixed(0) + '% of the enterprise value of $' + Math.round(r.ev) + 'M' + (r.share >= 1 ? ' (capped)' : '') + '.';
 
-    const ch = channels(tf, liqN, score, audit, asset, de);
-    const waccAdj = Math.max(3.5, wacc - ch.dLP - ch.dIAP - ch.dKd + ch.sc + ch.reg);
+    el('kpi-ev-uplift').textContent = signed(r.upliftPct, 2) + '%';
+    el('kpi-ev-uplift-abs').textContent = usdText(r.upliftUSD) + ' on an EV of $' + Math.round(r.ev) + 'M (model)';
+    el('kpi-wacc').textContent = r.wacc.toFixed(2) + '%';
+    el('kpi-wacc-delta').textContent = (r.firmNet >= 0 ? '▼ −' : '▲ +') + Math.abs(r.firmNet).toFixed(2) + 'pp against ' + x.wacc.toFixed(1) + '%';
+    el('kpi-asset').textContent = (r.assetNet >= 0 ? '−' : '+') + Math.abs(r.assetNet).toFixed(2) + 'pp';
+    el('kpi-asset-note').textContent = 'if fully tokenized; ' + (x.asset === 'Bond' ? 'bond studies: −0.14 (ECB), −0.78 (Hong Kong)' : 'no published estimate for this asset');
 
-    const baseEV = ebitda * mult;
-    const netPP = ch.dLP + ch.dIAP + ch.dKd - ch.sc - ch.reg;   // net WACC improvement, pp
-    const multAdj = mult * (1 + netPP * 0.07);                   // 7% multiple sensitivity per pp
-    const adjEV = ebitda * multAdj;
-    const evUplift = ((adjEV - baseEV) / baseEV) * 100;
+    const rows = [['base', x.wacc, ''], ['iliq', -r.firm.dLP, 's'], ['info', -r.firm.dIAP, 's'], ['col', -r.firm.dKd, 's'], ['sc', r.firm.sc, 's'], ['reg', r.firm.reg, 's'], ['total', r.wacc, '']];
+    const widest = Math.max(0.05, ...rows.filter(q => q[2]).map(q => Math.abs(q[1])));
+    rows.forEach(q => {
+      el('wf-' + q[0]).textContent = q[2] ? signed(q[1], 3) + '%' : q[1].toFixed(3) + '%';
+      el('bar-' + q[0]).style.width = (q[2] ? 60 * Math.abs(q[1]) / widest : Math.max(0, Math.min(100, q[1] * 5))).toFixed(1) + '%';
+    });
+    el('wf-note').innerHTML = 'Channels are weighted by the tokenized share of the firm (' + (r.share * 100).toFixed(0) + '%).<span class="wf-note-bars"> Their bars use a scale of their own.</span>';
 
-    const effLiq  = baseEV * ch.dLP  * 0.07;
-    const effCol  = baseEV * ch.dKd  * 0.07;
-    const effInfo = baseEV * ch.dIAP * 0.06;
-    const effSC   = -baseEV * ch.sc  * 0.07;
-    const effReg  = -baseEV * ch.reg * 0.07;
-    const netEff  = effLiq + effCol + effInfo + effSC + effReg;
+    Object.keys(r.effects).forEach(k => { el('eff-' + k).textContent = usdText(r.effects[k]); });
+    el('eff-net').textContent = usdText(r.upliftUSD);
+    el('fn-note').textContent = '7% of enterprise value for each point is an assumption. A perpetuity without growth would give ' + (r.perpetuityPct === null ? 'more' : r.perpetuityPct.toFixed(0) + '%') + ' at a base WACC of ' + x.wacc.toFixed(1) + '%.';
+    el('asset-meta').innerHTML = '<b>' + x.asset + '</b> – illiquidity premium: up to <span class="mono">' + ASSETS[x.asset].ilp.toFixed(2) + '</span> points (assumed)';
 
-    document.getElementById('kpi-ev-uplift').textContent = (evUplift >= 0 ? '+' : '') + fmt(evUplift) + '%';
-    document.getElementById('kpi-ev-uplift-abs').textContent =
-      (netEff >= 0 ? '▲ ' : '▼ ') + fmtM(netEff) + ' on base EV of $' + Math.round(baseEV) + 'M (model)';
-    document.getElementById('kpi-wacc').textContent = fmt(waccAdj) + '%';
-    document.getElementById('kpi-wacc-delta').textContent =
-      (waccAdj <= wacc ? '▼ −' : '▲ +') + fmt(Math.abs(wacc - waccAdj), 2) + 'pp vs baseline';
-    document.getElementById('kpi-liq').textContent = '−' + Math.round(ch.dLP * 100) + ' bps';
-
-    const a = ASSETS[asset];
-
-    const iliqRes = Math.max(0.05, a.ilp - ch.dLP);
-    const infoRes = Math.max(0.05, LIT.iapMid - ch.dIAP);
-    document.getElementById('wf-erp').textContent  = '3.4%';
-    document.getElementById('wf-iliq').textContent = fmt(iliqRes, 2) + '%';
-    document.getElementById('wf-info').textContent = fmt(infoRes, 2) + '%';
-    document.getElementById('wf-col').textContent  = '−' + fmt(ch.dKd, 2) + '%';
-    document.getElementById('wf-sc').textContent   = '+' + fmt(ch.sc, 2) + '%';
-    document.getElementById('wf-reg').textContent  = '+' + fmt(ch.reg, 2) + '%';
-    document.getElementById('wf-total').textContent = fmt(waccAdj) + '%';
-    document.getElementById('bar-iliq').style.width = Math.min(95, iliqRes * 28) + '%';
-    document.getElementById('bar-info').style.width = Math.min(95, infoRes * 28) + '%';
-    document.getElementById('bar-col').style.width  = Math.min(95, ch.dKd * 60) + '%';
-    document.getElementById('bar-sc').style.width   = Math.min(95, ch.sc * 60) + '%';
-    document.getElementById('bar-reg').style.width  = Math.min(95, ch.reg * 60) + '%';
-    document.getElementById('bar-total').style.width = Math.min(95, waccAdj * 7.5) + '%';
-
-    document.getElementById('eff-liq').textContent  = fmtM(effLiq);
-    document.getElementById('eff-col').textContent  = fmtM(effCol);
-    document.getElementById('eff-info').textContent = fmtM(effInfo);
-    document.getElementById('eff-sc').textContent   = fmtM(effSC);
-    document.getElementById('eff-reg').textContent  = fmtM(effReg);
-    document.getElementById('eff-net').textContent  = fmtM(netEff);
-
-    document.getElementById('asset-meta').innerHTML =
-      '<b>' + asset + '</b> — ILP<sub>max</sub> <span class="mono">' + a.ilp.toFixed(2) + '%</span> (literature)';
-
-    renderScenarios(tf, liqN, score, de, wacc);
-    renderHeatmap(score, de);
+    renderScenarios(x, r);
+    renderHeatmap(score, x.de);
   }
 
   /* ====== SCENARIOS ====== */
-  function renderScenarios(tf, liqN, score, de, wacc) {
-    const defs = [
-      { name: 'Conservative', f: 0.6, note: 'lower-bound literature values' },
-      { name: 'Base',         f: 1.0, note: 'mid-range calibration' },
-      { name: 'Optimistic',   f: 1.4, note: 'upper-bound literature values' }
-    ];
-    document.getElementById('scenarios').innerHTML = defs.map(d => {
-      const ch = channels(tf, liqN, score, state.audit, state.asset, de);
-      const net = (ch.dLP + ch.dIAP + ch.dKd) * d.f - ch.sc - ch.reg;
-      const wAdj = Math.max(3.5, wacc - net);
-      const upPP = net;
-      return '<div class="scenario"><h4>' + d.name + '</h4>' +
-        '<div class="s-line"><span>Benefit-channel factor</span><span class="mono">×' + d.f.toFixed(1) + '</span></div>' +
-        '<div class="s-line"><span>Adjusted WACC</span><span class="mono">' + wAdj.toFixed(1) + '%</span></div>' +
-        '<div class="s-line"><span>Net WACC effect</span><span class="mono">' + (upPP >= 0 ? '−' : '+') + Math.abs(upPP).toFixed(2) + 'pp</span></div>' +
-        '<div class="s-line"><span style="font-size:9.5px;color:var(--muted)">' + d.note + '</span><span></span></div>' +
-        '</div>';
+  function renderScenarios(x, r) {
+    const defs = [{ name: 'Smaller benefits', f: 0.6, note: 'three benefit channels 40% lower' }, { name: 'As set', f: 1.0, note: 'the assumptions above' }, { name: 'Larger benefits', f: 1.4, note: 'three benefit channels 40% higher' }];
+    el('scenarios').innerHTML = defs.map(d => {
+      const n = c => (c.dLP + c.dIAP + c.dKd) * d.f - c.sc - c.reg, firm = n(r.firm), asset = n(r.asset);
+      const line = (k, v) => '<div class="s-line"><span>' + k + '</span><span class="mono">' + v + '</span></div>';
+      return '<div class="scenario"><h4>' + d.name + '</h4>' + line('Asset, fully tokenized', (asset >= 0 ? '−' : '+') + Math.abs(asset).toFixed(2) + 'pp') + line('Firm, change in WACC', (firm >= 0 ? '−' : '+') + Math.abs(firm).toFixed(2) + 'pp') +
+        line('Firm, adjusted WACC', (x.wacc - firm).toFixed(2) + '%') + '<div class="s-line"><span style="font-size:10px">' + d.note + '</span><span></span></div></div>';
     }).join('');
   }
 
   /* ====== HEATMAP (bone -> gold-deep gradient) ====== */
   function renderHeatmap(score, de) {
     const pcts = [20, 40, 60, 80, 100], liqs = [2, 4, 6, 8, 10];
-    let html = '<div class="heatmap"><div class="hm-cell hm-header">% Token\'d</div>';
+    let html = '<div class="heatmap"><div class="hm-cell hm-header">% tokenized</div>';
     liqs.forEach(l => html += '<div class="hm-cell hm-header">Liq ' + l + '</div>');
     pcts.forEach(p => {
       html += '<div class="hm-cell hm-row-label">' + p + '%</div>';
       liqs.forEach(l => {
-        const ch = channels(p / 100, l / 10, score, state.audit, state.asset, de);
-        const bps = Math.round((ch.dLP + ch.dIAP + ch.dKd - ch.sc - ch.reg) * 100);
+        const bps = Math.round(net(channels(p / 100, l / 10, score, state.audit, state.asset, de)) * 100);
         const t = Math.max(0, Math.min(1, bps / 220));
         const rr = Math.round(245 - t * 119), gg = Math.round(241 - t * 142), bb = Math.round(232 - t * 200);
         const col = t > 0.55 ? '#FBF8F1' : '#3A2F23';
