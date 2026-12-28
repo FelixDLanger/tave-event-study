@@ -123,12 +123,17 @@ other data: `python practitioner_survey/recalculate.py`.
 ## The valuation tool
 
 `index.html` runs in any browser with no server or build step.
-Its design principle is that **evidence status travels with every parameter**:
+Its design principle is that **evidence status travels with every channel**:
 
-- **Literature** — magnitude taken from published work, not measured here (liquidity, information, collateral)
+- **Literature** — mechanism with published evidence, size assumed (liquidity, information, collateral)
 - **Directional** — sign from theory, magnitude assumed (smart-contract and regulatory risk)
 
 No channel carries a value measured in the event study: at the level of the firm the study measures none.
+Table 8 of the paper sets each assumed value against published estimates. For a fully tokenized bond with an
+audited contract and the clearest rules, the net effect of the tool equals the advantage in borrowing cost that
+the European Central Bank finds (0.14 percentage points) at a liquidity score between 2 and 3, and the one the
+Hong Kong Monetary Authority finds (0.78) between 7 and 8. The preset score of 7 is therefore an optimistic one
+for a bond that rarely trades.
 
 The tool deliberately produces a **decomposition, not a point estimate**,
 because the evidence does not support one.
