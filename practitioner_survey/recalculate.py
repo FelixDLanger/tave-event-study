@@ -1,6 +1,10 @@
-"""Every figure of the practitioner survey (N = 12) from the answers in Appendix F of the paper.
+"""Every figure of the practitioner survey (N = 12) from the single answers.
 
-Usage: python practitioner_survey/recalculate.py [folder for the results]
+The answers are not part of this repository: the respondents were told that they are treated confidentially and reported
+in aggregate. The results for every item and construct are in the CSV files next to this script.
+
+Usage: python practitioner_survey/recalculate.py <file with the answers> [folder for the results]
+The file holds one row per respondent: a number, a second column that is not used, and the 24 items PLI1 to PVI4.
 Partial least squares: mode A, path weighting, standardized items, the convention of Hair et al. (2022)."""
 import json
 import sys
@@ -10,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE
 BLOCKS = ["PLI", "PIT", "PCQ", "PSC", "PRU", "PVI"]
 
 
@@ -49,11 +53,13 @@ def alpha(x):
 
 
 def main():
-    d = pd.read_csv(HERE / "responses.csv")
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    d = pd.read_csv(sys.argv[1])
     items = list(d.columns[2:])
     x = d[items].to_numpy(float)
     blocks = [[k for k, n in enumerate(items) if n.startswith(b)] for b in BLOCKS]
-    item = pd.DataFrame({"item": items, "mean": x.mean(0), "sd": x.std(0, ddof=1), "agree_5_to_7": (x >= 5).sum(0), "neutral_4": (x == 4).sum(0), "disagree_1_to_3": (x <= 3).sum(0)})
+    item = pd.DataFrame({"item": items, "mean": x.mean(0), "sd": x.std(0, ddof=1), "agree_5_to_7": (x >= 5).sum(0), "neutral_4": (x == 4).sum(0), "disagree_1_to_3": (x <= 3).sum(0), **{f"answer_{v}": (x == v).sum(0) for v in range(1, 8)}})
     fit = pls(x, blocks)
     person = np.column_stack([x[:, i].mean(1) for i in blocks])
     rows = []

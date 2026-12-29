@@ -72,7 +72,7 @@ use these results of the first version:
 
 **Also corrected:** the questions and answers of the practitioner survey (N = 12) are unchanged, but several
 figures that the first version calculated from them were wrong: four of the six averages, the profile of the
-respondents, and the structural model. `practitioner_survey/` holds the answers and the code for every figure.
+respondents, and the structural model. `practitioner_survey/` holds the results for every item and the code behind them.
 
 **The valuation tool was corrected in December 2026.** The book value of the asset had no effect on the result; it now
 sets the share of the firm that is tokenized. The information channel entered enterprise value at 6% instead of 7%
@@ -88,7 +88,7 @@ of the channels are now labeled as what they are, assumptions, and bonds start a
 | `TAVE_event_study_v2.ipynb` | The event study (v2.6): collects the candidates and the company news around each event, locks the design, runs the checks and tests |
 | `results/` | Every result as CSV, the lock, the figures, the coded event list with a source for every event, the events left out with the reason, and the announcements read for code reviews |
 | `additional_measures/` | Plans and scripts of the exploratory measures added after the main results were known; each plan was written before its numbers were calculated |
-| `practitioner_survey/` | The 12 anonymous answers of the survey and one script that calculates every figure from them |
+| `practitioner_survey/` | The survey in aggregate: how often each answer was given to each of the 24 items, means, and the structural model, with the script that calculates them |
 | `index.html` | The TAVE valuation tool: single file, no build step, evidence-labeled parameters |
 | `tave-event-study-upload/TAVE_Framework.png` | Framework diagram: blockchain properties, channels, theory, and the current evidence |
 | `tave-event-study-upload/TAVE_Framework_Figure1.*` | Figure 1 of the first version; its evidence column is out of date |
@@ -127,8 +127,8 @@ python additional_measures/crypto_and_information.py <folder TAVE_Research/v2> <
 ```
 
 Run them in this order; the last one adds its estimates and corrects all 104 together. The daily Bitcoin prices it
-uses are in `additional_measures/bitcoin_daily.csv`, under a license of their own (see the note next to the file). The survey needs no
-other data: `python practitioner_survey/recalculate.py`.
+uses are in `additional_measures/bitcoin_daily.csv`, under a license of their own (see the note next to the file). The script of
+the survey needs the single answers, which are not published (see below).
 
 ## The valuation tool
 
@@ -154,9 +154,9 @@ the 2026 monitoring report of the International Organization of Securities Commi
 Google News and SEC filings; every coded event links to its source. Prices come from Yahoo Finance. Prices
 and the full texts of the announcements belong to others and are not included; the notebook loads them again.
 
-Survey data is anonymous; the complete item-level response matrix (12 × 24) is published in Appendix F of the
-paper and in `practitioner_survey/responses.csv`. No personal identifiers were collected or retained, and no proprietary or
-non-public data is included here.
+The survey is reported in aggregate, as the respondents were told: `practitioner_survey/items.csv` gives the number of answers
+from 1 to 7 for each item. The single answers are not included. No names, employers, or contact details were collected, and
+no proprietary or non-public data is included here.
 
 ## Citation
 

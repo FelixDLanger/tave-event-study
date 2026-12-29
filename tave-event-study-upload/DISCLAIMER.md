@@ -48,9 +48,12 @@ An assumption must never be read as an estimated effect.
 
 ## Data
 
-Event data is collected from public regulatory disclosure sources. Survey
-data is anonymous; no personal identifiers were collected or retained. No proprietary or non-public data is included in this
-repository.
+The announcements come from public lists (International Capital Market Association,
+International Organization of Securities Commissions), regulatory filings, company
+announcements, and news. Share prices come from Yahoo Finance and are not included. The daily Bitcoin
+prices in `additional_measures/` carry a license of their own (see the note next to the file).
+The survey is reported in aggregate only; no names, employers, or contact details were
+collected. No proprietary or non-public data is included in this repository.
 
 ## Warranty
 

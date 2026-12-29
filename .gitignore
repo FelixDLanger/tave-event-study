@@ -49,4 +49,6 @@ Thumbs.db
 !additional_measures/channel_sample.csv
 !additional_measures/gains_coded.csv
 !practitioner_survey/*.csv
+# the single answers of the survey stay private: the respondents were promised aggregate reporting
+practitioner_survey/responses.csv
 !additional_measures/bitcoin_daily.csv
