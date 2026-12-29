@@ -1,0 +1,20 @@
+{
+ "distance_before_by_sector": 1.3237,
+ "distance_before_debt_1": 3.7522,
+ "volatility_before": 0.2486,
+ "events_of_banks_and_capital_markets": 299,
+ "events": 339,
+ "node_set_up_usd": 47639.9885,
+ "node_per_year_usd": 131926.122,
+ "node_outstanding_needed_cad_Born": 128571428.57142855,
+ "node_outstanding_needed_usd_Born": 94232944.28571428,
+ "node_outstanding_needed_cad_Leung": 23076923.076923076,
+ "node_outstanding_needed_usd_Leung": 16913605.384615384,
+ "funding_hits": 12,
+ "tests": 93,
+ "left_out_zero": 5,
+ "survive": 0,
+ "smallest_p": 0.007500252383131,
+ "p_needed_for_the_smallest": 0.001075268817204301,
+ "smallest_adjusted_p": 0.697523471631183
+}

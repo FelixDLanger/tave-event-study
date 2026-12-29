@@ -23,22 +23,24 @@ assumptions**, and it is only as reliable as those assumptions.
 
 Channels carry **different evidentiary weight**, and the tool labels each one:
 
-- **Literature** - a magnitude taken from prior work, not measured here.
-- **Directional** - a sign from theory, magnitude assumed.
+- **Literature** - a mechanism with published evidence.
+- **Directional** - a sign from theory.
 
-No channel carries a value measured in the event study, which is under review
-(see README).
+The size of every channel is an assumption. Table 8 of the paper sets each one
+against published estimates.
 
-A calibrated assumption must never be read as an estimated effect.
+No channel carries a value measured in the event study: at the level of the firm
+the study measures none (see README).
+
+An assumption must never be read as an estimated effect.
 
 ## Known limitations
 
-- The event study is under review: its sample attached SEC filings to
-  companies that did not make them and has to be rebuilt (see README).
-  Please do not use its results until then.
-- Also after that it measures announcement-window reactions, not long-horizon
-  programme value. Firms self-select into tokenization, and cross-sectional
-  inference rests on a small number of firm clusters.
+- The event study (version 2.6, December 2026) finds no measurable effect at the
+  firm. Mean reactions below about 0.4% can stay hidden. It replaces the study of
+  the first version, which is withdrawn (see README).
+- It measures announcement-window reactions, not long-horizon program value.
+  Firms choose what they announce and when.
 - The framework operates on the discount rate; cash-flow effects of
   tokenization are outside its scope.
 - The practitioner-perception layer (N = 12) is interpreted qualitatively
@@ -46,10 +48,12 @@ A calibrated assumption must never be read as an estimated effect.
 
 ## Data
 
-Event data is collected from public regulatory disclosure sources. Survey
-data is anonymous and aggregated; no personal identifiers were collected
-or retained. No proprietary or non-public data is included in this
-repository.
+The announcements come from public lists (International Capital Market Association,
+International Organization of Securities Commissions), regulatory filings, company
+announcements, and news. Share prices come from Yahoo Finance and are not included. The daily Bitcoin
+prices in `additional_measures/` carry a license of their own (see the note next to the file).
+The survey is reported in aggregate only; no names, employers, or contact details were
+collected. No proprietary or non-public data is included in this repository.
 
 ## Warranty
 

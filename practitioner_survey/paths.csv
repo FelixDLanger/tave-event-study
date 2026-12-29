@@ -1,0 +1,6 @@
+path,expected_sign,estimate,low,high
+PLI to PVI,+,0.1036,-0.779,1.386
+PIT to PVI,+,0.0154,-0.8294,1.4369
+PCQ to PVI,+,0.5089,-0.4984,1.3046
+PSC to PVI,-,0.2227,-1.2646,1.769
+PRU to PVI,-,0.4333,-1.1739,1.3118

@@ -3,10 +3,10 @@ message: "If you use this software or its results, please cite the paper below."
 title: "TAVE - Tokenized Asset Valuation Engine: event-study pipeline and valuation tool"
 abstract: >-
   Replication code for a five-channel framework mapping enterprise asset
-  tokenization onto the weighted average cost of capital, an event study of
-  tokenization announcements by listed firms (2021-2025; under review since
-  December 2026, the sample has to be rebuilt), and an open-source valuation
-  tool implementing the framework.
+  tokenization onto the weighted average cost of capital, an event study of 262
+  tokenization announcements by 91 listed firms (2019-2026, version 2.6, which
+  replaces the withdrawn first version), and an open-source valuation tool
+  implementing the framework.
 type: software
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/FelixDLanger/tave-event-study"
@@ -14,7 +14,7 @@ authors:
   - family-names: Langer
     given-names: Felix D.
     orcid: "https://orcid.org/0009-0000-3205-8088"
-    affiliation: "Independent Researcher; Doctoral Candidate (DBA), GlobalNxt University"
+    affiliation: "Independent Researcher"
 keywords:
   - tokenization
   - cost of capital
